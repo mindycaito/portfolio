@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;family=Bagel+Fat+One&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6EFE1;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#1A1712;overflow-x:hidden}
+.fullbleed{width:100vw;margin-left:calc(50% - 50vw)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
+a{color:inherit}
+image-slot{display:block;width:100%;height:100%}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(9%,-7%) scale(1.15)}66%{transform:translate(-7%,8%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+@keyframes drift2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-10%,9%) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+</helmet>
+
+<div style="max-width:100%;margin:0 auto">
+
+<!-- ARCHED HERO -->
+<header style="padding:16px 16px 0">
+<div style="position:relative;overflow:hidden;border-radius:26px 26px 100px 100px;min-height:640px;display:flex;flex-direction:column;background:#17243F">
+<div style="position:absolute;inset:0;z-index:0"><image-slot id="home-hero" shape="rect" fit="cover" src="assets/mindy-hero.png" placeholder="Drop your hero portrait"></image-slot></div>
+<div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(23,36,63,.72) 0%,rgba(120,140,227,.30) 30%,rgba(146,186,213,.36) 52%,rgba(223,244,120,.78) 100%)"></div>
+<div style="position:absolute;width:520px;height:520px;left:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,#788CE3,transparent 62%);filter:blur(60px);opacity:.6;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite;z-index:1;pointer-events:none"></div>
+<div style="position:absolute;width:460px;height:460px;right:-100px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,#DFF478,transparent 62%);filter:blur(70px);opacity:.72;mix-blend-mode:screen;animation:drift2 22s ease-in-out infinite;z-index:1;pointer-events:none"></div>
+
+<nav style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 56px 22px 28px">
+<div></div>
+<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#fff">
+<a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="#about" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a>
+</div>
+</nav>
+
+<div style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;padding-top:130px">
+
+<img src="assets/wordmark-white.svg" alt="Mindy Caito" style="width:min(94%,960px);height:auto;margin:0;filter:drop-shadow(0 7px 26px rgba(0,0,0,.32))"><div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 4px 34px 44px; font: 700 16px/1 'Space Mono'; letter-spacing: .16em; text-transform: uppercase; color: #fff; width: min(94%,960px)">
+<span style="text-align: center">UX / UI Designer</span>
+<span style="opacity:.55">·</span>
+<span style="text-align: center">Product · Brand · Web</span>
+</div>
+</div>
+
+
+</div>
+</header>
+
+<!-- STATEMENT -->
+<section class="wrap" style="padding-top:90px;padding-bottom:90px">
+<div data-reveal="" style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#EA5C1E;margin-bottom:30px"><br></div>
+<h2 data-reveal="" style="font:800 clamp(34px,4.4vw,60px)/1.06 'Archivo';letter-spacing:-.02em;text-transform:uppercase;max-width:1040px;margin:0 0 48px">Crafting intuitive products &amp; <span style="background:linear-gradient(180deg,transparent 58%,#F4B32C 58% 92%,transparent 92%);padding:0 2px">unleashing</span> brand potential for an unforgettable impact.</h2>
+<div data-reveal="" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:840px">
+<p style="font:400 16px/1.7 'Space Grotesk';color:#5c554a;margin:0">I'm a product designer who lives where usability meets identity. For eight years I've helped founders turn cluttered, hard-to-use products into focused experiences people actually enjoy — and remember.</p>
+<p style="font:400 16px/1.7 'Space Grotesk';color:#5c554a;margin:0">Every project starts with real research and ends with a system: type, color, motion, and copy working together so the brand feels like one confident voice from the first tap to the final CTA.</p>
+</div>
+</section>
+
+<!-- COLORED BAR LINKS (full-bleed) -->
+<section class="fullbleed" style="margin-bottom:120px;border-top:2px solid #1A1712;border-bottom:2px solid #1A1712">
+<a href="#work" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;background:#F4B32C;color:#1A1712;padding:40px clamp(24px,5vw,80px);font:900 clamp(30px,5.2vw,72px)/.95 'Archivo';letter-spacing:-.02em;text-transform:uppercase;border-bottom:2px solid #1A1712;transition:padding-left .35s ease,background .2s ease" style-hover="padding-left:calc(clamp(24px,5vw,80px) + 30px);background:#ffc94f">View my work <span style="font-size:.86em;transition:transform .35s ease" style-hover="transform:translateX(14px)">→</span></a>
+<a href="#about" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;background:#EA5C1E;color:#F6EFE1;padding:40px clamp(24px,5vw,80px);font:900 clamp(30px,5.2vw,72px)/.95 'Archivo';letter-spacing:-.02em;text-transform:uppercase;border-bottom:2px solid #1A1712;transition:padding-left .35s ease,background .2s ease" style-hover="padding-left:calc(clamp(24px,5vw,80px) + 30px);background:#f76a24">About me <span style="font-size:.86em;transition:transform .35s ease" style-hover="transform:translateX(14px)">→</span></a>
+<a href="#contact" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;background:#F19ABF;color:#1A1712;padding:40px clamp(24px,5vw,80px);font:900 clamp(30px,5.2vw,72px)/.95 'Archivo';letter-spacing:-.02em;text-transform:uppercase;transition:padding-left .35s ease,background .2s ease" style-hover="padding-left:calc(clamp(24px,5vw,80px) + 30px);background:#f7abcb">Let's talk <span style="font-size:.86em;transition:transform .35s ease" style-hover="transform:translateX(14px)">→</span></a>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section id="work" style="padding:0 0 40px;scroll-margin-top:20px">
+<div class="fullbleed" aria-label="Featured Projects" style="overflow:hidden;margin-bottom:80px">
+<div style="display:flex;width:max-content;white-space:nowrap;animation:mq 32s linear infinite;font:900 clamp(72px,13vw,180px)/1 'Archivo';letter-spacing:-.04em;text-transform:uppercase;color:#1A1712">
+<span style="display:flex;align-items:center">Featured Projects<span style="color:#FF5C8A;margin:0 .28em">✦</span></span>
+<span style="display:flex;align-items:center">Featured Projects<span style="color:#FF5C8A;margin:0 .28em">✦</span></span>
+</div>
+</div>
+<div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:56px 56px">
+
+<a href="Wild Hawaii Case Study.dc.html" data-reveal="" style="text-decoration:none;color:#1A1712;display:flex;flex-direction:column;gap:18px;grid-column:span 2">
+<div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/8;border:1.5px solid #1A1712;background:#e7ddca;transition:transform .35s ease" style-hover="transform:translateY(-6px)">
+<image-slot id="home-proj-wh" shape="rect" placeholder="Wild Hawaii cover"></image-slot>
+<span style="position:absolute;left:20px;bottom:20px;background:#1A1712;color:#F6EFE1;font:700 11px/1 'Space Mono';letter-spacing:.08em;padding:10px 14px;border-radius:30px">WILD HAWAII</span>
+<span style="position:absolute;right:20px;top:20px;background:#C4DE4E;color:#1A1712;font:700 10px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;transform:rotate(4deg)">CASE STUDY</span>
+</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px">
+<h3 style="font:800 30px/1.05 'Archivo';letter-spacing:-.01em;margin:0">Wild Hawaii — booking-first redesign</h3>
+<span style="font:700 12px/1 'Space Mono';letter-spacing:.08em;text-transform:uppercase;color:#EA5C1E;white-space:nowrap">View project →</span>
+</div>
+<p style="font:400 15px/1.65 'Space Grotesk';color:#5c554a;margin:0;max-width:720px">A photo-forward site and brand refresh that turns a Kona snorkel charter's real ocean library into bookings — and casual scrollers into guests.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="font:700 11px/1 'Space Mono';letter-spacing:.04em;text-transform:uppercase;background:#fff;border:1.5px solid #1A1712;padding:8px 13px;border-radius:20px">UX / UI</span>
+<span style="font:700 11px/1 'Space Mono';letter-spacing:.04em;text-transform:uppercase;background:#fff;border:1.5px solid #1A1712;padding:8px 13px;border-radius:20px">Brand Identity</span>
+<span style="font:700 11px/1 'Space Mono';letter-spacing:.04em;text-transform:uppercase;background:#fff;border:1.5px solid #1A1712;padding:8px 13px;border-radius:20px">Web Design</span>
+</div>
+</a>
+
+<a href="#work" data-reveal="" style="text-decoration:none;color:#1A1712;display:flex;flex-direction:column;gap:16px">
+<div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;border:1.5px solid #1A1712;background:#e7ddca;transition:transform .35s ease" style-hover="transform:translateY(-6px)">
+<image-slot id="home-proj-2" shape="rect" placeholder="Project cover"></image-slot>
+<span style="position:absolute;left:18px;bottom:18px;background:#1A1712;color:#F6EFE1;font:700 11px/1 'Space Mono';letter-spacing:.08em;padding:9px 13px;border-radius:30px">LUMEN HEALTH</span>
+</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+<h3 style="font:800 24px/1.05 'Archivo';letter-spacing:-.01em;margin:0">Lumen Health</h3>
+<span style="font:700 11px/1 'Space Mono';letter-spacing:.08em;text-transform:uppercase;color:#EA5C1E;white-space:nowrap">View →</span>
+</div>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#5c554a;margin:0">A calm, trustworthy patient app — scheduling, records, and results in one clear flow.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="font:700 11px/1 'Space Mono';text-transform:uppercase;background:#fff;border:1.5px solid #1A1712;padding:8px 13px;border-radius:20px">Product Design</span>
+<span style="font:700 11px/1 'Space Mono';text-transform:uppercase;background:#fff;border:1.5px solid #1A1712;padding:8px 13px;border-radius:20px">UX Research</span>
+</div>
+</a>
+
+<a href="#work" data-reveal="" data-reveal-delay="90" style="text-decoration:none;color:#1A1712;display:flex;flex-direction:column;gap:16px">
+<div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;border:1.5px solid #1A1712;background:#e7ddca;transition:transform .35s ease" style-hover="transform:translateY(-6px)">
+<image-slot id="home-proj-3" shape="rect" placeholder="Project cover"></image-slot>
+<span style="position:absolute;left:18px;bottom:18px;background:#1A1712;color:#F6EFE1;font:700 11px/1 'Space Mono';letter-spacing:.08em;padding:9px 13px;border-radius:30px">NOMAD BANK</span>
+</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+<h3 style="font:800 24px/1.05 'Archivo';letter-spacing:-.01em;margin:0">Nomad Bank</h3>
+<span style="font:700 11px/1 'Space Mono';letter-spacing:.08em;text-transform:uppercase;color:#EA5C1E;white-space:nowrap">View →</span>
+</div>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#5c554a;margin:0">A fintech identity and app for people who live between time zones — bold, fast, borderless.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="font:700 11px/1 'Space Mono';text-transform:uppercase;background:#fff;border:1.5px solid #1A1712;padding:8px 13px;border-radius:20px">UI Design</span>
+<span style="font:700 11px/1 'Space Mono';text-transform:uppercase;background:#fff;border:1.5px solid #1A1712;padding:8px 13px;border-radius:20px">Design System</span>
+</div>
+</a>
+
+</div>
+</section>
+
+<!-- ABOUT / DESIGNED BY -->
+<section id="about" class="fullbleed" style="background:#1A1712;padding:90px 0;scroll-margin-top:20px">
+<div data-reveal="" class="wrap" style="position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center">
+<div style="position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:repeating-conic-gradient(#F4B32C 0 11deg,#1A1712 11deg 22deg);animation:spin 30s linear infinite;z-index:0"></div>
+<div style="position:relative;z-index:1">
+<div style="display:inline-flex;align-items:center;gap:10px;background:#F6EFE1;color:#1A1712;padding:8px 16px 8px 8px;border-radius:30px;margin-bottom:26px">
+<span style="width:34px;height:34px;border-radius:50%;overflow:hidden;background:#EA5C1E;display:block"><image-slot id="home-avatar" shape="circle" placeholder="You"></image-slot></span>
+<span style="font:400 15px/1 'DM Serif Display';font-style:italic">Designed by Mindy Caito</span>
+</div>
+<h2 style="font:800 clamp(30px,4vw,52px)/1.04 'Archivo';letter-spacing:-.02em;text-transform:uppercase;color:#F6EFE1;margin:0 0 26px">I turn complex problems into elegant, memorable experiences that <span style="color:#F4B32C">connect</span> &amp; <span style="color:#F19ABF">convert</span>.</h2>
+<a href="#contact" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#F4B32C;color:#1A1712;font:800 14px/1 'Archivo';padding:16px 24px;border-radius:40px">Reach out <span style="font-size:15px">→</span></a>
+</div>
+<div style="position:relative;z-index:1;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:#2a251d;border:1.5px solid rgba(246,239,225,.2)"><image-slot id="home-about-portrait" shape="rect" fit="cover" src="assets/mindy-hero.png" placeholder="Portrait"></image-slot></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="fullbleed" style="background:#F6EFE1;border-top:3px solid #EA5C1E;padding:70px 0 60px;scroll-margin-top:20px">
+<div class="wrap" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+<div>
+<h3 style="font:400 clamp(38px,5vw,64px)/1 'DM Serif Display';margin:0 0 26px">Let's connect</h3>
+<div style="display:flex;gap:12px">
+<a href="#contact" style="width:46px;height:46px;border:1.5px solid #1A1712;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1712;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="#contact" style="width:46px;height:46px;border:1.5px solid #1A1712;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1712;text-decoration:none;font:700 14px 'Space Grotesk'">in</a>
+<a href="#contact" style="width:46px;height:46px;border:1.5px solid #1A1712;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1712;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle></svg></a>
+</div>
+<div style="font:400 14px 'Space Grotesk';color:#9c9384;margin-top:26px">mindycaito.com</div>
+</div>
+<div style="text-align:right">
+<div style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#EA5C1E;margin-bottom:20px">Pages</div>
+<div style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="#about" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a></div>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    setTimeout(() => this._reveals(), 60);
+  }
+  _reveals() {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const el = en.target;
+          const d = el.getAttribute('data-reveal-delay') || 0;
+          el.style.transitionDelay = d + 'ms';
+          el.style.opacity = 1; el.style.transform = 'none';
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(e => io.observe(e));
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
