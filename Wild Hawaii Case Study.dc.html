@@ -37,7 +37,7 @@ image-slot{display:block;width:100%;height:100%}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-9px) rotate(var(--r,0deg))}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.dv-turn{padding:0;background:#F6EFE1}
+.dv-turn{padding:0;background:#F6EEDF}
 .dv-thd,.dv-next,.dv-opts>.dv-opt:first-child,.dv-opts>.dv-opt:last-child>.dv-olabel{display:none!important}
 .dv-opts{display:block}
 .dv-opts>.dv-opt:last-child{display:block;width:100%;scroll-margin-top:0}
@@ -45,16 +45,31 @@ image-slot{display:block;width:100%;height:100%}
 .dv-opts>.dv-opt:last-child h1,.dv-opts>.dv-opt:last-child h2,.dv-opts>.dv-opt:last-child h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important;text-transform:uppercase}
 .dv-opts>.dv-opt:last-child h1{font-size:clamp(74px,9vw,118px)!important;line-height:.84!important}
 .dv-opts>.dv-opt:last-child h2{font-size:clamp(42px,5.5vw,68px)!important;line-height:.96!important}
-.dv-opts>.dv-opt:last-child [style*="background:#9E9EFF"][style*="color:#fff"],.dv-opts>.dv-opt:last-child [style*="color:#fff"][style*="background:#9E9EFF"]{color:#1A1712!important}
-@media(max-width:820px){
-  .dv-opts>.dv-opt:last-child nav{padding:20px 24px!important}
-  .dv-opts>.dv-opt:last-child nav>div:last-child{gap:14px!important;font-size:9px!important}
-  .dv-opts>.dv-opt:last-child header{padding:42px 24px 74px!important}
-  .dv-opts>.dv-opt:last-child header>div:last-child{grid-template-columns:1fr!important}
-  .dv-opts>.dv-opt:last-child section{padding-left:24px!important;padding-right:24px!important}
-  .dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(4,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(3,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr 1fr"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr auto 1fr"]{grid-template-columns:1fr!important}
+/* TABLET */
+@media(max-width:900px){
+  .dv-opts>.dv-opt:last-child nav{padding:22px 32px!important}
+  .dv-opts>.dv-opt:last-child nav>div:last-child{gap:20px!important}
+  .dv-opts>.dv-opt:last-child nav>div:last-child a{display:inline-block;padding:6px 2px}
+  .dv-opts>.dv-opt:last-child header{padding:48px 32px 64px!important}
+  .dv-opts>.dv-opt:last-child header>div:last-child{grid-template-columns:1fr!important;gap:36px!important}
+  .dv-opts>.dv-opt:last-child section{padding-left:32px!important;padding-right:32px!important}
+  .dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(4,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
+  .dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr auto 1fr"]{grid-template-columns:1fr!important}
+  .dv-opts>.dv-opt:last-child [style*="grid-row:span 2"]{grid-row:auto!important}
+}
+/* MOBILE */
+@media(max-width:600px){
+  .dv-opts>.dv-opt:last-child h1{font-size:44px!important}
+  .dv-opts>.dv-opt:last-child h2{font-size:32px!important}
+  .dv-opts>.dv-opt:last-child nav{padding:18px 20px!important}
+  .dv-opts>.dv-opt:last-child nav>div:last-child{gap:10px!important;font-size:9px!important}
+  .dv-opts>.dv-opt:last-child nav>div:last-child a{display:inline-block;padding:10px 3px}
+  .dv-opts>.dv-opt:last-child header{padding:36px 20px 56px!important}
+  .dv-opts>.dv-opt:last-child section{padding-left:20px!important;padding-right:20px!important}
+  .dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(4,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(3,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr 1fr"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr auto"]{grid-template-columns:1fr!important}
   .dv-opts>.dv-opt:last-child [style*="grid-column:span 2"],.dv-opts>.dv-opt:last-child [style*="grid-row:span 2"]{grid-column:auto!important;grid-row:auto!important}
-  .dv-opts>.dv-opt:last-child [style*="grid-auto-rows:190px"]{grid-auto-rows:260px!important}
+  .dv-opts>.dv-opt:last-child [style*="grid-auto-rows:230px"]{grid-auto-rows:220px!important}
+  .dv-opts>.dv-opt:last-child footer [style*="text-align:right"]{text-align:left!important;margin-top:24px}
 }
 </style>
 </helmet>
@@ -468,17 +483,17 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">UI Design</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">A user-centric, photo-forward interface. This section covers the project's unique visual challenges and the solutions that made the experience sing.</p>
 </div>
 <div data-reveal data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-8 0v1"/><circle cx="12" cy="8" r="3.2"/></svg></div>
+<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-8 0v1"/><circle cx="12" cy="8" r="3.2"/></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">UX Research</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">A closer look at the pivotal role of user insight &mdash; the objective process of gathering and applying research to build a truly guest-centric flow.</p>
 </div>
 <div data-reveal data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 5v14"/></svg></div>
+<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 5v14"/></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Brand &amp; Style Guide</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">How the project earns a cohesive visual identity &mdash; the systematic approach that keeps the brand consistent from the dock to the checkout.</p>
 </div>
@@ -503,15 +518,15 @@ image-slot{display:block;width:100%;height:100%}
 <span style="font:600 13px/1 'Space Grotesk';color:#6a6355;background:#EDE3D0;border:1.5px solid #d3c8b4;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Poor spacing rhythm</span>
 </div>
 </div>
-<div style="display:flex;align-items:center;justify-content:center;height:100%"><div style="width:52px;height:52px;border-radius:50%;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 0 10px rgba(149,171,217,.16)">&#8594;</div></div>
+<div style="display:flex;align-items:center;justify-content:center;height:100%"><div style="width:52px;height:52px;border-radius:50%;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 0 10px rgba(149,171,217,.16)">&#8594;</div></div>
 <div data-reveal data-reveal-delay="120">
 <div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;text-align:center;margin-bottom:20px">After</div>
 <div style="width:210px;height:430px;margin:0 auto 26px;background:#371C07;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#e6ddcc"><image-slot id="sb-after-phone" shape="rect" placeholder="New mobile"></image-slot></div></div>
 <div style="display:flex;flex-direction:column;gap:11px;max-width:260px;margin:0 auto">
-<span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Clear focal point</span>
-<span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Generous whitespace</span>
+<span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Clear focal point</span>
+<span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Generous whitespace</span>
 <span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#EEE986;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Strong CTA placement</span>
-<span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Consistent visual language</span>
+<span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Consistent visual language</span>
 </div>
 </div>
 </div>
@@ -521,7 +536,7 @@ image-slot{display:block;width:100%;height:100%}
 <section style="position:relative;overflow:hidden;padding:100px 56px;background:#95ABD9">
 <div style="position:absolute;inset:0;opacity:.2"><image-slot id="sb-pattern-bg3" shape="rect" fit="cover" placeholder="Brand pattern"></image-slot></div>
 <div data-reveal style="position:relative;max-width:1000px;margin:0 auto;text-align:center">
-<h2 style="font:400 56px/1.06 'DM Serif Display';color:#FFFCF7;margin:0">World-class photos. A site that hid them. <span style="font-style:italic;color:#EEE986">So we rebuilt the whole thing to sell the water.</span></h2>
+<h2 style="font:400 56px/1.06 'DM Serif Display';color:#371C07;margin:0">World-class photos. A site that hid them. <span style="font-style:italic;color:#2a1505">So we rebuilt the whole thing to sell the water.</span></h2>
 </div>
 </section>
 
@@ -537,8 +552,8 @@ image-slot{display:block;width:100%;height:100%}
 <div style="position:absolute;left:22px;bottom:22px;background:#EEE986;color:#371C07;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;WORDMARK</div>
 </div>
 <div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#E8BEF8;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 16px">A wordmark that reads from the dock.</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(255,252,247,.9);margin:0">The old cartoon sail became a clean WILD HAWAII wordmark &mdash; legible on a boat wrap, a hat, and a 44px app icon alike.</p>
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#371C07;margin:0 0 16px">A wordmark that reads from the dock.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(55,28,7,.85);margin:0">The old cartoon sail became a clean WILD HAWAII wordmark &mdash; legible on a boat wrap, a hat, and a 44px app icon alike.</p>
 </div>
 <div data-reveal style="border-radius:20px;overflow:hidden;background:#95ABD9;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
 <h3 style="font:400 34px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 16px">A pattern pulled from the reef.</h3>
@@ -575,7 +590,7 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div style="position:absolute;left:16px;top:16px;font:700 10px/1 'Space Mono';letter-spacing:.1em;color:#FFFCF7;background:rgba(55,28,7,.6);padding:7px 10px;border-radius:14px">AFTER</div>
 <div style="position:absolute;right:16px;top:16px;font:700 10px/1 'Space Mono';letter-spacing:.1em;color:#FFFCF7;background:rgba(55,28,7,.6);padding:7px 10px;border-radius:14px">BEFORE</div>
-<div data-ba-handle style="position:absolute;top:50%;left:52%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,0,0,.3)">&#8596;</div>
+<div data-ba-handle style="position:absolute;top:50%;left:52%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,0,0,.3)">&#8596;</div>
 </div>
 </div>
 </section>
@@ -588,17 +603,17 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
+<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Build trust instantly</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">Licensed, insured, top-rated, reef-safe &mdash; proof up front so first-time visitors feel safe booking.</p>
 </div>
 <div data-reveal data-reveal-delay="90" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>
+<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Make booking effortless</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">Clear tours, clear pricing, one obvious next step on every screen &mdash; the calendar built right into the flow.</p>
 </div>
 <div data-reveal data-reveal-delay="180" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></div>
+<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Show what no one else can</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">World-class photography from real trips &mdash; experiences uniquely available because of the vessel, crew, and water.</p>
 </div>
@@ -628,9 +643,9 @@ image-slot{display:block;width:100%;height:100%}
 <section style="padding:80px 56px 120px;max-width:1280px;margin:0 auto">
 <div data-reveal style="position:relative;overflow:hidden;border-radius:24px;background:#95ABD9;padding:60px;box-shadow:0 24px 60px rgba(55,28,7,.22)">
 <div style="position:relative;max-width:720px">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:rgba(255,252,247,.8);margin-bottom:20px">It Grows Itself</div>
-<h2 style="font:400 50px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 20px">Every guest is a content creator.</h2>
-<p style="font:400 18px/1.7 'Space Grotesk';color:rgba(255,252,247,.92);margin:0">Divers already tag Wild Hawaii in their own jaw-dropping shots. We turn that into a feature that highlights guest photos on the site and feed &mdash; every trip becomes free, authentic marketing that fills the gallery and builds the brand on autopilot.</p>
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:rgba(55,28,7,.75);margin-bottom:20px">It Grows Itself</div>
+<h2 style="font:400 50px/1.05 'DM Serif Display';color:#371C07;margin:0 0 20px">Every guest is a content creator.</h2>
+<p style="font:400 18px/1.7 'Space Grotesk';color:rgba(55,28,7,.85);margin:0">Divers already tag Wild Hawaii in their own jaw-dropping shots. We turn that into a feature that highlights guest photos on the site and feed &mdash; every trip becomes free, authentic marketing that fills the gallery and builds the brand on autopilot.</p>
 </div>
 </div>
 <div data-reveal data-reveal-delay="100" style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
@@ -657,22 +672,22 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
 <div data-reveal style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Search (SEO)</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Rank for 'Kona snorkel tours,' 'manta night dive,' and more &mdash; the searches travelers already make.</p>
 </div>
 <div data-reveal data-reveal-delay="80" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 11l8-4M8 13l8 4"/></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 11l8-4M8 13l8 4"/></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Social</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Turn the photo library into a steady Instagram presence that feeds the site and builds a community.</p>
 </div>
 <div data-reveal data-reveal-delay="160" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Google Presence</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Dialed-in Google Business profile, maps, and reviews so they show up the moment someone looks.</p>
 </div>
 <div data-reveal data-reveal-delay="240" style="padding:34px 0 34px 26px">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7h-5M21 7v5"/></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7h-5M21 7v5"/></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Ads (when ready)</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Once organic is working, paid ads pour fuel on it &mdash; optional, and only when it pays off.</p>
 </div>
