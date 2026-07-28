@@ -15,7 +15,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--content-edge:max(40px,calc((100vw - 1200px)/2))}
-body{margin:0;background:#F6EFE1;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#1A1712;overflow-x:hidden}
+body{margin:0;background:#F6EEDF;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#371C07;overflow-x:hidden}
 .fullbleed{width:100vw;margin-left:calc(50% - 50vw)}
 .wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
 a{color:inherit}
@@ -31,27 +31,27 @@ image-slot{display:block;width:100%;height:100%}
 .bar-link__arrow{font-family:'Space Grotesk',sans-serif;font-size:.78em;line-height:1;transition:transform .25s ease}
 .bar-link:hover .bar-link__arrow{transform:translateX(7px)}
 .work-marquee{position:relative;z-index:2;overflow:visible;margin-bottom:-32px;pointer-events:none}
-.work-marquee__track{display:flex;width:max-content;white-space:nowrap;animation:mq 34s linear infinite;font:400 clamp(110px,13vw,180px)/1 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:-.018em;word-spacing:1vw;text-transform:uppercase;color:#1A1712}
+.work-marquee__track{display:flex;width:max-content;white-space:nowrap;animation:mq 34s linear infinite;font:400 clamp(110px,13vw,180px)/1 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:-.018em;word-spacing:1vw;text-transform:uppercase;color:#371C07}
 .work-marquee__phrase{display:inline-flex;align-items:center}
-.work-marquee__phrase::after{content:'✦';display:inline-flex;align-items:center;justify-content:center;width:10vw;flex:none;color:#6A5AE0;font:400 .48em/1 'Space Grotesk',sans-serif}
+.work-marquee__phrase::after{content:'✦';display:inline-flex;align-items:center;justify-content:center;width:10vw;flex:none;color:#95ABD9;font:400 .48em/1 'Space Grotesk',sans-serif}
 .project-grid{position:relative;width:auto;max-width:1100px;margin:0 var(--content-edge);padding:0 0 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 52px}
-.project-card{position:relative;display:block;color:#1A1712;text-decoration:none}
+.project-card{position:relative;display:block;color:#371C07;text-decoration:none}
 .project-card:nth-child(odd){z-index:3}
 .project-card:nth-child(even){z-index:1}
-.project-card__media{position:relative;overflow:hidden;aspect-ratio:5/4;background:#DED8C9;border:1.5px solid #1A1712}
+.project-card__media{position:relative;overflow:hidden;aspect-ratio:5/4;background:#DED8C9;border:1.5px solid #371C07}
 .project-card image-slot{transition:transform .45s cubic-bezier(.16,1,.3,1)}
 .project-card:hover image-slot{transform:scale(1.025)}
 .project-card__meta{padding-top:18px}
 .project-card__title{margin:0;font:800 clamp(25px,2.6vw,34px)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
 .project-card__subtitle{margin:8px 0 0;color:#6A6257;font:400 15px/1.5 'Space Grotesk',sans-serif}
 .streamer-divider{position:relative;z-index:5;height:168px;margin-bottom:-68px;overflow:visible;background:transparent;pointer-events:none}
-.streamer{position:absolute;left:-8vw;width:116vw;height:46px;display:flex;align-items:center;border:1.5px solid #1A1712;color:#1A1712;white-space:nowrap;font:600 21px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.025em;text-transform:uppercase;box-shadow:0 3px 0 rgba(26,23,18,.08)}
-.streamer--lime{top:55px;background:#CEFF32;transform:rotate(5deg)}
-.streamer--lavender{top:58px;background:rgba(158,158,255,.72);transform:rotate(-5deg)}
+.streamer{position:absolute;left:-8vw;width:116vw;height:46px;display:flex;align-items:center;border:1.5px solid #371C07;color:#371C07;white-space:nowrap;font:600 21px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.025em;text-transform:uppercase;box-shadow:0 3px 0 rgba(55,28,7,.08)}
+.streamer--lime{top:55px;background:#EEE986;transform:rotate(5deg)}
+.streamer--lavender{top:58px;background:rgba(232,190,248,.72);transform:rotate(-5deg)}
 .streamer__content{display:flex;align-items:center;gap:14px;width:max-content;padding:0 18px}
 .streamer__content span{flex:none}
 .streamer__divider{flex:none;font:400 .72em/1 'Space Grotesk',sans-serif}
-.about-editorial{display:grid;grid-template-columns:56% 44%;min-height:563px;background:#F6EFE1;border-bottom:1.5px solid #1A1712}
+.about-editorial{display:grid;grid-template-columns:56% 44%;min-height:563px;background:#F6EEDF;border-bottom:1.5px solid #371C07}
 .about-editorial__copy{display:flex;align-items:center;padding:48px clamp(44px,8vw,120px)}
 .about-editorial__inner{position:relative;top:6px;width:100%;max-width:520px}
 .about-editorial__eyebrow{margin:0 0 14px;font:600 13px/1 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.04em}
@@ -60,14 +60,14 @@ image-slot{display:block;width:100%;height:100%}
 .about-editorial__lead{max-width:390px;margin:22px 0 0;font:500 14px/1.4 'Space Grotesk',sans-serif;text-transform:uppercase}
 .about-editorial__lead strong{font-weight:700}
 .about-editorial__body{max-width:470px;margin:24px 0 0;color:#3F3A33;font:400 15px/1.55 'Space Grotesk',sans-serif}
-.about-editorial__link{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding-bottom:3px;border-bottom:1.5px solid currentColor;color:#1A1712;text-decoration:none;font:500 26px/1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
+.about-editorial__link{display:inline-flex;align-items:center;gap:12px;margin-top:26px;color:#371C07;text-decoration:none;font:500 26px/1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
 .about-editorial__link span{transition:transform .25s ease}
 .about-editorial__link:hover span{transform:translateX(6px)}
-.about-editorial__portrait{position:relative;isolation:isolate;min-height:563px;overflow:hidden;background:#D8D5CE;border-left:1.5px solid #1A1712}
+.about-editorial__portrait{position:relative;isolation:isolate;min-height:563px;overflow:hidden;background:#D8D5CE;border-left:1.5px solid #371C07}
 .about-editorial__portrait image-slot{position:relative;z-index:0;width:100%;height:100%;min-height:563px;filter:saturate(.88) contrast(.98) brightness(.985) sepia(.02)}
-.about-editorial__portrait::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,transparent 36%,rgba(27,21,17,.1) 130%),linear-gradient(112deg,rgba(246,239,225,.07),rgba(106,90,224,.02) 58%,rgba(26,23,18,.045));mix-blend-mode:soft-light}
+.about-editorial__portrait::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,transparent 36%,rgba(27,21,17,.1) 130%),linear-gradient(112deg,rgba(246,238,223,.07),rgba(149,171,217,.02) 58%,rgba(55,28,7,.045));mix-blend-mode:soft-light}
 .about-editorial__portrait::after{content:"";position:absolute;inset:-20%;z-index:2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.04;mix-blend-mode:overlay;transform:rotate(.01deg)}
-@media(max-width:900px){.about-editorial{grid-template-columns:1fr}.about-editorial__copy{padding:56px var(--content-edge)}.about-editorial__inner{max-width:620px}.about-editorial__portrait{min-height:507px;border-left:0;border-top:1.5px solid #1A1712}.about-editorial__portrait image-slot{min-height:507px}}
+@media(max-width:900px){.about-editorial{grid-template-columns:1fr}.about-editorial__copy{padding:56px var(--content-edge)}.about-editorial__inner{max-width:620px}.about-editorial__portrait{min-height:507px;border-left:0;border-top:1.5px solid #371C07}.about-editorial__portrait image-slot{min-height:507px}}
 @media(max-width:720px){:root{--content-edge:24px}.project-grid{grid-template-columns:1fr;gap:38px}.work-marquee{margin-bottom:-18px}.project-card{z-index:3!important}.project-card__meta{padding-top:14px}.streamer-divider{height:126px;margin-bottom:-48px}.streamer{height:38px;font-size:18px;left:-14vw;width:128vw}.streamer--lime{top:40px;transform:rotate(7deg)}.streamer--lavender{top:43px;transform:rotate(-7deg)}.about-editorial__copy{padding-top:48px;padding-bottom:52px}.about-editorial__title{font-size:42px}.about-editorial__lead{margin-top:20px}.about-editorial__body{margin-top:24px}.about-editorial__portrait,.about-editorial__portrait image-slot{min-height:419px}.bar-link{padding-top:24px;padding-bottom:24px}.bar-link__label{gap:10px}}
 </style>
 </helmet>
@@ -78,20 +78,20 @@ image-slot{display:block;width:100%;height:100%}
 <header style="padding:0 0 16px">
 <div style="position:relative;overflow:hidden;border-radius:0 0 100px 100px;min-height:640px;display:flex;flex-direction:column;background:#EC2B7A">
 <div style="position:absolute;inset:0;z-index:0"><image-slot id="home-hero" shape="rect" fit="cover" src="assets/mindy-hero-sharp.png" placeholder="Drop your hero portrait"></image-slot></div>
-<div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(158,158,255,.4) 0%,rgba(206,255,50,.38) 100%)"></div>
-<div style="position:absolute;width:520px;height:520px;left:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,#9E9EFF,transparent 62%);filter:blur(60px);opacity:.55;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite;z-index:1;pointer-events:none"></div>
-<div style="position:absolute;width:460px;height:460px;right:-100px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,#CEFF32,transparent 62%);filter:blur(70px);opacity:.72;mix-blend-mode:screen;animation:drift2 22s ease-in-out infinite;z-index:1;pointer-events:none"></div>
+<div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(232,190,248,.4) 0%,rgba(238,233,134,.38) 100%)"></div>
+<div style="position:absolute;width:520px;height:520px;left:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(60px);opacity:.55;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite;z-index:1;pointer-events:none"></div>
+<div style="position:absolute;width:460px;height:460px;right:-100px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,#EEE986,transparent 62%);filter:blur(70px);opacity:.72;mix-blend-mode:screen;animation:drift2 22s ease-in-out infinite;z-index:1;pointer-events:none"></div>
 
 <nav style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 56px 22px 28px">
 <div></div>
-<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#fff">
+<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#FFFCF7">
 <a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="#about" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a>
 </div>
 </nav>
 
 <div style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;padding-top:130px">
 
-<img src="assets/wordmark-white.svg" alt="Mindy Caito" style="width:min(94%,960px);height:auto;margin:0;filter:drop-shadow(0 7px 26px rgba(0,0,0,.32))"><div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 4px 34px 44px; font: 700 16px/1 'Space Mono'; letter-spacing: .16em; text-transform: uppercase; color: #fff; width: min(94%,960px)">
+<img src="assets/wordmark-white.svg" alt="Mindy Caito" style="width:min(94%,960px);height:auto;margin:0;filter:drop-shadow(0 7px 26px rgba(0,0,0,.32))"><div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 4px 34px 44px; font: 700 16px/1 'Space Mono'; letter-spacing: .16em; text-transform: uppercase; color: #FFFCF7; width: min(94%,960px)">
 <span style="text-align: center">UX / UI Designer</span>
 <span style="opacity:.55">·</span>
 <span style="text-align: center">Brand · Web</span>
@@ -104,8 +104,8 @@ image-slot{display:block;width:100%;height:100%}
 
 <!-- STATEMENT -->
 <section class="wrap" style="padding-top:90px;padding-bottom:90px">
-<div data-reveal="" style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:30px"><br></div>
-<h2 data-reveal="" style="font:800 clamp(34px,4.4vw,60px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:1040px;margin:0 0 48px">Creating thoughtful experiences and memorable brands that <span style="background:linear-gradient(180deg,transparent 62%,#9E9EFF 62% 91%,transparent 91%);padding:0 3px">connect.</span></h2>
+<div data-reveal="" style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:30px"><br></div>
+<h2 data-reveal="" style="font:800 clamp(34px,4.4vw,60px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:1040px;margin:0 0 48px">Creating thoughtful experiences and memorable brands that <span style="background:linear-gradient(180deg,transparent 62%,#E8BEF8 62% 91%,transparent 91%);padding:0 3px">connect.</span></h2>
 <div data-reveal="" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:840px">
 <p style="font:400 16px/1.7 'Space Grotesk';color:#5c554a;margin:0">I'm a multidisciplinary designer who lives where usability meets identity. For eight years I've helped founders turn cluttered digital experiences into focused work people actually enjoy — and remember.</p>
 <p style="font:400 16px/1.7 'Space Grotesk';color:#5c554a;margin:0">Every project starts with real research and ends with a system: type, color, motion, and copy working together so the brand feels like one confident voice from the first tap to the final CTA.</p>
@@ -113,10 +113,10 @@ image-slot{display:block;width:100%;height:100%}
 </section>
 
 <!-- COLORED BAR LINKS (full-bleed) -->
-<section class="fullbleed" style="margin-bottom:72px;border-top:2px solid #1A1712;border-bottom:2px solid #1A1712">
-<a href="#work" class="bar-link" style="background:#9E9EFF;color:#1A1712;border-bottom:2px solid #1A1712"><span class="bar-link__label">View my work <span class="bar-link__arrow">→</span></span></a>
-<a href="#about" class="bar-link" style="background:#6A5AE0;color:#F6EFE1;border-bottom:2px solid #1A1712"><span class="bar-link__label">About me <span class="bar-link__arrow">→</span></span></a>
-<a href="#contact" class="bar-link" style="background:#CEFF32;color:#1A1712"><span class="bar-link__label">Let's talk <span class="bar-link__arrow">→</span></span></a>
+<section class="fullbleed" style="margin-bottom:72px;border-top:2px solid #371C07;border-bottom:2px solid #371C07">
+<a href="#work" class="bar-link" style="background:#E8BEF8;color:#371C07;border-bottom:2px solid #371C07"><span class="bar-link__label">View my work <span class="bar-link__arrow">→</span></span></a>
+<a href="#about" class="bar-link" style="background:#95ABD9;color:#F6EEDF;border-bottom:2px solid #371C07"><span class="bar-link__label">About me <span class="bar-link__arrow">→</span></span></a>
+<a href="#contact" class="bar-link" style="background:#EEE986;color:#371C07"><span class="bar-link__label">Let's talk <span class="bar-link__arrow">→</span></span></a>
 </section>
 
 <!-- FEATURED PROJECTS -->
@@ -169,19 +169,19 @@ image-slot{display:block;width:100%;height:100%}
 </section>
 
 <!-- FOOTER -->
-<footer id="contact" class="fullbleed" style="background:#F6EFE1;border-top:0;padding:70px 0 60px;scroll-margin-top:20px">
+<footer id="contact" class="fullbleed" style="background:#F6EEDF;border-top:0;padding:70px 0 60px;scroll-margin-top:20px">
 <div class="wrap" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
 <div>
 <h3 style="font:400 clamp(38px,5vw,64px)/1 'DM Serif Display',serif;margin:0 0 26px">Let's connect</h3>
 <div style="display:flex;gap:12px">
-<a href="#contact" style="width:46px;height:46px;border:1.5px solid #1A1712;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1712;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
-<a href="#contact" style="width:46px;height:46px;border:1.5px solid #1A1712;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1712;text-decoration:none;font:700 14px 'Space Grotesk'">in</a>
-<a href="#contact" style="width:46px;height:46px;border:1.5px solid #1A1712;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1A1712;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle></svg></a>
+<a href="#contact" style="width:46px;height:46px;border:1.5px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="#contact" style="width:46px;height:46px;border:1.5px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none;font:700 14px 'Space Grotesk'">in</a>
+<a href="#contact" style="width:46px;height:46px;border:1.5px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle></svg></a>
 </div>
 <div style="font:400 14px 'Space Grotesk';color:#9c9384;margin-top:26px">mindycaito.com</div>
 </div>
 <div style="text-align:right">
-<div style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:20px">Pages</div>
+<div style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:20px">Pages</div>
 <div style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="#about" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a></div>
 </div>
 </div>
