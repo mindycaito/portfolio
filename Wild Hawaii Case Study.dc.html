@@ -16,7 +16,13 @@
 <script src="./image-slot.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F6EEDF;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+/* Clip sideways overflow at the ROOT. Full-bleed art and offset panels are
+   meant to run past the page edge; they should be cut off at the viewport,
+   not make the page scroll sideways. `clip` is preferred over `hidden`
+   because it clips WITHOUT creating a scroll container; `hidden` is listed
+   first as a fallback for browsers without `clip`. */
+html{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:#F6EEDF;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
 image-slot{display:block;width:100%;height:100%}
 .dv-turn{padding:52px 56px 64px;scroll-margin-top:16px}
@@ -48,16 +54,16 @@ image-slot{display:block;width:100%;height:100%}
 .dv-opts>.dv-opt:last-child h2.wh-cta-title{font-size:clamp(56px,8vw,88px)!important}
 /* TABLET */
 @media(max-width:900px){
-  .dv-opts>.dv-opt:last-child nav{padding:22px 32px!important}
-  .dv-opts>.dv-opt:last-child nav>div:last-child{gap:20px!important}
-  .dv-opts>.dv-opt:last-child nav>div:last-child a{display:inline-block;padding:6px 2px}
+  .dv-opts>.dv-opt:last-child 
+  .dv-opts>.dv-opt:last-child 
+  .dv-opts>.dv-opt:last-child 
   .dv-opts>.dv-opt:last-child header{padding:48px 32px 64px!important}
   .dv-opts>.dv-opt:last-child .wh-hero-top,.dv-opts>.dv-opt:last-child .wh-hero-bottom{max-width:100%!important}
   .dv-opts>.dv-opt:last-child .wh-hero-top{margin-bottom:28px}
   .dv-opts>.dv-opt:last-child .wh-hero-top h1{font-size:clamp(52px,9vw,92px)!important}
-  .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(34px,6vw,60px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(34px,6.4vw,60px)!important}
   .dv-opts>.dv-opt:last-child .wh-hero-lead,.dv-opts>.dv-opt:last-child .wh-hero-body{max-width:100%!important}
-  .dv-opts>.dv-opt:last-child .wh-hero-mockup{position:relative!important;top:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:440px;margin:0 0 28px}
+  .dv-opts>.dv-opt:last-child .wh-hero-mockup{position:relative!important;top:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:100%;margin:0 0 68px}
   .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{width:26%!important;height:auto!important;aspect-ratio:132/270!important;right:-10px!important;bottom:-28px!important}
   .dv-opts>.dv-opt:last-child section{padding-left:32px!important;padding-right:32px!important}
   .dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(4,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
@@ -65,16 +71,16 @@ image-slot{display:block;width:100%;height:100%}
   .dv-opts>.dv-opt:last-child [style*="grid-row:span 2"]{grid-row:auto!important}
 }
 /* MOBILE */
-@media(max-width:600px){
+@media(max-width:720px){
   .dv-opts>.dv-opt:last-child h1{font-size:44px!important}
-  .dv-opts>.dv-opt:last-child .wh-hero-top h1{font-size:44px!important}
-  .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(28px,8vw,40px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top h1{font-size:clamp(44px,9vw,65px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(28px,6.4vw,46px)!important}
   .dv-opts>.dv-opt:last-child .wh-hero-mockup{max-width:100%!important}
   .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{width:30%!important}
   .dv-opts>.dv-opt:last-child h2{font-size:32px!important}
-  .dv-opts>.dv-opt:last-child nav{padding:18px 20px!important}
-  .dv-opts>.dv-opt:last-child nav>div:last-child{gap:10px!important;font-size:9px!important}
-  .dv-opts>.dv-opt:last-child nav>div:last-child a{display:inline-block;padding:10px 3px}
+  .dv-opts>.dv-opt:last-child 
+  .dv-opts>.dv-opt:last-child 
+  .dv-opts>.dv-opt:last-child 
   .dv-opts>.dv-opt:last-child header{padding:36px 20px 56px!important}
   .dv-opts>.dv-opt:last-child section{padding-left:20px!important;padding-right:20px!important}
   .dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(4,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(3,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr 1fr"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr auto"]{grid-template-columns:1fr!important}
@@ -82,6 +88,9 @@ image-slot{display:block;width:100%;height:100%}
   .dv-opts>.dv-opt:last-child [style*="grid-auto-rows:230px"]{grid-auto-rows:220px!important}
   .dv-opts>.dv-opt:last-child footer [style*="text-align:right"]{text-align:left!important;margin-top:24px}
 }
+nav>div:last-child a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
+nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,clamp(319px,calc(442.7px - 10.31vw),400px))}
+@media(max-width:720px){nav{justify-content:center}nav>div:last-child{gap:0!important;width:min(97%,400px)}}
 </style>
 </helmet>
 
@@ -94,7 +103,7 @@ image-slot{display:block;width:100%;height:100%}
 <div class="dv-card" style="background:#0b0b10;color:#F6EFE1;font-family:'Archivo',sans-serif">
 
 <!-- NAV -->
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:26px 56px;position:relative;z-index:5">
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px);position:relative;z-index:5">
 <div style="font:800 17px/1 'Archivo';letter-spacing:-.01em">MINDY<span style="color:#6A5AE0">.</span>CAITO</div>
 <div style="display:flex;gap:34px;font:700 11px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#A29DB2">
 <a href="#1a" style="text-decoration:none">Home</a><a href="#1a" style="text-decoration:none;color:#F6EFE1">Works</a><a href="#1a" style="text-decoration:none">About</a><a href="#1a" style="text-decoration:none">Contact</a>
@@ -189,7 +198,7 @@ image-slot{display:block;width:100%;height:100%}
 <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
 <div data-reveal>
 <div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#8f8a9c;text-align:center;margin-bottom:20px">Before</div>
-<div style="width:210px;height:430px;margin:0 auto 26px;background:#2a2833;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.4);filter:grayscale(1) brightness(.8)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#3a3846"><image-slot id="ra-before-phone" shape="rect" placeholder="Old mobile"></image-slot></div></div>
+<div style="width:210px;height:430px;margin:0 auto 26px;background:#2a2833;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.4) brightness(.8)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#3a3846"><image-slot id="ra-before-phone" shape="rect" placeholder="Old mobile"></image-slot></div></div>
 <div style="display:flex;flex-direction:column;gap:11px;max-width:260px;margin:0 auto">
 <span style="align-self:flex-start;font:600 13px/1 'Archivo';color:#b8b3c4;background:#191622;border:1px solid rgba(255,255,255,.08);padding:11px 16px;border-radius:30px;transform:rotate(-2deg)">&#8226;&nbsp; Cluttered navigation</span>
 <span style="align-self:flex-end;font:600 13px/1 'Archivo';color:#b8b3c4;background:#191622;border:1px solid rgba(255,255,255,.08);padding:11px 16px;border-radius:30px;transform:rotate(1.5deg)">&#8226;&nbsp; No visual hierarchy</span>
@@ -324,7 +333,7 @@ image-slot{display:block;width:100%;height:100%}
 <section style="padding:80px 56px 120px;max-width:1280px;margin:0 auto">
 <div data-reveal style="position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(120deg,#1c1830,#241b3d);border:1px solid rgba(106,90,224,.3);padding:60px">
 <div style="position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#9E9EFF,transparent 62%);filter:blur(40px);opacity:.5"></div>
-<div style="position:relative;max-width:720px">
+<div style="position:relative">
 <div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#CEFF32;margin-bottom:20px">It Grows Itself</div>
 <h2 style="font:400 48px/1.05 'Instrument Serif';margin:0 0 20px">Every guest is a content creator.</h2>
 <p style="font:400 18px/1.7 'Archivo';color:#C3BFCE;margin:0">Divers already tag Wild Hawaii in their own jaw-dropping shots. We turn that into a feature that highlights guest photos on the site and feed &mdash; every trip becomes free, authentic marketing that fills the gallery and builds the brand on autopilot.</p>
@@ -434,9 +443,9 @@ image-slot{display:block;width:100%;height:100%}
 <div style="position:absolute;width:420px;height:420px;left:38%;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.28;animation:drift 24s ease-in-out infinite;z-index:0"></div>
 
 <!-- NAV -->
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:26px 56px;position:relative;z-index:5">
-<a href="index.html" style="font:700 18px/1 'Space Grotesk';letter-spacing:-.01em;text-decoration:none">MINDY<span style="color:#95ABD9">.</span>CAITO</a>
-<div style="display:flex;gap:32px;font:700 11px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#7a7266">
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px);position:relative;z-index:5">
+<div></div>
+<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#371C07">
 <a href="index.html" style="text-decoration:none">Home</a><a href="index.html#work" style="text-decoration:none;color:#371C07">Work</a><a href="index.html#about" style="text-decoration:none">About</a><a href="index.html#contact" style="text-decoration:none">Contact</a>
 </div>
 </nav>
@@ -451,11 +460,11 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div class="wh-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
 <div style="background:#371C07;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
-<div style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc"><image-slot id="sb-hero-laptop" shape="rect" placeholder="Desktop hero shot"></image-slot></div>
+<div style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc"><video class="wh-clip" autoplay muted loop playsinline preload="metadata" poster="assets/wild-hawaii-media/wh-desktop-4x3.jpg" style="display:block;width:100%;height:100%;object-fit:cover;background:url(assets/wild-hawaii-media/wh-desktop-4x3.jpg) center/cover no-repeat"><source src="assets/wild-hawaii-media/wh-desktop-4x3.webm" type="video/webm"><source src="assets/wild-hawaii-media/wh-desktop-4x3.mp4" type="video/mp4"></video></div>
 <div style="height:14px;background:#2a251d;border-radius:0 0 10px 10px;margin-top:2px"></div>
 </div>
 <div style="height:6px;width:70%;margin:0 auto;background:#c8bda8;border-radius:0 0 8px 8px"></div>
-<div class="wh-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:#371C07;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><image-slot id="sb-hero-phone" shape="rect" placeholder="Mobile"></image-slot></div></div>
+<div class="wh-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:#371C07;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><video class="wh-clip" autoplay muted loop playsinline preload="metadata" poster="assets/wild-hawaii-media/wh-mobile.jpg" style="display:block;width:100%;height:100%;object-fit:cover;background:url(assets/wild-hawaii-media/wh-mobile.jpg) center/cover no-repeat"><source src="assets/wild-hawaii-media/wh-mobile.mp4" type="video/mp4"><source src="assets/wild-hawaii-media/wh-mobile.webm" type="video/webm"></video></div></div>
 </div>
 <div class="wh-hero-bottom" style="max-width:calc(52.5% - 20px)">
 <p class="wh-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:22px 0 32px">Wild Hawaii creates unforgettable moments on the water through guided snorkeling tours, private charters, and unique marine wildlife encounters. This concept explores how a stronger digital presence can inspire more travelers to discover these experiences, build trust before they book, and ultimately drive more charter reservations.</p>
@@ -523,7 +532,7 @@ image-slot{display:block;width:100%;height:100%}
 <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
 <div data-reveal>
 <div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#9c9384;text-align:center;margin-bottom:20px">Before</div>
-<div style="width:210px;height:430px;margin:0 auto 26px;background:#d8cfbd;border-radius:34px;padding:9px;box-shadow:0 24px 44px rgba(55,28,7,.2);filter:grayscale(1)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#c2b9a6"><image-slot id="sb-before-phone" shape="rect" placeholder="Old mobile"></image-slot></div></div>
+<div style="width:210px;height:430px;margin:0 auto 26px;background:#371C07;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#c2b9a6"><image-slot id="sb-before-phone" shape="rect" fit="cover" src="assets/wild-hawaii-before-mobile.png" placeholder="Old mobile"></image-slot></div></div>
 <div style="display:flex;flex-direction:column;gap:11px;max-width:260px;margin:0 auto">
 <span style="font:600 13px/1 'Space Grotesk';color:#371C07;background:#F6EEDF;border:1.5px solid #371C07;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Cluttered navigation</span>
 <span style="font:600 13px/1 'Space Grotesk';color:#371C07;background:#F6EEDF;border:1.5px solid #371C07;padding:11px 16px;border-radius:12px">&#8226;&nbsp; No visual hierarchy</span>
@@ -551,16 +560,16 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
 <div data-reveal style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot id="sb-logo" shape="rect" fit="contain" placeholder="Logo redesign"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot id="sb-logo" shape="rect" fit="cover" src="assets/wild-hawaii-logo-redesign.jpg" placeholder="Logo redesign"></image-slot></div>
 <div style="position:absolute;left:22px;bottom:22px;background:#E8BEF8;color:#371C07;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;WORDMARK</div>
 </div>
-<div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#371C07;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 16px">A Better First Impression.</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(255,252,247,.85);margin:0">Simple, bold, and built to scale, the new logo creates a more recognizable foundation for the Wild Hawaii brand and directly connects to its most iconic ocean experiences.</p>
+<div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#371C07;container-type:inline-size;padding:clamp(24px,7cqi,40px);display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';font-size:clamp(26px,11.2cqi,66px);color:#FFFCF7;margin:0 0 clamp(10px,3.2cqi,22px)">A Better First Impression.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';font-size:clamp(14px,5.4cqi,31px);color:rgba(255,252,247,.85);margin:0">Simple, bold, and built to scale, the new logo creates a more recognizable foundation for the Wild Hawaii brand and directly connects to its most iconic ocean experiences.</p>
 </div>
-<div data-reveal style="border-radius:20px;overflow:hidden;background:#95ABD9;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 16px">The Details Beneath the Surface.</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(255,252,247,.88);margin:0">A custom pattern adds depth to the brand system, creating a recognizable element that carries the Wild Hawaii experience across every platform.</p>
+<div data-reveal style="border-radius:20px;overflow:hidden;background:#95ABD9;container-type:inline-size;padding:clamp(24px,7cqi,40px);display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';font-size:clamp(26px,11.2cqi,66px);color:#FFFCF7;margin:0 0 clamp(10px,3.2cqi,22px)">The Details Beneath<br>the Surface.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';font-size:clamp(14px,5.4cqi,31px);color:rgba(255,252,247,.88);margin:0">A custom pattern adds depth to the brand system, creating a recognizable element that carries the Wild Hawaii experience across every platform.</p>
 </div>
 <div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
 <div style="position:absolute;inset:0"><image-slot id="sb-pattern" shape="rect" placeholder="Brand pattern"></image-slot></div>
@@ -620,7 +629,7 @@ image-slot{display:block;width:100%;height:100%}
 <!-- EVERY GUEST IS A CONTENT CREATOR -->
 <section style="padding:80px 56px 120px;max-width:1280px;margin:0 auto">
 <div data-reveal style="position:relative;overflow:hidden;border-radius:24px;background:#371C07;padding:60px;box-shadow:0 24px 60px rgba(55,28,7,.22)">
-<div style="position:relative;max-width:720px">
+<div style="position:relative">
 <div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:rgba(255,252,247,.75);margin-bottom:20px">06 &mdash; Community Growth</div>
 <h2 style="font:400 50px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 20px">Turning Guests Into Brand Advocates</h2>
 <p style="font:400 18px/1.7 'Space Grotesk';color:rgba(255,252,247,.85);margin:0">The best marketing often comes from the people who experience the adventure firsthand. By creating more opportunities to showcase guest stories, photos, and experiences, Wild Hawaii can strengthen community connections, increase engagement, and continue growing through authentic content.</p>
@@ -674,14 +683,14 @@ image-slot{display:block;width:100%;height:100%}
 
 
 <!-- CTA -->
-<section style="position:relative;overflow:hidden;padding:130px 56px">
-<div style="position:absolute;inset:0"><image-slot id="sb-cta-bg" shape="rect" fit="cover" placeholder="Background photo"></image-slot></div>
-<div style="position:absolute;inset:0;background:#F6EEDF;opacity:.55"></div>
+<section style="position:relative;overflow:hidden;padding:clamp(130px,16vw,230px) 56px">
+<div style="position:absolute;inset:0"><image-slot id="sb-cta-bg" shape="rect" fit="cover" src="assets/wild-hawaii-cta-sharks.jpg" placeholder="Background photo"></image-slot></div>
+<div style="position:absolute;inset:0;background:#371C07;opacity:.10"></div>
 <div style="position:absolute;width:520px;height:520px;left:-80px;top:-120px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(70px);opacity:.5"></div>
 <div style="position:absolute;width:480px;height:480px;right:-60px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.4"></div>
 <div data-reveal style="position:relative;text-align:center;max-width:820px;margin:0 auto">
-<h2 class="wh-cta-title" style="font:400 88px/1 'DM Serif Display';color:#371C07;margin:0 0 22px">Ready to Dive In?</h2>
-<p style="font:500 16px/1.6 'Space Grotesk';color:#3a2a12;margin:0 0 38px">Experience the redesigned Wild Hawaii website and see how a stronger visual story, streamlined user journey, and thoughtful design decisions work together to guide travelers from discovery to booking.</p>
+<h2 class="wh-cta-title" style="font:400 88px/1 'DM Serif Display';color:#FFFCF7;margin:0 0 22px">Ready to Dive In?</h2>
+<p style="font:500 16px/1.6 'Space Grotesk';color:rgba(255,252,247,.85);margin:0 0 38px">Experience the redesigned Wild Hawaii website and see how a stronger visual story, streamlined user journey, and thoughtful design decisions work together to guide travelers from discovery to booking.</p>
 <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
 <a href="#overview" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#E8BEF8;color:#371C07;font:700 15px/1 'Space Grotesk';padding:19px 30px;border-radius:44px;border:1px solid #371C07">Explore the live prototype <span style="font-size:16px">&#8594;</span></a>
 </div>
@@ -782,6 +791,102 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 }
+</script>
+<script>
+/* Hero screen recordings. Both clips share one 15s schedule and are cut
+   frame-for-frame against the same progress curve, so they only need to start
+   together — but each decodes independently and drifts, hence the resync. */
+(function () {
+  // support.js re-renders this document through React, which drops the
+  // valueless `muted` and `loop` attributes (`autoplay` and `playsinline`
+  // survive). An unmuted video is never allowed to autoplay, so the clips
+  // load fully and then sit on their poster. Re-apply both as PROPERTIES,
+  // and keep re-applying: a React re-render replaces the nodes, so a
+  // one-shot fix at load would be undone. Re-query for the same reason.
+  var reduce = window.matchMedia &&
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Watchdog state. Keyed weakly so a React re-render that swaps the nodes
+  // simply starts them over rather than leaking entries.
+  var lastT = new WeakMap(), stall = new WeakMap(),
+      tries = new WeakMap(), nextTry = new WeakMap();
+
+  function revive(v) {
+    var now = Date.now();
+    if ((nextTry.get(v) || 0) > now) return;      // respect the backoff
+    var n = (tries.get(v) || 0) + 1;
+    if (n > 12) return;                           // truly dead; stop thrashing
+    tries.set(v, n);
+    // Retry briskly. Each attempt calls load(), which resets the element --
+    // visually a no-op only because the poster is generated from the video's
+    // own first frame and is also painted as the CSS background, so every
+    // intermediate state is the same pixels. Regenerate the poster from the
+    // source instead and this reads as a flicker.
+    nextTry.set(v, now + Math.min(2000, 400 * n));
+    // Still failing after a few goes? Drop to H.264, which has much broader
+    // hardware-decoder support than VP9 and is already shipped as a source.
+    if (n >= 5 && !v.__whMp4) {
+      var mp4 = v.querySelector('source[type="video/mp4"]');
+      if (mp4) { v.__whMp4 = 1; v.src = mp4.src; }
+    }
+    try { v.load(); } catch (e) {}  // clears v.error and re-selects the source
+    v.muted = true; v.loop = true; v.playsInline = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+
+  function tick() {
+    var clips = [].slice.call(document.querySelectorAll('video.wh-clip'));
+    if (!clips.length) return;
+    clips.forEach(function (v) {
+      v.muted = true; v.loop = true; v.playsInline = true;
+      if (reduce) { v.pause(); return; }
+      // On RELOAD (not first load) a clip regularly comes back reporting
+      // paused=false while frozen -- sometimes with MEDIA_ERR_DECODE, some-
+      // times silently stuck at t=0 -- because two VP9 decoders are being
+      // claimed while the previous page still holds its own. The files
+      // themselves decode clean, so recover rather than re-encode: catch
+      // both the error case and "not paused but time is not advancing".
+      if (v.error) { revive(v); return; }
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
+      var prev = lastT.get(v);
+      if (prev !== undefined && v.currentTime === prev) {
+        var s = (stall.get(v) || 0) + 1;
+        stall.set(v, s);
+        if (s >= 3) { stall.set(v, 0); revive(v); }   // ~1.5s frozen
+      } else { stall.set(v, 0); tries.set(v, 0); }
+      lastT.set(v, v.currentTime);
+    });
+    if (reduce) return;
+    // Both clips are cut against one shared schedule, but they decode
+    // independently and can start fractionally apart. Correct with playback
+    // RATE, not by seeking: a seek re-buffers and can cost more time than it
+    // recovers, which loops into a visible stutter every tick. Only a gross
+    // desync is worth a hard seek.
+    var lead = clips[0];
+    if (lead.paused || !lead.duration) return;
+    clips.forEach(function (v) {
+      if (v === lead || v.paused || !v.duration) return;
+      var d = lead.currentTime - v.currentTime;
+      // One clip wrapping before the other shows a near-full-duration delta;
+      // that resolves itself within a tick, so leave it alone.
+      if (Math.abs(d) > lead.duration / 2) { v.playbackRate = 1; return; }
+      if (Math.abs(d) > 2) { v.currentTime = lead.currentTime; v.playbackRate = 1; }
+      else if (Math.abs(d) > 0.25) { v.playbackRate = d > 0 ? 1.04 : 0.96; }
+      else v.playbackRate = 1;
+    });
+  }
+
+  tick();
+  window.addEventListener('load', tick);
+  setInterval(tick, 500);
+
+  // Autoplay refused for any other reason (iOS Low Power Mode) clears on the
+  // first user gesture.
+  var evts = ['pointerdown', 'keydown', 'touchstart'];
+  evts.forEach(function (e) {
+    document.addEventListener(e, tick, { passive: true, once: true });
+  });
+})();
 </script>
 </body>
 </html>
