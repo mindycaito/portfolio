@@ -15,7 +15,15 @@
 <style>
 *{box-sizing:border-box}
 :root{--content-edge:max(40px,calc((100vw - 1200px)/2))}
-body{margin:0;background:#F6EEDF;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#371C07;overflow-x:hidden}
+/* Clip sideways overflow at the ROOT. The marquee and streamers are meant to
+   run wider than the page so the loop reads naturally -- they should be cut
+   off at the viewport edge, not make the page scroll sideways. overflow-x on
+   <body> alone does not reliably do this (it also forced body to overflow-y:
+   auto, making body its own scroll container). `clip` is preferred over
+   `hidden` because it clips WITHOUT creating a scroll container; `hidden` is
+   listed first as a fallback for browsers without `clip`. */
+html{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:#F6EEDF;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#371C07;overflow-x:hidden;overflow-x:clip}
 .fullbleed{width:100vw;margin-left:calc(50% - 50vw)}
 .wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
 a{color:inherit}
@@ -52,16 +60,21 @@ image-slot{display:block;width:100%;height:100%}
 .streamer__content--mobile{display:none}
 .streamer__content span{flex:none}
 .streamer__divider{flex:none;font:400 .72em/1 'Space Grotesk',sans-serif}
-.statement-break-desktop{display:none}
-.statement-break-experiences{display:none}
+/* Both breaks are on at every width so the heading is always the same four
+   lines: "I create digital / experiences / for humans / on computers".
+   Previously -desktop was gated to >=721 and -experiences to >=901, so the
+   heading collapsed to 3 lines from 600-900 and relied on natural wrapping
+   (which happened to give 4 lines only between ~390-480). */
+.statement-break-desktop{display:block}
+.statement-break-experiences{display:block}
 .about-editorial{display:grid;grid-template-columns:56% 44%;min-height:563px;background:#F6EEDF;border-bottom:1.5px solid #371C07}
 .about-editorial__copy{display:flex;align-items:center;padding:48px clamp(44px,8vw,120px)}
 .about-editorial__inner{position:relative;top:6px;width:100%;max-width:520px}
-.about-editorial__title{margin:0;font:800 clamp(38px,4vw,52px)/1.04 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.about-editorial__title{margin:0;font:800 clamp(34px,4.4vw,52px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:1040px}
 .about-editorial__title em{font-style:italic}
-.about-editorial__lead{max-width:390px;margin:22px 0 0;font:500 14px/1.4 'Space Grotesk',sans-serif;text-transform:uppercase}
+.about-editorial__lead{max-width:1040px;margin:22px 0 0;font:500 14px/1.4 'Space Grotesk',sans-serif;text-transform:uppercase}
 .about-editorial__lead strong{font-weight:700}
-.about-editorial__body{max-width:470px;margin:24px 0 0;color:#3F3A33;font:400 15px/1.55 'Space Grotesk',sans-serif}
+.about-editorial__body{max-width:1040px;margin:24px 0 0;color:#5c554a;font:400 16px/1.7 'Space Grotesk',sans-serif}
 .about-editorial__link{display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:#EEE986;color:#371C07;text-decoration:none;font:700 14px/1 'Space Grotesk',sans-serif;padding:16px 24px;border-radius:40px;border:1px solid #371C07}
 .about-editorial__link span{transition:transform .25s ease}
 .about-editorial__link:hover span{transform:translateX(6px)}
@@ -69,20 +82,20 @@ image-slot{display:block;width:100%;height:100%}
 .about-editorial__portrait image-slot{position:relative;z-index:0;width:100%;height:100%;min-height:563px;filter:saturate(.88) contrast(.98) brightness(.985) sepia(.02)}
 .about-editorial__portrait::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,transparent 36%,rgba(27,21,17,.1) 130%),linear-gradient(112deg,rgba(246,238,223,.07),rgba(149,171,217,.02) 58%,rgba(55,28,7,.045));mix-blend-mode:soft-light}
 .about-editorial__portrait::after{content:"";position:absolute;inset:-20%;z-index:2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.04;mix-blend-mode:overlay;transform:rotate(.01deg)}
-@media(max-width:900px){.about-editorial{grid-template-columns:1fr}.about-editorial__copy{padding:56px var(--content-edge)}.about-editorial__inner{max-width:620px}.about-editorial__portrait{min-height:507px;border-left:0;border-top:1.5px solid #371C07}.about-editorial__portrait image-slot{min-height:507px}}
-@media(min-width:721px){.statement-break-desktop{display:block}}
-@media(min-width:721px) and (max-width:900px){.hero-frame{min-height:0!important;height:min(calc(44.44vw + 319.6px),88vh)!important}.hero-typewriter{font-size:clamp(14px,calc(3.889vw - 14.04px),21px)!important;letter-spacing:clamp(0.14px,calc(5.044vw - 36.23px),9.219px)!important;width:min(70.5%,720px)!important}.hero-typewriter__wrap{width:100%!important}}
+/* The about section goes straight from the two-column desktop layout to the
+   mobile treatment -- portrait hidden, that photo re-used as the footer
+   background. The old 721-900 state stacked it into one tall column, which
+   was a third layout nobody asked for; these rules used to start at 720. */
+@media(max-width:900px){.about-editorial__copy{padding-top:48px;padding-bottom:52px}.about-editorial__lead{margin-top:20px}.about-editorial__body{margin-top:24px}.about-editorial{grid-template-columns:1fr!important;padding:78px 24px 88px!important;border-bottom:0!important}.about-editorial__copy,.about-editorial__inner{display:contents!important}.about-editorial__portrait{display:none!important}.about-editorial__title{order:3!important}.about-editorial__lead{order:4!important}.about-editorial__body{order:5!important}.about-editorial__link{order:6!important;justify-self:start!important;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}footer{padding:28px 0 61px!important;min-height:470px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}footer .wrap{grid-template-columns:1fr auto!important;align-items:baseline!important;position:relative!important;z-index:1!important;padding-left:16px!important;padding-right:24px!important}.footer-icon-row{justify-content:flex-start!important}.footer-pages-label{margin:0 0 10px!important;color:#FFFCF7!important;font-weight:900!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links{gap:13px!important;font-size:15px!important}.footer-photo{display:block!important;position:absolute!important;inset:0!important;margin:0!important;border-radius:100px 100px 0 0!important;min-height:0!important;z-index:0!important;overflow:hidden!important}.footer-photo image-slot{min-height:0!important;height:100%!important;transform:translateX(20px) scale(1.22)!important;transform-origin:50% 0%!important;filter:brightness(.82) saturate(1.05)!important}.footer-heading{color:#FFFCF7!important;font-size:28px!important;margin:0 0 16px!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-icon-link{border-color:#FFFCF7!important;color:#FFFCF7!important}.footer-tagline{color:#FFFCF7!important;font-weight:700!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links a{color:#FFFCF7!important;text-shadow:0 1px 4px rgba(20,17,13,.7),0 2px 12px rgba(20,17,13,.45)!important}}
+}
 @media(min-width:901px){.about-editorial__title{margin-top:70px}}
 @media(min-width:901px){.about-editorial__portrait{margin-top:-55px;clip-path:polygon(0% 1.2%,17% 0%,100% 0%,100% 100%,0% 100%)}}
 @media(min-width:901px){.about-editorial{margin-bottom:0}}
 @media(min-width:901px){.about-editorial__copy{transform:translateY(-10px)}}
 @media(min-width:901px){footer{padding:40px 0 20px!important}.footer-heading{font-size:clamp(28px,3.6vw,42px)!important;margin-bottom:12px!important}.footer-tagline{margin-top:12px!important}.footer-nav-links{font-size:16px!important;gap:9px!important}}
-@media(min-width:901px){.statement-break-experiences{display:block}}
 @media(min-width:901px){.about-editorial__link{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}}
 @media(min-width:721px){.hero-blob-yellow{display:none!important}}
-@media(min-width:901px){.hero-frame{min-height:0!important;height:min(720px,88vh)!important}}
 @media(min-width:721px){.hero-tone-gradient{background:linear-gradient(165deg,rgba(232,190,248,.62) 0%,rgba(149,171,217,.58) 45%,rgba(149,171,217,.5) 68%,rgba(55,28,7,.62) 100%)!important}}
-@media(min-width:901px){.hero-typewriter{font-size:21px!important;letter-spacing:.439em!important;transform:translateX(-5px)}}
 .footer-photo{display:none;position:relative;overflow:hidden}
 .footer-photo image-slot{display:block;width:100%;height:100%}
 .footer-photo__gradient{position:absolute;inset:0;pointer-events:none;background:linear-gradient(165deg,rgba(232,190,248,.6) 0%,rgba(149,171,217,.5) 30%,rgba(238,233,134,.55) 100%)}
@@ -95,7 +108,81 @@ image-slot{display:block;width:100%;height:100%}
 .hero-typewriter__spark{display:inline-block;color:#FFFCF7;margin:0 2px}
 @keyframes heroType{0%{width:0}100%{width:100%}}
 @keyframes heroBlink{0%,100%{border-color:transparent}50%{border-color:#FFFCF7}}
-@media(max-width:720px){:root{--content-edge:24px}.project-grid{grid-template-columns:1fr;gap:38px}.work-marquee{margin-bottom:-18px}.work-marquee__track{animation-duration:9s!important}.project-card{z-index:3!important}.project-card__meta{padding-top:14px}.streamer-divider{height:126px;margin-bottom:-48px}.streamer{height:38px;font-size:18px;left:-14vw;width:128vw}.streamer--lime{top:40px;transform:rotate(7deg)}.streamer--lavender{top:43px;transform:rotate(-7deg)}.streamer__content--desktop{display:none!important}.streamer__content--mobile{display:flex!important}.about-editorial__copy{padding-top:48px;padding-bottom:52px}.about-editorial__title{font-size:42px}.about-editorial__lead{margin-top:20px}.about-editorial__body{margin-top:24px}.about-editorial{padding:78px 24px 88px!important;border-bottom:0!important}.about-editorial__copy,.about-editorial__inner{display:contents!important}.about-editorial__portrait{display:none!important}.about-editorial__title{order:3!important}.about-editorial__lead{order:4!important}.about-editorial__body{order:5!important}.about-editorial__link{order:6!important;justify-self:start!important;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}.bar-link{padding-top:24px;padding-bottom:24px}.bar-link__label{gap:10px}footer{padding:28px 0 61px!important;min-height:470px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}footer .wrap{grid-template-columns:1fr auto!important;gap:82px!important;align-items:baseline!important;position:relative!important;z-index:1!important;padding-left:16px!important;padding-right:24px!important}.footer-icon-row{justify-content:flex-start!important}.footer-pages-label{margin:0 0 10px!important;color:#FFFCF7!important;font-weight:900!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links{gap:13px!important;font-size:15px!important}.footer-photo{display:block!important;position:absolute!important;inset:0!important;margin:0!important;border-radius:100px 100px 0 0!important;min-height:0!important;z-index:0!important;overflow:hidden!important}.footer-photo image-slot{min-height:0!important;height:100%!important;transform:translateX(20px) scale(1.22)!important;transform-origin:50% 0%!important;filter:brightness(.82) saturate(1.05)!important}.footer-heading{color:#FFFCF7!important;font-size:28px!important;margin:0 0 16px!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-icon-link{border-color:#FFFCF7!important;color:#FFFCF7!important}.footer-tagline{color:#FFFCF7!important;font-weight:700!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links a{color:#FFFCF7!important;text-shadow:0 1px 4px rgba(20,17,13,.7),0 2px 12px rgba(20,17,13,.45)!important}nav{padding:20px 24px 16px!important;justify-content:center!important}nav>div:last-child{width:97%!important;max-width:960px!important;gap:0!important;justify-content:space-between!important;font-size:16px!important;flex-wrap:wrap}nav a{display:inline-block;padding:8px 2px}.hero-wordmark-img{display:none!important}.hero-wordmark-mobile{display:block!important;order:2;margin:0 auto!important}.hero-wordmark-mobile img{height:24.7vw!important;max-height:238px!important;margin-left:auto!important;margin-right:auto!important;transform:scale(1.06)!important}.hero-wordmark-mobile img:last-child{margin-top:-4px!important}.hero-subtitle-extra{display:none!important}.hero-content-col{justify-content:flex-end!important;padding-bottom:95px!important}.hero-bottom-scrim{display:block!important}.hero-tone-gradient{background:linear-gradient(165deg,rgba(232,190,248,.62) 0%,rgba(149,171,217,.58) 50%,rgba(149,171,217,.58) 78%,rgba(55,28,7,.45) 100%)!important}.hero-blob{display:none!important}.hero-typewriter{order:3!important;width:94%!important;max-width:960px!important;font-size:14px!important;letter-spacing:.01em!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}.statement-section{padding-top:62px!important}.statement-copy{grid-template-columns:1fr!important;text-align:left!important}}
+@media(max-width:720px){:root{--content-edge:24px}.project-grid{grid-template-columns:1fr;gap:38px}.work-marquee{margin-bottom:-18px}.work-marquee__track{animation-duration:9s!important}.project-card{z-index:3!important}.project-card__meta{padding-top:14px}.streamer-divider{height:126px;margin-bottom:-48px}.streamer{height:38px;font-size:18px;left:-14vw;width:128vw}.streamer--lime{top:40px;transform:rotate(7deg)}.streamer--lavender{top:43px;transform:rotate(-7deg)}.streamer__content--desktop{display:none!important}.streamer__content--mobile{display:flex!important}.bar-link{padding-top:24px;padding-bottom:24px}.bar-link__label{gap:10px}.hero-subtitle-extra{display:none!important}.hero-bottom-scrim{display:block!important}.hero-tone-gradient{background:linear-gradient(165deg,rgba(232,190,248,.62) 0%,rgba(149,171,217,.58) 50%,rgba(149,171,217,.58) 78%,rgba(55,28,7,.45) 100%)!important}.hero-blob{display:none!important}.statement-section{padding-top:62px!important}.statement-copy{grid-template-columns:1fr!important;text-align:left!important}}
+
+/* ============================================================================
+   VARIANT C — CLEAN REFACTOR (same maths as A, no !important stack)
+   ---------------------------------------------------------------------------
+   A and B are additive layers that override the old rules. C instead DELETES
+   the rules they were overriding: the hero/nav declarations are gone from the
+   max-width:720px block, the hand-fitted 721-900 hero block is gone entirely,
+   and the two min-width:901px hero overrides are gone. What is left is this
+   single block, which needs no !important because nothing competes with it.
+   This is the version to merge if the maths checks out.
+   ========================================================================== */
+
+.hero-frame{min-height:0;
+  height:clamp(640px,min(calc(44.44vw + 319.6px),88vh),720px)}
+
+.hero-content-col{justify-content:flex-end;
+  padding-top:clamp(90px,9vw,130px);
+  padding-bottom:clamp(95px,calc(59.7px + 8.53vw),182px)}
+
+/* Shared wordmark box: both lockups are centred in the same fluid-height box,
+   so switching line count does not move the wordmark's centre. */
+.hero-wordmark-img,.hero-wordmark-mobile{
+  order:2;width:94%;max-width:960px;margin:0 auto;
+  height:clamp(160px,calc(217.6px - 4vw),201px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-wordmark-img{display:none;object-fit:contain;object-position:center}
+.hero-wordmark-mobile img{height:calc(50% + 2px);width:auto;max-width:100%;
+  object-fit:contain;margin:0 auto}
+.hero-wordmark-mobile img:last-child{margin-top:-4px}
+@media(min-width:721px){
+  .hero-wordmark-img{display:flex}
+  .hero-wordmark-mobile{display:none}
+}
+
+.hero-typewriter{order:3;
+  font-size:clamp(14px,calc(8.05px + 1.437vw),21px);
+  letter-spacing:clamp(0.14px,calc(1.8643vw - 7.578px),9.219px);
+  width:min(94%,720px);margin-left:auto;margin-right:auto;text-align:center}
+.hero-typewriter__wrap{width:auto}
+
+nav{justify-content:space-between;
+  padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px)}
+nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;gap:0;
+  width:min(97%,clamp(319px,calc(442.7px - 10.31vw),400px))}
+nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
+
+.project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+
+
+/* ---------------------------------------------------------------------------
+   STACKED MODE: nav row, wordmark lockup and subtext share ONE column.
+   --lockup-w is a LENGTH, not a percentage: a percentage resolves against each
+   element's own containing block, and nav's box differs from the content
+   column's, so the three would never actually line up. Both boxes are given
+   the same 24px side padding so one centred width lands on the same edges.
+   The 380px cap and the fixed 95px bottom padding together are the face
+   clearance: the lockup is bottom-anchored, so growing it or raising the
+   block lifts its top edge toward her chin. These hold the top at ~48-49%
+   of the frame -- the same clearance the 414 reference has today.
+   --------------------------------------------------------------------------- */
+@media(max-width:720px){
+  .hero-frame{--lockup-w:min(calc(100vw - 48px),380px)}
+  nav{justify-content:center;padding-left:24px;padding-right:24px}
+  nav>div:last-child{width:var(--lockup-w);justify-content:space-between;gap:0}
+  .hero-content-col{padding-left:24px;padding-right:24px;padding-bottom:95px}
+  .hero-wordmark-mobile{width:var(--lockup-w);height:auto;margin:0 auto}
+  /* both lines flush to the same width so the lockup has clean edges to match */
+  .hero-wordmark-mobile img{width:100%;height:auto;max-width:none}
+  /* subtext spans the same column by opening letter-spacing rather than
+     shrinking the type. 32 characters, 0.6em advance in Space Mono. */
+  .hero-typewriter{width:var(--lockup-w);margin:0 auto;
+    letter-spacing:calc(var(--lockup-w)/32 - 0.639em)}
+  .hero-typewriter__wrap{width:100%}
+}
 </style>
 </helmet>
 
@@ -111,19 +198,19 @@ image-slot{display:block;width:100%;height:100%}
 <div class="hero-blob hero-blob-yellow" style="position:absolute;width:460px;height:460px;right:-100px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,#EEE986,transparent 62%);filter:blur(70px);opacity:1;mix-blend-mode:screen;animation:drift2 22s ease-in-out infinite;z-index:1;pointer-events:none"></div>
 <div class="hero-bottom-scrim" style="display:none;position:absolute;left:0;right:0;bottom:0;height:42%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(26,23,18,0) 0%,rgba(26,23,18,.32) 100%)"></div>
 
-<nav style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 56px 22px 28px">
+<nav style="position:relative;z-index:3;display:flex;align-items:center">
 <div></div>
 <div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#FFFCF7">
 <a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="#about" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a>
 </div>
 </nav>
 
-<div class="hero-content-col" style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;padding-top:130px">
+<div class="hero-content-col" style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center">
 
-<img class="hero-wordmark-img" src="assets/wordmark-white.svg" alt="Mindy Caito" style="width:min(94%,960px);height:auto;margin:0;filter:drop-shadow(0 7px 26px rgba(0,0,0,.32))">
-<div class="hero-wordmark-mobile" style="display:none;width:94%;max-width:960px;text-align:center;filter:drop-shadow(0 7px 26px rgba(0,0,0,.32))">
-<img src="assets/wordmark-mindy.svg" alt="Mindy" style="display:block;height:26vw;max-height:250px;width:auto;max-width:100%;margin:0 auto">
-<img src="assets/wordmark-caito.svg" alt="Caito" style="display:block;height:26vw;max-height:250px;width:auto;max-width:100%;margin:-9px auto 0">
+<img class="hero-wordmark-img" src="assets/wordmark-white.svg" alt="Mindy Caito" style="filter:drop-shadow(0 7px 26px rgba(0,0,0,.32))">
+<div class="hero-wordmark-mobile" style="text-align:center;filter:drop-shadow(0 7px 26px rgba(0,0,0,.32))">
+<img src="assets/wordmark-mindy.svg" alt="Mindy" style="display:block">
+<img src="assets/wordmark-caito.svg" alt="Caito" style="display:block">
 </div>
 <div class="hero-typewriter"><span class="hero-typewriter__wrap"><span class="hero-typewriter__ghost">UX/UI Design <span class="hero-typewriter__spark">✦</span> Brand <span class="hero-typewriter__spark">✦</span> Marketing</span><span class="hero-typewriter__text">UX/UI Design <span class="hero-typewriter__spark">✦</span> Brand <span class="hero-typewriter__spark">✦</span> Marketing</span></span></div>
 <div class="hero-subtitle" style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 4px 34px 44px; font: 700 16px/1 'Space Mono'; letter-spacing: .16em; text-transform: uppercase; color: #FFFCF7; width: min(94%,960px)">
@@ -140,7 +227,7 @@ image-slot{display:block;width:100%;height:100%}
 <!-- STATEMENT -->
 <section class="wrap statement-section" style="padding-top:90px;padding-bottom:90px">
 <div data-reveal="" style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:30px"><br></div>
-<h2 data-reveal="" class="statement-heading" style="font:800 clamp(34px,4.4vw,60px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:1040px;margin:0 0 48px">I create digital <br class="statement-break-experiences">experiences <br class="statement-break-desktop"><span style="background:linear-gradient(180deg,transparent 62%,#E8BEF8 62% 91%,transparent 91%);padding:0 3px">for humans</span><br>on computers</h2>
+<h2 data-reveal="" class="statement-heading" style="font:800 clamp(34px,4.4vw,52px)/1.06 'Archivo',sans-serif;font-size:min(clamp(34px,4.4vw,52px),calc((100vw - 80px)/9));letter-spacing:-.02em;text-transform:uppercase;max-width:1040px;margin:0 0 48px">I create digital <br class="statement-break-experiences">experiences <br class="statement-break-desktop"><span style="background:linear-gradient(180deg,transparent 62%,#E8BEF8 62% 91%,transparent 91%);padding:0 3px">for humans</span><br>on computers</h2>
 <div data-reveal="" class="statement-copy" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:840px">
 <p style="font:400 16px/1.7 'Space Grotesk';color:#5c554a;margin:0"><strong style="font-weight:700">Good design shouldn't require instructions.</strong> I build digital experiences that are intuitive to navigate, solve real problems, and create a seamless experience from the first click to the last. Every project starts by understanding the challenge, uncovering opportunities, and designing thoughtful solutions that balance usability, functionality, and visual appeal.</p>
 <p style="font:400 16px/1.7 'Space Grotesk';color:#5c554a;margin:0">My work spans UX/UI design, branding, digital marketing, and just a touch of development, giving me a broader perspective on how products connect with the people who use them. I care about creative decisions, small details, and creating work that's built to last beyond the latest design trends.</p>
@@ -204,7 +291,7 @@ image-slot{display:block;width:100%;height:100%}
 
 <!-- FOOTER -->
 <footer id="contact" class="fullbleed" style="background:#F6EEDF;border-top:0;padding:70px 0 60px;scroll-margin-top:20px;position:relative">
-<div class="wrap footer-wrap" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+<div class="wrap footer-wrap" style="display:grid;grid-template-columns:1fr auto;gap:clamp(82px,calc(50.5px + 7.6vw),160px);align-items:start">
 <div class="footer-connect">
 <h3 class="footer-heading" style="font:400 clamp(38px,5vw,64px)/1 'DM Serif Display',serif;margin:0 0 26px">Let's connect</h3>
 <div class="footer-icon-row" style="display:flex;gap:12px">
