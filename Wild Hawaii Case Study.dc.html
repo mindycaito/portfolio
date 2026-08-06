@@ -542,7 +542,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <div style="position:relative;height:100%"><div style="position:absolute;left:50%;top:249px;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#E8BEF8;color:#371C07;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 0 10px rgba(232,190,248,.16)">&#8594;</div></div>
 <div data-reveal data-reveal-delay="120">
 <div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;text-align:center;margin-bottom:20px">After</div>
-<div style="width:210px;height:430px;margin:0 auto 26px;background:#371C07;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#e6ddcc"><image-slot id="sb-after-phone" shape="rect" placeholder="New mobile"></image-slot></div></div>
+<div style="width:210px;height:430px;margin:0 auto 26px;background:#371C07;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#e6ddcc"><div class="wh-live-phone" style="position:relative;width:100%;height:100%;overflow:hidden"><iframe src="https://nicrios.github.io/wild-hawaii-ocean-adventures/index.html" title="The redesigned Wild Hawaii site, live" loading="lazy" style="border:0;display:block;width:390px;transform-origin:0 0"></iframe></div></div></div>
 <div style="display:flex;flex-direction:column;gap:11px;max-width:260px;margin:0 auto">
 <span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#371C07;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Consistent visual language</span>
 <span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#371C07;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Clear focal point</span>
@@ -886,6 +886,32 @@ class Component extends DCLogic {
   evts.forEach(function (e) {
     document.addEventListener(e, tick, { passive: true, once: true });
   });
+})();
+</script>
+<script>
+/* The After frame embeds the live site so it can actually be scrolled and
+   clicked. The iframe is laid out at a real 390px phone width -- so the site
+   renders its true mobile layout -- then scaled down to whatever the frame
+   happens to be. CSS cannot derive a unitless scale from two lengths, so the
+   ratio is set here and refreshed on resize. */
+(function () {
+  var PHONE_W = 390;
+  function fit() {
+    document.querySelectorAll('.wh-live-phone').forEach(function (box) {
+      var f = box.querySelector('iframe');
+      if (!f || !box.clientWidth) return;
+      var s = box.clientWidth / PHONE_W;
+      f.style.width = PHONE_W + 'px';
+      f.style.height = (box.clientHeight / s) + 'px';
+      f.style.transform = 'scale(' + s + ')';
+    });
+  }
+  fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  // the design-canvas runtime re-renders through React, which drops the inline
+  // transform; re-apply for a while after load rather than assuming one pass
+  var n = 0, t = setInterval(function () { fit(); if (++n > 20) clearInterval(t); }, 400);
 })();
 </script>
 </body>
