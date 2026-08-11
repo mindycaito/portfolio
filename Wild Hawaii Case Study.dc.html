@@ -499,9 +499,14 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <!-- ROLE GRADIENT CARD + 3 CARDS -->
 <section style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
 <div style="container-type:inline-size">
-<div data-reveal style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#EDE3D0">
-<div style="position:absolute;inset:0;opacity:.22"><image-slot id="sb-role-bg" shape="rect" fit="cover" src="assets/wild-hawaii-brand-pattern.jpg" placeholder="Brand pattern"></image-slot></div>
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(246,238,223,.72),rgba(246,238,223,0) 70%)"></div>
+<div data-reveal style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:linear-gradient(155deg,#333333 0%,#20262b 42%,#111417 100%)">
+<!-- Dark aura from the Wild Hawaii palette. Deep ocean carries the mass, with
+     tight saturated sky-blue and orange glows as the accents. Stops fade to a
+     transparent version of their OWN hue rather than `transparent`, which
+     interpolates through transparent-black and dirties the blend. -->
+<div style="position:absolute;inset:0;background:radial-gradient(42% 54% at 14% 20%,rgba(0,78,114,.95),rgba(0,78,114,0) 70%),radial-gradient(30% 40% at 84% 16%,rgba(255,111,67,.62),rgba(255,111,67,0) 70%),radial-gradient(26% 34% at 92% 76%,rgba(142,202,230,.5),rgba(142,202,230,0) 72%),radial-gradient(38% 50% at 26% 92%,rgba(0,78,114,.8),rgba(0,78,114,0) 72%),radial-gradient(22% 30% at 58% 8%,rgba(142,202,230,.3),rgba(142,202,230,0) 72%)"></div>
+<!-- Vignette: darkens the corners so the frames sit in a lit pocket. -->
+<div style="position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%)"></div>
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
 <div style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-1" shape="rect" fit="cover" src="assets/wild-hawaii-screen-gallery.jpg" placeholder="Gallery"></image-slot></div></div>
 <div style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-2" shape="rect" fit="cover" src="assets/wild-hawaii-screen-home.jpg" placeholder="Home"></image-slot></div></div>
