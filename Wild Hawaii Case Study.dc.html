@@ -500,13 +500,11 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <section style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
 <div style="container-type:inline-size">
 <div data-reveal style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:linear-gradient(155deg,#333333 0%,#20262b 42%,#111417 100%)">
-<!-- Dark aura from the Wild Hawaii palette, deep ocean into sky blue.
-     Every glow is centred ON or BEYOND a card edge and runs its falloff to
-     100%, so the circular boundary always resolves outside the visible box
-     and no orb edge reads inside the frame. Stops fade to a transparent
-     version of their OWN hue rather than `transparent`, which interpolates
-     through transparent-black and dirties the blend. -->
-<div style="position:absolute;inset:0;background:radial-gradient(95% 130% at -8% 30%,rgba(0,78,114,.92),rgba(0,78,114,0) 100%),radial-gradient(90% 110% at 28% 118%,rgba(0,78,114,.72),rgba(0,78,114,0) 100%),radial-gradient(75% 100% at 110% 72%,rgba(142,202,230,.42),rgba(142,202,230,0) 100%),radial-gradient(85% 75% at 66% -18%,rgba(142,202,230,.3),rgba(142,202,230,0) 100%)"></div>
+<!-- Dark aura from the Wild Hawaii palette. Deep ocean carries the mass, with
+     tight saturated sky-blue and orange glows as the accents. Stops fade to a
+     transparent version of their OWN hue rather than `transparent`, which
+     interpolates through transparent-black and dirties the blend. -->
+<div style="position:absolute;inset:0;background:radial-gradient(42% 54% at 14% 20%,rgba(0,78,114,.95),rgba(0,78,114,0) 70%),radial-gradient(30% 40% at 84% 16%,rgba(255,111,67,.62),rgba(255,111,67,0) 70%),radial-gradient(26% 34% at 92% 76%,rgba(142,202,230,.5),rgba(142,202,230,0) 72%),radial-gradient(38% 50% at 26% 92%,rgba(0,78,114,.8),rgba(0,78,114,0) 72%),radial-gradient(22% 30% at 58% 8%,rgba(142,202,230,.3),rgba(142,202,230,0) 72%)"></div>
 <!-- Vignette: darkens the corners so the frames sit in a lit pocket. -->
 <div style="position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%)"></div>
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
