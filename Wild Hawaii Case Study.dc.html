@@ -57,9 +57,6 @@ image-slot{display:block;width:100%;height:100%}
 .dv-opts>.dv-opt:last-child image-slot::part(ring){display:none!important}
 /* TABLET */
 @media(max-width:900px){
-  .dv-opts>.dv-opt:last-child 
-  .dv-opts>.dv-opt:last-child 
-  .dv-opts>.dv-opt:last-child 
   .dv-opts>.dv-opt:last-child header{padding:48px 32px 64px!important}
   .dv-opts>.dv-opt:last-child .wh-hero-top,.dv-opts>.dv-opt:last-child .wh-hero-bottom{max-width:100%!important}
   .dv-opts>.dv-opt:last-child .wh-hero-top{margin-bottom:28px}
@@ -72,6 +69,7 @@ image-slot{display:block;width:100%;height:100%}
   .dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(4,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
   .dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr auto 1fr"]{grid-template-columns:1fr!important}
   .dv-opts>.dv-opt:last-child [style*="grid-row:span 2"]{grid-row:auto!important}
+  .dv-opts>.dv-opt:last-child .wh-ig-grid{grid-template-columns:1fr!important}
 }
 /* MOBILE */
 @media(max-width:720px){
@@ -81,9 +79,6 @@ image-slot{display:block;width:100%;height:100%}
   .dv-opts>.dv-opt:last-child .wh-hero-mockup{max-width:100%!important}
   .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{width:30%!important}
   .dv-opts>.dv-opt:last-child h2{font-size:32px!important}
-  .dv-opts>.dv-opt:last-child 
-  .dv-opts>.dv-opt:last-child 
-  .dv-opts>.dv-opt:last-child 
   .dv-opts>.dv-opt:last-child header{padding:36px 20px 56px!important}
   .dv-opts>.dv-opt:last-child section{padding-left:20px!important;padding-right:20px!important}
   .dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(4,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:repeat(3,1fr)"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr 1fr"],.dv-opts>.dv-opt:last-child [style*="grid-template-columns:1fr auto"]{grid-template-columns:1fr!important}
@@ -591,7 +586,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 
 <!-- INSTAGRAM / AUDIENCE -->
 <section style="padding:110px 56px 120px;background:#EDE3D0">
-<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+<div class="wh-ig-grid" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center">
 <div data-reveal>
 <div style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:22px">04 &mdash; Social Experience</div>
 <h2 style="font:400 54px/1.02 'DM Serif Display';margin:0 0 26px">Finding New Audiences Through Social Connection</h2>
