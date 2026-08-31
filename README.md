@@ -5,6 +5,7 @@ Portable static-site export of the current portfolio prototype.
 ## Main files
 
 - `index.html` — main portfolio homepage
+- `about.html` — about page (shares the homepage's CSS block; see note at the top of its `<style>`)
 - `Wild Hawaii Case Study.dc.html` — Wild Hawaii case study
 - `Portfolio Home Palette B.dc.html` — editable mirror of the current homepage
 - `assets/` — wordmarks, portraits, and local font files
