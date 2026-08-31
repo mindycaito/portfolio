@@ -87,8 +87,7 @@ image-slot{display:block;width:100%;height:100%}
    background. The old 721-900 state stacked it into one tall column, which
    was a third layout nobody asked for; these rules used to start at 720. */
 @media(max-width:900px){.about-editorial__copy{padding-top:48px;padding-bottom:52px}.about-editorial__lead{margin-top:20px}.about-editorial__body{margin-top:24px}.about-editorial{grid-template-columns:1fr!important;padding:78px 24px 88px!important;border-bottom:0!important}.about-editorial__copy,.about-editorial__inner{display:contents!important}.about-editorial__portrait{display:none!important}.about-editorial__title{order:3!important}.about-editorial__lead{order:4!important}.about-editorial__body{order:5!important}.about-editorial__link{order:6!important;justify-self:start!important;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}footer{padding:28px 0 61px!important;min-height:470px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}footer .wrap{grid-template-columns:1fr auto!important;align-items:baseline!important;position:relative!important;z-index:1!important;padding-left:16px!important;padding-right:24px!important}.footer-icon-row{justify-content:flex-start!important}.footer-pages-label{margin:0 0 10px!important;color:#FFFCF7!important;font-weight:900!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links{gap:13px!important;font-size:15px!important}.footer-photo{display:block!important;position:absolute!important;inset:0!important;margin:0!important;border-radius:100px 100px 0 0!important;min-height:0!important;z-index:0!important;overflow:hidden!important}.footer-photo image-slot{min-height:0!important;height:100%!important;transform:translateX(20px) scale(1.22)!important;transform-origin:50% 0%!important;filter:brightness(.82) saturate(1.05)!important}.footer-heading{color:#FFFCF7!important;font-size:28px!important;margin:0 0 16px!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-icon-link{border-color:#FFFCF7!important;color:#FFFCF7!important}.footer-tagline{color:#FFFCF7!important;font-weight:700!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links a{color:#FFFCF7!important;text-shadow:0 1px 4px rgba(20,17,13,.7),0 2px 12px rgba(20,17,13,.45)!important}}
-}
-@media(min-width:901px){.about-editorial__title{margin-top:70px}}
+@media(min-width:901px){.about-editorial__title{margin-top:40px}}
 @media(min-width:901px){.about-editorial__portrait{margin-top:-55px;clip-path:polygon(0% 1.2%,17% 0%,100% 0%,100% 100%,0% 100%)}}
 @media(min-width:901px){.about-editorial{margin-bottom:0}}
 @media(min-width:901px){.about-editorial__copy{transform:translateY(-10px)}}
@@ -201,7 +200,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <nav style="position:relative;z-index:3;display:flex;align-items:center">
 <div></div>
 <div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#FFFCF7">
-<a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="#about" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a>
+<a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="about.html" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a>
 </div>
 </nav>
 
@@ -237,7 +236,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <!-- COLORED BAR LINKS (full-bleed) -->
 <section class="fullbleed" style="margin-bottom:72px;border-top:2px solid #371C07;border-bottom:2px solid #371C07">
 <a href="#work" class="bar-link" style="background:#E8BEF8;color:#371C07;border-bottom:2px solid #371C07"><span class="bar-link__label">View my work <span class="bar-link__arrow">→</span></span></a>
-<a href="#about" class="bar-link" style="background:#95ABD9;color:#371C07;border-bottom:2px solid #371C07"><span class="bar-link__label">About me <span class="bar-link__arrow">→</span></span></a>
+<a href="about.html" class="bar-link" style="background:#95ABD9;color:#371C07;border-bottom:2px solid #371C07"><span class="bar-link__label">About me <span class="bar-link__arrow">→</span></span></a>
 <a href="#contact" class="bar-link" style="background:#371C07;color:#FFFCF7"><span class="bar-link__label">Let's talk <span class="bar-link__arrow">→</span></span></a>
 </section>
 
@@ -283,7 +282,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <h2 class="about-editorial__title">Good Design Is an Investment. Bad Design Is an Expense.</h2>
 <p class="about-editorial__lead">Good design doesn't just look better—it works harder.</p>
 <p class="about-editorial__body">Whether you're building a new product, refreshing a brand, or improving an existing experience, thoughtful design helps people move with confidence and businesses grow with intention. If you're curious about the person behind the process, here's a little more about me.</p>
-<a class="about-editorial__link" href="#contact">More about me <span>→</span></a>
+<a class="about-editorial__link" href="about.html">More about me <span>→</span></a>
 </div>
 </div>
 <div class="about-editorial__portrait"><image-slot id="home-about-portrait" shape="rect" fit="cover" src="assets/mindy-about-natural.png" placeholder="Portrait"></image-slot></div>
@@ -303,7 +302,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 </div>
 <div class="footer-pages">
 <div class="footer-pages-label" style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:20px">Pages</div>
-<div class="footer-nav-links" style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="#about" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a></div>
+<div class="footer-nav-links" style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="about.html" style="text-decoration:none">About</a><a href="#contact" style="text-decoration:none">Contact</a></div>
 </div>
 </div>
 <div class="footer-photo fullbleed"><image-slot id="home-footer-portrait" shape="rect" fit="cover" src="assets/mindy-about-natural.png" placeholder="Portrait"></image-slot><div class="footer-photo__gradient hero-tone-gradient"></div></div>
