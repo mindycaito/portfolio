@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Mindy Caito</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;family=Bagel+Fat+One&amp;family=Barlow+Condensed:wght@500;600&amp;family=Bebas+Neue&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+/* ---------------------------------------------------------------------------
+   BASE — copied verbatim from index.html's style block so the two pages share
+   one visual system. If you change a shared token or component on the homepage,
+   re-copy this block (or lift it into a shared site.css and link both pages).
+   --------------------------------------------------------------------------- */
+*{box-sizing:border-box}
+:root{--content-edge:max(40px,calc((100vw - 1200px)/2))}
+/* Clip sideways overflow at the ROOT. The marquee and streamers are meant to
+   run wider than the page so the loop reads naturally -- they should be cut
+   off at the viewport edge, not make the page scroll sideways. overflow-x on
+   <body> alone does not reliably do this (it also forced body to overflow-y:
+   auto, making body its own scroll container). `clip` is preferred over
+   `hidden` because it clips WITHOUT creating a scroll container; `hidden` is
+   listed first as a fallback for browsers without `clip`. */
+html{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:#F6EEDF;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#371C07;overflow-x:hidden;overflow-x:clip}
+.fullbleed{width:100vw;margin-left:calc(50% - 50vw)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
+a{color:inherit}
+image-slot{display:block;width:100%;height:100%}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(9%,-7%) scale(1.15)}66%{transform:translate(-7%,8%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+@keyframes drift2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-10%,9%) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mq{to{transform:translateX(-33.333333%)} }
+.bar-link{display:flex;align-items:center;padding:29px var(--content-edge);font:500 clamp(38px,4vw,54px)/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;text-decoration:none}
+.bar-link__label{display:inline-flex;align-items:center;gap:14px}
+.bar-link__arrow{font-family:'Space Grotesk',sans-serif;font-size:.78em;line-height:1;transition:transform .25s ease}
+.bar-link:hover .bar-link__arrow{transform:translateX(7px)}
+.work-marquee{position:relative;z-index:2;overflow:visible;margin-bottom:-32px;pointer-events:none}
+.work-marquee__track{display:flex;width:max-content;white-space:nowrap;animation:mq 34s linear infinite;font:400 clamp(110px,13vw,180px)/1 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:-.018em;word-spacing:1vw;text-transform:uppercase;color:#371C07}
+.work-marquee__phrase{display:inline-flex;align-items:center}
+.work-marquee__phrase::after{content:'✦';display:inline-flex;align-items:center;justify-content:center;width:10vw;flex:none;color:#95ABD9;font:400 .48em/1 'Space Grotesk',sans-serif}
+.project-grid{position:relative;width:auto;max-width:1100px;margin:0 var(--content-edge);padding:0 0 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 52px}
+.project-card{position:relative;display:block;color:#371C07;text-decoration:none}
+.project-card:nth-child(odd){z-index:3}
+.project-card:nth-child(even){z-index:1}
+.project-card__media{position:relative;overflow:hidden;aspect-ratio:5/4;background:#DED8C9;border:1.5px solid #371C07}
+.project-card image-slot{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.project-card:hover image-slot{transform:scale(1.025)}
+.project-card__meta{padding-top:18px}
+.project-card__title{margin:0;font:800 clamp(25px,2.6vw,34px)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.project-card__subtitle{margin:8px 0 0;color:#6A6257;font:400 15px/1.5 'Space Grotesk',sans-serif}
+.streamer-divider{position:relative;z-index:5;height:168px;margin-bottom:-68px;overflow:visible;background:transparent;pointer-events:none}
+.streamer{position:absolute;left:-8vw;width:116vw;height:46px;display:flex;align-items:center;overflow:hidden;border:1.5px solid #371C07;color:#371C07;white-space:nowrap;font:600 21px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.025em;text-transform:uppercase;box-shadow:0 3px 0 rgba(55,28,7,.08)}
+.streamer--lime{top:55px;background:#E8BEF8;transform:rotate(5deg)}
+.streamer--lavender{top:58px;background:#95ABD9;transform:rotate(-5deg)}
+.streamer__content{display:flex;align-items:center;gap:14px;width:max-content;padding:0 18px}
+.streamer__content--mobile{display:none}
+.streamer__content span{flex:none}
+.streamer__divider{flex:none;font:400 .72em/1 'Space Grotesk',sans-serif}
+/* Both breaks are on at every width so the heading is always the same four
+   lines: "I create digital / experiences / for humans / on computers".
+   Previously -desktop was gated to >=721 and -experiences to >=901, so the
+   heading collapsed to 3 lines from 600-900 and relied on natural wrapping
+   (which happened to give 4 lines only between ~390-480). */
+.statement-break-desktop{display:block}
+.statement-break-experiences{display:block}
+.about-editorial{display:grid;grid-template-columns:56% 44%;min-height:563px;background:#F6EEDF;border-bottom:1.5px solid #371C07}
+.about-editorial__copy{display:flex;align-items:center;padding:48px clamp(44px,8vw,120px)}
+.about-editorial__inner{position:relative;top:6px;width:100%;max-width:520px}
+.about-editorial__title{margin:0;font:800 clamp(34px,4.4vw,52px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:1040px}
+.about-editorial__title em{font-style:italic}
+.about-editorial__lead{max-width:1040px;margin:22px 0 0;font:500 14px/1.4 'Space Grotesk',sans-serif;text-transform:uppercase}
+.about-editorial__lead strong{font-weight:700}
+.about-editorial__body{max-width:1040px;margin:24px 0 0;color:#5c554a;font:400 16px/1.7 'Space Grotesk',sans-serif}
+.about-editorial__link{display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:#EEE986;color:#371C07;text-decoration:none;font:700 14px/1 'Space Grotesk',sans-serif;padding:16px 24px;border-radius:40px;border:1px solid #371C07}
+.about-editorial__link span{transition:transform .25s ease}
+.about-editorial__link:hover span{transform:translateX(6px)}
+.about-editorial__portrait{position:relative;isolation:isolate;min-height:563px;overflow:hidden;background:#D8D5CE;border-left:1.5px solid #371C07}
+.about-editorial__portrait image-slot{position:relative;z-index:0;width:100%;height:100%;min-height:563px;filter:saturate(.88) contrast(.98) brightness(.985) sepia(.02)}
+.about-editorial__portrait::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,transparent 36%,rgba(27,21,17,.1) 130%),linear-gradient(112deg,rgba(246,238,223,.07),rgba(149,171,217,.02) 58%,rgba(55,28,7,.045));mix-blend-mode:soft-light}
+.about-editorial__portrait::after{content:"";position:absolute;inset:-20%;z-index:2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.04;mix-blend-mode:overlay;transform:rotate(.01deg)}
+/* The about section goes straight from the two-column desktop layout to the
+   mobile treatment -- portrait hidden, that photo re-used as the footer
+   background. The old 721-900 state stacked it into one tall column, which
+   was a third layout nobody asked for; these rules used to start at 720. */
+@media(max-width:900px){.about-editorial__copy{padding-top:48px;padding-bottom:52px}.about-editorial__lead{margin-top:20px}.about-editorial__body{margin-top:24px}.about-editorial{grid-template-columns:1fr!important;padding:78px 24px 88px!important;border-bottom:0!important}.about-editorial__copy,.about-editorial__inner{display:contents!important}.about-editorial__portrait{display:none!important}.about-editorial__title{order:3!important}.about-editorial__lead{order:4!important}.about-editorial__body{order:5!important}.about-editorial__link{order:6!important;justify-self:start!important;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}footer{padding:28px 0 61px!important;min-height:470px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}footer .wrap{grid-template-columns:1fr auto!important;align-items:baseline!important;position:relative!important;z-index:1!important;padding-left:16px!important;padding-right:24px!important}.footer-icon-row{justify-content:flex-start!important}.footer-pages-label{margin:0 0 10px!important;color:#FFFCF7!important;font-weight:900!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links{gap:13px!important;font-size:15px!important}.footer-photo{display:block!important;position:absolute!important;inset:0!important;margin:0!important;border-radius:100px 100px 0 0!important;min-height:0!important;z-index:0!important;overflow:hidden!important}.footer-photo image-slot{min-height:0!important;height:100%!important;transform:translateX(20px) scale(1.22)!important;transform-origin:50% 0%!important;filter:brightness(.82) saturate(1.05)!important}.footer-heading{color:#FFFCF7!important;font-size:28px!important;margin:0 0 16px!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-icon-link{border-color:#FFFCF7!important;color:#FFFCF7!important}.footer-tagline{color:#FFFCF7!important;font-weight:700!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links a{color:#FFFCF7!important;text-shadow:0 1px 4px rgba(20,17,13,.7),0 2px 12px rgba(20,17,13,.45)!important}}
+@media(min-width:901px){.about-editorial__title{margin-top:40px}}
+@media(min-width:901px){.about-editorial__portrait{margin-top:-55px;clip-path:polygon(0% 1.2%,17% 0%,100% 0%,100% 100%,0% 100%)}}
+@media(min-width:901px){.about-editorial{margin-bottom:0}}
+@media(min-width:901px){.about-editorial__copy{transform:translateY(-10px)}}
+@media(min-width:901px){footer{padding:40px 0 20px!important}.footer-heading{font-size:clamp(28px,3.6vw,42px)!important;margin-bottom:12px!important}.footer-tagline{margin-top:12px!important}.footer-nav-links{font-size:16px!important;gap:9px!important}}
+@media(min-width:901px){.about-editorial__link{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}}
+@media(min-width:721px){.hero-blob-yellow{display:none!important}}
+@media(min-width:721px){.hero-tone-gradient{background:linear-gradient(165deg,rgba(232,190,248,.62) 0%,rgba(149,171,217,.58) 45%,rgba(149,171,217,.5) 68%,rgba(55,28,7,.62) 100%)!important}}
+.footer-photo{display:none;position:relative;overflow:hidden}
+.footer-photo image-slot{display:block;width:100%;height:100%}
+.footer-photo__gradient{position:absolute;inset:0;pointer-events:none;background:linear-gradient(165deg,rgba(232,190,248,.6) 0%,rgba(149,171,217,.5) 30%,rgba(238,233,134,.55) 100%)}
+.footer-pages{text-align:right}
+.hero-typewriter{display:block;margin-top:14px;font:700 clamp(20px,1.4vw + 13px,28px)/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#FFFCF7;text-shadow:0 1px 6px rgba(20,17,13,.4)}
+.hero-subtitle{display:none!important}
+.hero-typewriter__wrap{position:relative;display:inline-block;white-space:nowrap}
+.hero-typewriter__ghost{visibility:hidden;padding-right:4px;border-right:2px solid transparent;box-sizing:border-box}
+.hero-typewriter__text{position:absolute;left:0;top:0;display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid #FFFCF7;padding-right:4px;animation:heroType 3s steps(32,end) 1 forwards,heroBlink .75s step-end 4 forwards}
+.hero-typewriter__spark{display:inline-block;color:#FFFCF7;margin:0 2px}
+@keyframes heroType{0%{width:0}100%{width:100%}}
+@keyframes heroBlink{0%,100%{border-color:transparent}50%{border-color:#FFFCF7}}
+@media(max-width:720px){:root{--content-edge:24px}.project-grid{grid-template-columns:1fr;gap:38px}.work-marquee{margin-bottom:-18px}.work-marquee__track{animation-duration:9s!important}.project-card{z-index:3!important}.project-card__meta{padding-top:14px}.streamer-divider{height:126px;margin-bottom:-48px}.streamer{height:38px;font-size:18px;left:-14vw;width:128vw}.streamer--lime{top:40px;transform:rotate(7deg)}.streamer--lavender{top:43px;transform:rotate(-7deg)}.streamer__content--desktop{display:none!important}.streamer__content--mobile{display:flex!important}.bar-link{padding-top:24px;padding-bottom:24px}.bar-link__label{gap:10px}.hero-subtitle-extra{display:none!important}.hero-bottom-scrim{display:block!important}.hero-tone-gradient{background:linear-gradient(165deg,rgba(232,190,248,.62) 0%,rgba(149,171,217,.58) 50%,rgba(149,171,217,.58) 78%,rgba(55,28,7,.45) 100%)!important}.hero-blob{display:none!important}.statement-section{padding-top:62px!important}.statement-copy{grid-template-columns:1fr!important;text-align:left!important}}
+
+/* ============================================================================
+   VARIANT C — CLEAN REFACTOR (same maths as A, no !important stack)
+   ---------------------------------------------------------------------------
+   A and B are additive layers that override the old rules. C instead DELETES
+   the rules they were overriding: the hero/nav declarations are gone from the
+   max-width:720px block, the hand-fitted 721-900 hero block is gone entirely,
+   and the two min-width:901px hero overrides are gone. What is left is this
+   single block, which needs no !important because nothing competes with it.
+   This is the version to merge if the maths checks out.
+   ========================================================================== */
+
+.hero-frame{min-height:0;
+  height:clamp(640px,min(calc(44.44vw + 319.6px),88vh),720px)}
+
+.hero-content-col{justify-content:flex-end;
+  padding-top:clamp(90px,9vw,130px);
+  padding-bottom:clamp(95px,calc(59.7px + 8.53vw),182px)}
+
+/* Shared wordmark box: both lockups are centred in the same fluid-height box,
+   so switching line count does not move the wordmark's centre. */
+.hero-wordmark-img,.hero-wordmark-mobile{
+  order:2;width:94%;max-width:960px;margin:0 auto;
+  height:clamp(160px,calc(217.6px - 4vw),201px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-wordmark-img{display:none;object-fit:contain;object-position:center}
+.hero-wordmark-mobile img{height:calc(50% + 2px);width:auto;max-width:100%;
+  object-fit:contain;margin:0 auto}
+.hero-wordmark-mobile img:last-child{margin-top:-4px}
+@media(min-width:721px){
+  .hero-wordmark-img{display:flex}
+  .hero-wordmark-mobile{display:none}
+}
+
+.hero-typewriter{order:3;
+  font-size:clamp(14px,calc(8.05px + 1.437vw),21px);
+  letter-spacing:clamp(0.14px,calc(1.8643vw - 7.578px),9.219px);
+  width:min(94%,720px);margin-left:auto;margin-right:auto;text-align:center}
+.hero-typewriter__wrap{width:auto}
+
+nav{justify-content:space-between;
+  padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px)}
+nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;gap:0;
+  width:min(97%,clamp(319px,calc(442.7px - 10.31vw),400px))}
+nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
+
+.project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+
+
+/* ---------------------------------------------------------------------------
+   STACKED MODE: nav row, wordmark lockup and subtext share ONE column.
+   --lockup-w is a LENGTH, not a percentage: a percentage resolves against each
+   element's own containing block, and nav's box differs from the content
+   column's, so the three would never actually line up. Both boxes are given
+   the same 24px side padding so one centred width lands on the same edges.
+   The 380px cap and the fixed 95px bottom padding together are the face
+   clearance: the lockup is bottom-anchored, so growing it or raising the
+   block lifts its top edge toward her chin. These hold the top at ~48-49%
+   of the frame -- the same clearance the 414 reference has today.
+   --------------------------------------------------------------------------- */
+@media(max-width:720px){
+  .hero-frame{--lockup-w:min(calc(100vw - 48px),380px)}
+  nav{justify-content:center;padding-left:24px;padding-right:24px}
+  nav>div:last-child{width:var(--lockup-w);justify-content:space-between;gap:0}
+  .hero-content-col{padding-left:24px;padding-right:24px;padding-bottom:95px}
+  .hero-wordmark-mobile{width:var(--lockup-w);height:auto;margin:0 auto}
+  /* both lines flush to the same width so the lockup has clean edges to match */
+  .hero-wordmark-mobile img{width:100%;height:auto;max-width:none}
+  /* subtext spans the same column by opening letter-spacing rather than
+     shrinking the type. 32 characters, 0.6em advance in Space Mono. */
+  .hero-typewriter{width:var(--lockup-w);margin:0 auto;
+    letter-spacing:calc(var(--lockup-w)/32 - 0.639em)}
+  .hero-typewriter__wrap{width:100%}
+}
+
+.about-hero{--lockup-w:min(calc(100vw - 48px),380px);position:relative;background:#F6EEDF;overflow:hidden;padding-bottom:clamp(44px,5.5vw,80px)}
+/* Same box as .wrap, so the meta row and the intro sit on the content edge the
+   sections below use. The lettering deliberately escapes it. */
+.hero-rail{max-width:1280px;margin:0 auto;padding:0 40px}
+.hero-stage{position:relative;display:flex;align-items:center;justify-content:center;margin-top:clamp(34px,5vw,76px)}
+/* The stage only needs to be tall enough to hold the portrait. With the figure
+   commented out of the markup it collapses to the lettering on its own. */
+.hero-stage:has(.hero-figure){min-height:clamp(300px,33vw,470px)}
+/* The lettering is artwork, not type. The face is the one from the wordmark
+   specimen, which exists here only as an image -- so the seven glyphs were
+   traced out of it (assets/about-me.svg, built by scratchpad/trace.py) and the
+   words carry their colours as fills. Two files rather than one: an SVG cannot
+   rewrap, so the phone gets a stacked lockup instead of a scaled-down line. */
+.hero-word{position:relative;z-index:1;margin:0}
+/* No shared .hero-word img rule: a two-class selector like that outranks
+   the single-class .hero-word__wide below, and has now silently eaten a
+   display and a height off it on separate occasions. Everything the image
+   needs lives on the variant class instead.
+   (No drop shadow either: it read as depth behind outlined letters, but
+   behind a flat single-colour mark it just looks like a smudge.) */
+/* Spans the page's content box, so the lettering starts and ends on the
+   same edges as the copy and the pinboard below it. .wrap is max-width
+   1280 with 40px padding, hence 1200 and the 80px subtraction. */
+.hero-word__wide{display:block;width:calc(100vw - 80px);max-width:1200px;height:auto;margin:0 auto}
+.section-eyebrow{margin:0 0 18px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#95ABD9}
+.section-title{margin:0;font:800 clamp(30px,3.6vw,44px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:900px}
+.section-lead{max-width:720px;margin:22px 0 0;color:#5c554a;font:400 16px/1.7 'Space Grotesk',sans-serif}
+
+/* ============================================================================
+   CONTACT PAGE — the split the reference uses: what you need to know on the
+   left, the form on the right. The card, the rules, the offset shadows and the
+   yellow button are the parts the rest of the site is built from, so the form
+   reads as part of the place rather than an embedded widget.
+   ========================================================================== */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(38px,5vw,84px);align-items:start;padding-top:clamp(52px,6vw,86px);padding-bottom:clamp(72px,8vw,112px)}
+.contact__badge{width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:#E8BEF8;border:1.5px solid #371C07;border-radius:18px;box-shadow:0 3px 0 rgba(55,28,7,.12);margin-bottom:28px}
+.contact__lead{max-width:520px;margin:20px 0 0;color:#5c554a;font:400 16px/1.75 'Space Grotesk',sans-serif}
+.contact__meta{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:20px;max-width:520px}
+.contact__meta div{font:700 11px/1 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:7px}
+.contact__meta p{margin:0;font:400 16px/1.5 'Space Grotesk',sans-serif}
+.contact__meta a{text-decoration:none;box-shadow:inset 0 -1.5px 0 rgba(55,28,7,.28)}
+.contact__meta a:hover{box-shadow:inset 0 -1.5px 0 #371C07}
+
+.form-card{background:#FFFCF7;border:1.5px solid #371C07;box-shadow:0 3px 0 rgba(55,28,7,.12);padding:clamp(24px,3vw,38px)}
+.field{display:block;margin-bottom:22px}
+.field__label{display:block;margin-bottom:9px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#95ABD9}
+/* The wells sit in the page cream inside the off-white card, so they read as
+   recessed without needing a second border colour. */
+.field input,.field textarea{width:100%;background:#F6EEDF;color:#371C07;border:1.5px solid #371C07;border-radius:0;padding:14px 16px;font:400 16px/1.5 'Space Grotesk',sans-serif}
+.field textarea{min-height:158px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#a99f8f}
+.field input:focus,.field textarea:focus{outline:none;background:#FFFCF7;box-shadow:0 0 0 3px #E8BEF8}
+.form-send{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;background:#EEE986;color:#371C07;border:1.5px solid #371C07;border-radius:40px;box-shadow:0 3px 0 rgba(55,28,7,.12);cursor:pointer;font:700 13px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.form-send:hover{background:#E8BEF8}
+.form-send:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(55,28,7,.12)}
+.form-note{margin:18px 0 0;color:#8c8474;font:400 13px/1.6 'Space Grotesk',sans-serif}
+@media(max-width:900px){.contact{grid-template-columns:1fr;gap:44px}}
+@media(max-width:720px){
+  .hero-rail{padding:0 24px}
+  .hero-stage{padding:0;justify-content:center}
+  .hero-stage:has(.hero-figure){min-height:min(78vw,420px);align-items:flex-end}
+  /* One line at every width: the lockup widens on a phone rather than
+     breaking into two rows. */
+  .hero-word{padding:0 0 6vw}
+  .hero-word__wide{width:calc(100vw - 48px)}
+  .contact__badge{width:54px;height:54px;margin-bottom:22px}
+  .form-card{padding:22px 18px 26px}
+}
+</style>
+</helmet>
+
+<div style="max-width:100%;margin:0 auto">
+
+<!-- CONTACT HERO -->
+<header style="padding:0 0 16px">
+<div class="about-hero">
+
+<nav style="position:relative;z-index:3;display:flex;align-items:center">
+<div></div>
+<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#371C07">
+<a href="index.html" style="text-decoration:none">Home</a><a href="index.html#work" style="text-decoration:none">Work</a><a href="about.html" style="text-decoration:none">About</a><a href="contact.html" aria-current="page" style="text-decoration:none">Contact</a>
+</div>
+</nav>
+
+<div class="hero-stage">
+<h1 class="hero-word"><img class="hero-word__wide" src="assets/contact-me.svg" alt="Contact Me"></h1>
+</div>
+
+</div>
+</header>
+
+<!-- SPLIT: WHAT TO KNOW / THE FORM -->
+<section class="wrap contact">
+<div class="contact__intro" data-reveal="">
+<div class="contact__badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#371C07" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></div>
+<p class="section-eyebrow">Say hello</p>
+<p class="contact__lead">Tell me what you're building and where it's stuck. A sentence is plenty to start &mdash; I'll come back with questions, a rough shape for the work, and what it would take.</p>
+<ul class="contact__meta">
+<li><div>Email</div><p><a href="mailto:mindycaila@gmail.com">mindycaila@gmail.com</a></p></li>
+<li><div>Based in</div><p>Oahu, Hawaii &mdash; working with people anywhere</p></li>
+<li><div>Right now</div><p>Taking on new projects for the coming season</p></li>
+</ul>
+</div>
+
+<!-- The form posts to a mail client, which is all a static export can do on its
+     own. To collect properly, point action= at a form endpoint (Formspree,
+     Basin, Netlify Forms) and drop the enctype line. -->
+<form class="form-card" data-reveal="" data-reveal-delay="80" action="mailto:mindycaila@gmail.com" method="post" enctype="text/plain">
+<label class="field">
+<span class="field__label">Full name</span>
+<input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+</label>
+<label class="field">
+<span class="field__label">Email address</span>
+<input type="email" name="email" placeholder="you@studio.com" autocomplete="email" required>
+</label>
+<label class="field">
+<span class="field__label">Company <span style="color:#a99f8f">(optional)</span></span>
+<input type="text" name="company" placeholder="Where you work" autocomplete="organization">
+</label>
+<label class="field">
+<span class="field__label">Message</span>
+<textarea name="message" placeholder="What are you working on?" required></textarea>
+</label>
+<button class="form-send" type="submit">Send it <span aria-hidden="true">&#8594;</span></button>
+<p class="form-note">Or just email me directly &mdash; whichever is easier.</p>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer class="fullbleed" style="background:#F6EEDF;border-top:0;padding:70px 0 60px;scroll-margin-top:20px;position:relative">
+<div class="wrap footer-wrap" style="display:grid;grid-template-columns:1fr auto;gap:clamp(82px,calc(50.5px + 7.6vw),160px);align-items:start">
+<div class="footer-connect">
+<h3 class="footer-heading" style="font:400 clamp(38px,5vw,64px)/1 'DM Serif Display',serif;margin:0 0 26px">Let's connect</h3>
+<div class="footer-icon-row" style="display:flex;gap:12px">
+<a href="#contact" class="footer-icon-link" style="width:46px;height:46px;border:1.5px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="#contact" class="footer-icon-link" style="width:46px;height:46px;border:1.5px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none;font:700 14px 'Space Grotesk'">in</a>
+<a href="#contact" class="footer-icon-link" style="width:46px;height:46px;border:1.5px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle></svg></a>
+</div>
+<div class="footer-tagline" style="font:400 14px 'Space Grotesk';color:#9c9384;margin-top:26px">mindycaito.com</div>
+</div>
+<div class="footer-pages">
+<div class="footer-pages-label" style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:20px">Pages</div>
+<div class="footer-nav-links" style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="index.html" style="text-decoration:none">Home</a><a href="index.html#work" style="text-decoration:none">Work</a><a href="about.html" style="text-decoration:none">About</a><a href="contact.html" style="text-decoration:none">Contact</a></div>
+</div>
+</div>
+<div class="footer-photo fullbleed"><image-slot id="about-footer-portrait" shape="rect" fit="cover" src="assets/mindy-about-natural.png" placeholder="Portrait"></image-slot><div class="footer-photo__gradient hero-tone-gradient"></div></div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    setTimeout(() => this._reveals(), 60);
+  }
+  _reveals() {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const el = en.target;
+          const d = el.getAttribute('data-reveal-delay') || 0;
+          el.style.transitionDelay = d + 'ms';
+          el.style.opacity = 1; el.style.transform = 'none';
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(e => io.observe(e));
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
