@@ -48,7 +48,7 @@ image-slot{display:block;width:100%;height:100%}
 .work-marquee__track{display:flex;width:max-content;white-space:nowrap;animation:mq 34s linear infinite;font:400 clamp(110px,13vw,180px)/1 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:-.018em;word-spacing:1vw;text-transform:uppercase;color:#371C07}
 .work-marquee__phrase{display:inline-flex;align-items:center}
 .work-marquee__phrase::after{content:'✦';display:inline-flex;align-items:center;justify-content:center;width:10vw;flex:none;color:#95ABD9;font:400 .48em/1 'Space Grotesk',sans-serif}
-.project-grid{position:relative;width:auto;max-width:1100px;margin:0 var(--content-edge);padding:0 0 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 52px}
+.project-grid{position:relative;width:min(1100px,calc(100% - (2 * var(--content-edge))));margin:0 auto;padding:0 0 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 52px}
 .project-card{position:relative;display:block;color:#371C07;text-decoration:none}
 .project-card:nth-child(odd){z-index:3}
 .project-card:nth-child(even){z-index:1}
@@ -60,19 +60,14 @@ image-slot{display:block;width:100%;height:100%}
 .project-card__subtitle{margin:8px 0 0;color:#6A6257;font:400 15px/1.5 'Space Grotesk',sans-serif}
 .streamer-divider{position:relative;z-index:5;height:168px;margin-bottom:-68px;overflow:visible;background:transparent;pointer-events:none}
 .streamer{position:absolute;left:-8vw;width:116vw;height:46px;display:flex;align-items:center;overflow:hidden;border:1.5px solid #371C07;color:#371C07;white-space:nowrap;font:600 21px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.025em;text-transform:uppercase;box-shadow:0 3px 0 rgba(55,28,7,.08)}
-.streamer--lime{top:55px;background:#E8BEF8;transform:rotate(5deg)}
-.streamer--lavender{top:58px;background:#95ABD9;transform:rotate(-5deg)}
+.streamer--lime{top:55px;background:#E8BEF8;transform:none}
 .streamer__content{display:flex;align-items:center;gap:14px;width:max-content;padding:0 18px}
 .streamer__content--mobile{display:none}
 .streamer__content span{flex:none}
 .streamer__divider{flex:none;font:400 .72em/1 'Space Grotesk',sans-serif}
-/* Both breaks are on at every width so the heading is always the same four
-   lines: "I create digital / experiences / for humans / on computers".
-   Previously -desktop was gated to >=721 and -experiences to >=901, so the
-   heading collapsed to 3 lines from 600-900 and relied on natural wrapping
-   (which happened to give 4 lines only between ~390-480). */
-.statement-break-desktop{display:block}
-.statement-break-experiences{display:block}
+/* Compact desktop statement: two deliberate lines. Tablet and mobile keep the
+   existing four-line rhythm so the heading never relies on accidental wraps. */
+.statement-break-narrow{display:block}
 .about-editorial{display:grid;grid-template-columns:56% 44%;min-height:563px;background:#F6EEDF;border-bottom:1.5px solid #371C07}
 .about-editorial__copy{display:flex;align-items:center;padding:48px clamp(44px,8vw,120px)}
 .about-editorial__inner{position:relative;top:6px;width:100%;max-width:520px}
@@ -93,7 +88,7 @@ image-slot{display:block;width:100%;height:100%}
    background. The old 721-900 state stacked it into one tall column, which
    was a third layout nobody asked for; these rules used to start at 720. */
 @media(max-width:900px){.about-editorial__copy{padding-top:48px;padding-bottom:52px}.about-editorial__lead{margin-top:20px}.about-editorial__body{margin-top:24px}.about-editorial{grid-template-columns:1fr!important;padding:78px 24px 88px!important;border-bottom:0!important}.about-editorial__copy,.about-editorial__inner{display:contents!important}.about-editorial__portrait{display:none!important}.about-editorial__title{order:3!important}.about-editorial__lead{order:4!important}.about-editorial__body{order:5!important}.about-editorial__link{order:6!important;justify-self:start!important;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}footer{padding:28px 0 61px!important;min-height:470px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}footer .wrap{grid-template-columns:1fr auto!important;align-items:baseline!important;position:relative!important;z-index:1!important;padding-left:16px!important;padding-right:24px!important}.footer-icon-row{justify-content:flex-start!important}.footer-pages-label{margin:0 0 10px!important;color:#FFFCF7!important;font-weight:900!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links{gap:13px!important;font-size:15px!important}.footer-photo{display:block!important;position:absolute!important;inset:0!important;margin:0!important;border-radius:100px 100px 0 0!important;min-height:0!important;z-index:0!important;overflow:hidden!important}.footer-photo image-slot{min-height:0!important;height:100%!important;transform:translateX(20px) scale(1.22)!important;transform-origin:50% 0%!important;filter:brightness(.82) saturate(1.05)!important}.footer-heading{color:#FFFCF7!important;font-size:28px!important;margin:0 0 16px!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-icon-link{border-color:#FFFCF7!important;color:#FFFCF7!important}.footer-tagline{color:#FFFCF7!important;font-weight:700!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links a{color:#FFFCF7!important;text-shadow:0 1px 4px rgba(20,17,13,.7),0 2px 12px rgba(20,17,13,.45)!important}}
-@media(min-width:901px){.about-editorial__title{margin-top:40px}}
+@media(min-width:901px){.statement-break-narrow{display:none}.about-editorial__title{margin-top:40px}}
 @media(min-width:901px){.about-editorial__portrait{margin-top:-55px;clip-path:polygon(0% 1.2%,17% 0%,100% 0%,100% 100%,0% 100%)}}
 @media(min-width:901px){.about-editorial{margin-bottom:0}}
 @media(min-width:901px){.about-editorial__copy{transform:translateY(-10px)}}
@@ -113,7 +108,7 @@ image-slot{display:block;width:100%;height:100%}
 .hero-typewriter__spark{display:inline-block;color:#FFFCF7;margin:0 2px}
 @keyframes heroType{0%{width:0}100%{width:100%}}
 @keyframes heroBlink{0%,100%{border-color:transparent}50%{border-color:#FFFCF7}}
-@media(max-width:720px){:root{--content-edge:24px}.project-grid{grid-template-columns:1fr;gap:38px}.work-marquee{margin-bottom:-18px}.work-marquee__track{animation-duration:9s!important}.project-card{z-index:3!important}.project-card__meta{padding-top:14px}.streamer-divider{height:126px;margin-bottom:-48px}.streamer{height:38px;font-size:18px;left:-14vw;width:128vw}.streamer--lime{top:40px;transform:rotate(7deg)}.streamer--lavender{top:43px;transform:rotate(-7deg)}.streamer__content--desktop{display:none!important}.streamer__content--mobile{display:flex!important}.bar-link{padding-top:24px;padding-bottom:24px}.bar-link__label{gap:10px}.hero-subtitle-extra{display:none!important}.hero-bottom-scrim{display:block!important}.hero-tone-gradient{background:linear-gradient(165deg,rgba(232,190,248,.62) 0%,rgba(149,171,217,.58) 50%,rgba(149,171,217,.58) 78%,rgba(55,28,7,.45) 100%)!important}.hero-blob{display:none!important}.statement-section{padding-top:62px!important}.statement-copy{grid-template-columns:1fr!important;text-align:left!important}}
+@media(max-width:720px){:root{--content-edge:24px}.project-grid{grid-template-columns:1fr;gap:38px}.work-marquee{margin-bottom:-18px}.work-marquee__track{animation-duration:9s!important}.project-card{z-index:3!important}.project-card__meta{padding-top:14px}.streamer-divider{height:126px;margin-bottom:-48px}.streamer{height:38px;font-size:18px;left:-14vw;width:128vw}.streamer--lime{top:40px;transform:none}.streamer__content--desktop{display:none!important}.streamer__content--mobile{display:flex!important}.bar-link{padding-top:24px;padding-bottom:24px}.bar-link__label{gap:10px}.hero-subtitle-extra{display:none!important}.hero-bottom-scrim{display:block!important}.hero-tone-gradient{background:linear-gradient(165deg,rgba(232,190,248,.62) 0%,rgba(149,171,217,.58) 50%,rgba(149,171,217,.58) 78%,rgba(55,28,7,.45) 100%)!important}.hero-blob{display:none!important}.statement-section{padding-top:62px!important}.statement-copy{grid-template-columns:1fr!important;text-align:left!important}}
 
 /* ============================================================================
    VARIANT C — CLEAN REFACTOR (same maths as A, no !important stack)
@@ -189,11 +184,13 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
   .hero-typewriter__wrap{width:100%}
 }
 
-.about-hero{--lockup-w:min(calc(100vw - 48px),380px);position:relative;background:#F6EEDF;overflow:hidden;padding-bottom:clamp(44px,5.5vw,80px)}
+.about-hero{--lockup-w:min(calc(100vw - 48px),380px);position:relative;background:#9BA5BB;overflow:hidden;border-radius:0 0 100px 100px;padding-bottom:clamp(44px,5.5vw,80px)}
+.about-hero>nav a{color:#FFFCF7}
+.page-hero-tone{background:radial-gradient(circle at 16% 8%,#D6CBE4 0%,rgba(207,193,221,.92) 24%,rgba(207,193,221,0) 54%),linear-gradient(165deg,#D0BFDC 0%,#AAA9C5 42%,#94A1BB 69%,#716F74 100%)!important}
 /* Same box as .wrap, so the meta row and the intro sit on the content edge the
    sections below use. The lettering deliberately escapes it. */
 .hero-rail{max-width:1280px;margin:0 auto;padding:0 40px}
-.hero-stage{position:relative;display:flex;align-items:center;justify-content:center;margin-top:clamp(34px,5vw,76px)}
+.hero-stage{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;margin-top:clamp(34px,5vw,76px)}
 /* The stage only needs to be tall enough to hold the portrait. With the figure
    commented out of the markup it collapses to the lettering on its own. */
 .hero-stage:has(.hero-figure){min-height:clamp(300px,33vw,470px)}
@@ -212,7 +209,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 /* Spans the page's content box, so the lettering starts and ends on the
    same edges as the copy and the pinboard below it. .wrap is max-width
    1280 with 40px padding, hence 1200 and the 80px subtraction. */
-.hero-word__wide{display:block;width:calc(100vw - 80px);max-width:1200px;height:auto;margin:0 auto}
+.hero-word__wide{display:block;width:calc(100vw - 80px);max-width:1200px;height:auto;margin:0 auto;filter:brightness(0) invert(1)}
 .section-eyebrow{margin:0 0 18px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#95ABD9}
 .section-title{margin:0;font:800 clamp(30px,3.6vw,44px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase;max-width:900px}
 .section-lead{max-width:720px;margin:22px 0 0;color:#5c554a;font:400 16px/1.7 'Space Grotesk',sans-serif}
@@ -265,6 +262,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <!-- CONTACT HERO -->
 <header style="padding:0 0 16px">
 <div class="about-hero">
+<div class="hero-tone-gradient page-hero-tone" style="position:absolute;inset:0;z-index:1;pointer-events:none"></div>
 
 <nav style="position:relative;z-index:3;display:flex;align-items:center">
 <div></div>
