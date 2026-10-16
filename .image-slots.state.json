@@ -1,0 +1,27 @@
+{
+  "about-pin-books": {
+    "s": 1,
+    "x": 0,
+    "y": -11.667
+  },
+  "about-pin-travel": {
+    "s": 1,
+    "x": 0,
+    "y": -11.371
+  },
+  "about-pin-home": {
+    "s": 1,
+    "x": 0,
+    "y": -30
+  },
+  "about-pin-ocean": {
+    "s": 1,
+    "x": 0,
+    "y": -17.797
+  },
+  "home-about-portrait": {
+    "s": 1.08,
+    "x": 0,
+    "y": 0.5
+  }
+}

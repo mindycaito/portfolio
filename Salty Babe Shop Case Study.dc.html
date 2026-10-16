@@ -1,405 +1,505 @@
 <!DOCTYPE html>
+
 <html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Salty Babe Shop — Mindy Caito</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet data-dc-atomics>
-<meta name="design_doc_mode" content="canvas">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Barlow+Condensed:ital,wght@0,500;0,600;1,500&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<helmet data-dc-atomics="">
+<meta content="canvas" name="design_doc_mode"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&amp;family=Barlow+Condensed:ital,wght@0,500;0,600;1,500&amp;family=Space+Mono:wght@400;700&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <script src="./image-slot.js"></script>
 <style>
+/* Case-study format matched to the active Wild Hawaii layout. */
+
 *{box-sizing:border-box}
-body{margin:0;background:#F6EEDF;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#371C07;overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:#F6EEDF;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
 image-slot{display:block;width:100%;height:100%}
 [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(8%,-6%) scale(1.15)}66%{transform:translate(-6%,7%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
 @keyframes drift2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-10%,8%) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
 @keyframes mq{to{transform:translateX(-50%)}}
-/* TABLET */
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-9px) rotate(var(--r,0deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sbs-case-study h1,.sbs-case-study h2,.sbs-case-study h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important;text-transform:uppercase}
+.sbs-case-study h1{font-size:clamp(74px,9vw,118px)!important;line-height:.84!important}
+.sbs-case-study h2{font-size:clamp(42px,5.5vw,68px)!important;line-height:.96!important}
+.sbs-case-study h2.sbs-cta-title{font-size:clamp(52px,12vw,168px)!important;font-weight:400!important;line-height:.84!important}
+.sbs-case-study image-slot::part(ring){display:none!important}
+@media(max-width:1024px){
+  .sbs-case-study section{padding-left:40px!important;padding-right:40px!important}
+  .sbs-case-study header{padding-left:40px!important;padding-right:40px!important}
+  .sbs-case-study footer{padding-left:40px!important;padding-right:40px!important}
+  .sbs-case-study .sbs-ba-grid{--phw:min(320px,calc(28vw + 48px))}
+  .sbs-case-study .sbs-phone{width:var(--phw)!important;max-width:100%!important;height:auto!important;aspect-ratio:320/657}
+  .sbs-case-study .sbs-phone{border-radius:calc(var(--phw)*.106)!important;padding:calc(var(--phw)*.028)!important;overflow:hidden}
+  .sbs-case-study .sbs-phone>div{border-radius:calc(var(--phw)*.081)!important;height:100%!important}
+  .sbs-case-study .sbs-ba-chips{max-width:min(290px,var(--phw))!important}
+  .sbs-case-study .sbs-ba-grid>div>div:first-child{font-size:clamp(14px,calc(0.55vw + 8px),16px)!important}
+  .sbs-case-study .sbs-ig-text{max-width:100%!important}
+}
 @media(max-width:900px){
-  nav{padding:22px 32px!important}
-  nav>div:last-child{gap:20px!important}
-  nav>div:last-child a{display:inline-block;padding:6px 2px}
-  header{padding:48px 32px 64px!important}
-  header>div:last-child{grid-template-columns:1fr!important;gap:36px!important}
-  section{padding-left:32px!important;padding-right:32px!important}
-  [style*="grid-template-columns:repeat(4,1fr)"],[style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
-  [style*="grid-template-columns:1fr auto 1fr"]{grid-template-columns:1fr!important}
-  [style*="grid-row:span 2"]{grid-row:auto!important}
+  .sbs-case-study header{padding:48px 32px 64px!important}
+  .sbs-case-study footer{padding-left:32px!important;padding-right:32px!important}
+  .sbs-case-study .sbs-hero-top,.sbs-case-study .sbs-hero-bottom{max-width:100%!important}
+  .sbs-case-study .sbs-hero-top{margin-bottom:28px}
+  .sbs-case-study .sbs-hero-lead,.sbs-case-study .sbs-hero-body{max-width:100%!important}
+  .sbs-case-study .sbs-hero-mockup{position:relative!important;top:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:100%;margin:0 0 68px}
+  .sbs-case-study .sbs-hero-grid{display:flex;flex-direction:column}
+  .sbs-case-study .sbs-hero-top,
+  .sbs-case-study .sbs-hero-bottom{display:contents}
+  .sbs-case-study .sbs-hero-top h1{order:1}
+  .sbs-case-study .sbs-hero-mockup{order:3;margin-bottom:calc(clamp(56px,8vw,72px) + var(--sbs-phone-drop))!important}
+  .sbs-case-study .sbs-hero-lead{order:4;margin-bottom:14px!important}
+  .sbs-case-study .sbs-hero-body{order:5;margin-top:0!important}
+  .sbs-case-study .sbs-hero-bottom>div{order:6}
+  .sbs-case-study .sbs-hero-mockup{--sbs-phone-drop:28px}
+  .sbs-case-study .sbs-hero-phone-frame{width:26%!important;height:auto!important;aspect-ratio:132/270!important;right:-10px!important;bottom:calc(-1 * var(--sbs-phone-drop))!important}
+  .sbs-case-study .sbs-lap-body{border-radius:clamp(10px,3.4vw,18px)!important;padding:clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px) 0!important}
+  .sbs-case-study .sbs-lap-screen{border-radius:clamp(5px,1.9vw,10px)!important}
+  .sbs-case-study .sbs-lap-base{height:clamp(8px,2.7vw,14px)!important;border-radius:0 0 clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px)!important}
+  .sbs-case-study .sbs-lap-foot{height:clamp(3px,1.2vw,6px)!important}
+  .sbs-case-study .sbs-hero-phone-frame{padding:clamp(3px,1.35vw,8px)!important;border-radius:clamp(9px,3.1vw,26px)!important}
+  .sbs-case-study .sbs-hero-phone-frame>div{border-radius:clamp(6px,2.3vw,20px)!important}
+  .sbs-case-study .sbs-hero-glow-low{bottom:140px!important}
+  .sbs-case-study .sbs-marquee{display:none!important}
+  .sbs-case-study section{padding-left:32px!important;padding-right:32px!important}
+  .sbs-case-study section{padding-top:clamp(48px,8vw,72px)!important;padding-bottom:clamp(48px,8vw,72px)!important}
+  .sbs-case-study .sbs-sec-flush{padding-top:0!important}
+  .sbs-case-study .sbs-sec-tight{padding-bottom:clamp(24px,4vw,36px)!important}
+  .sbs-case-study .sbs-cta-band{padding-top:clamp(158px,19.5vw,280px)!important;padding-bottom:clamp(102px,12.5vw,180px)!important}
+  .sbs-case-study .sbs-cta-scrim{opacity:.8!important;background:#F6EEDF!important}
+  .sbs-case-study .sbs-gallery{grid-template-columns:repeat(2,1fr)!important;grid-auto-flow:dense}
+  .sbs-case-study .sbs-plan{grid-template-columns:repeat(2,1fr)!important}
+  .sbs-case-study .sbs-g-tall{margin-left:0!important}
+  .sbs-case-study .sbs-plan-cell{padding:30px 24px!important;border-right:0!important;border-bottom:1.5px solid #d3c8b4}
+  .sbs-case-study .sbs-plan-cell:nth-child(odd){padding-left:0!important}
+  .sbs-case-study .sbs-ig-grid{grid-template-columns:1fr!important;gap:0!important}
+  .sbs-case-study .sbs-ig-text{max-width:100%!important;display:contents}
+  .sbs-case-study .sbs-ig-text>p{max-width:100%!important}
+  .sbs-case-study .sbs-ig-phone{order:1;margin:12px auto 0!important;justify-self:center;--ph:min(240px,calc(100vw - 130px));width:var(--ph)!important;height:auto!important;aspect-ratio:320/657}
+  .sbs-case-study .sbs-ig-after-inner{width:var(--ph)!important;height:100%!important}
+  .sbs-case-study .sbs-ig-rows{order:2;margin-top:42px}
+  .sbs-case-study .sbs-ba-lead,
+  .sbs-case-study .sbs-community p{font-size:clamp(13px,2.1vw,18px)!important}
+  .sbs-case-study .sbs-gallery-lead{font-size:clamp(13px,2.1vw,17px)!important}
+  .sbs-case-study .sbs-community{padding:clamp(26px,6.7vw,60px)!important}
 }
-/* MOBILE */
-@media(max-width:600px){
-  h1{font-size:44px!important}
-  h2{font-size:32px!important}
-  nav{padding:18px 20px!important}
-  nav>div:last-child{gap:10px!important;font-size:9px!important}
-  nav>div:last-child a{display:inline-block;padding:10px 3px}
-  header{padding:36px 20px 56px!important}
-  section{padding-left:20px!important;padding-right:20px!important}
-  [style*="grid-template-columns:repeat(4,1fr)"],[style*="grid-template-columns:repeat(3,1fr)"],[style*="grid-template-columns:1fr 1fr"],[style*="grid-template-columns:1fr auto"]{grid-template-columns:1fr!important}
-  [style*="grid-column:span 2"],[style*="grid-row:span 2"]{grid-column:auto!important;grid-row:auto!important}
-  footer [style*="text-align:right"]{text-align:left!important;margin-top:24px}
-  [style*="grid-auto-rows:230px"]{grid-auto-rows:220px!important}
+@media(max-width:720px){
+  .sbs-case-study{--sbs-mock:min(300px,calc(100vw - 100px))}
+  .sbs-case-study .sbs-ig-phone{--ph:var(--sbs-mock)!important}
+  .sbs-case-study{--sbs-body:clamp(14px,calc(0.606vw + 11.64px),16px);
+                              --sbs-h3:clamp(20px,calc(1.21vw + 15.28px),24px)}
+  .sbs-case-study section p,
+  .sbs-case-study .sbs-hero-body{font-size:var(--sbs-body)!important;line-height:1.6!important}
+  .sbs-case-study .sbs-compare-row>span:nth-child(2),
+  .sbs-case-study .sbs-compare-row>span:nth-child(4){font-size:var(--sbs-body)!important;line-height:1.6!important}
+  .sbs-case-study .sbs-plan-cell h3{font-size:var(--sbs-h3)!important;line-height:1.1!important}
+  .sbs-case-study h2{font-size:clamp(32px,calc(3.03vw + 20.18px),42px)!important}
+  .sbs-case-study footer h3{font-size:clamp(32px,calc(1.82vw + 24.91px),38px)!important}
+  .sbs-case-study .sbs-eyebrow{margin-bottom:18px!important}
+  .sbs-case-study .sbs-compare-row>span:first-child,
+  .sbs-case-study .sbs-footer-pages>div:first-child{font-size:11px!important}
+  .sbs-case-study .sbs-hero-mockup{max-width:100%!important}
+  .sbs-case-study .sbs-hero-phone-frame{width:30%!important}
+  .sbs-case-study header{padding:36px 20px 56px!important}
+  .sbs-case-study section{padding-left:20px!important;padding-right:20px!important}
+  .sbs-case-study footer{padding:56px 20px 48px!important}
+  .sbs-case-study .sbs-trio{height:min(620px,52cqi)!important;border-radius:min(24px,3.53cqi)!important}
+  .sbs-case-study .sbs-trio-row{gap:min(20px,1.71cqi)!important}
+  .sbs-case-study .sbs-trio-side{width:min(245px,21cqi)!important;height:min(492px,42cqi)!important}
+  .sbs-case-study .sbs-trio-ctr{width:min(270px,23cqi)!important;height:min(545px,46.5cqi)!important}
+  .sbs-case-study .sbs-trio-side,
+  .sbs-case-study .sbs-trio-ctr{border-radius:min(24px,2.05cqi)!important;padding:min(9px,0.77cqi)!important}
+  .sbs-case-study .sbs-trio-side>div,
+  .sbs-case-study .sbs-trio-ctr>div{border-radius:min(16px,1.37cqi)!important}
+  .sbs-case-study .sbs-cards-3>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:22px!important;border-radius:16px!important}
+  .sbs-case-study .sbs-cards-3>div>div:first-child{width:38px!important;height:38px!important;border-radius:10px!important;margin-bottom:0!important}
+  .sbs-case-study .sbs-cards-3>div>div:first-child svg{width:19px!important;height:19px!important}
+  .sbs-case-study .sbs-cards-3 h3{font-size:var(--sbs-h3)!important;line-height:1.1!important;margin:0!important}
+  .sbs-case-study .sbs-cards-3 p{grid-column:1/-1;margin-top:10px!important;font-size:var(--sbs-body)!important;line-height:1.6!important}
+  .sbs-case-study .sbs-cards-3,
+  .sbs-case-study .sbs-plan{grid-template-columns:1fr!important}
+  .sbs-case-study .sbs-footer-grid{gap:20px!important}
+  .sbs-case-study .sbs-footer-pages>div:last-child{font-size:15px!important;gap:13px!important}
+  .sbs-case-study .sbs-guests{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
+  .sbs-case-study .sbs-guests>div>div:last-child{left:8px!important;bottom:8px!important;font-size:9px!important;padding:6px 9px!important;gap:5px!important}
+  .sbs-case-study .sbs-guests>div>div:last-child svg{width:11px!important;height:11px!important}
+  .sbs-case-study .sbs-gallery{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:190px!important;gap:12px!important}
+  .sbs-case-study .sbs-g-tall{margin-left:0!important}
+  .sbs-case-study .sbs-gallery-lead{padding-right:0!important}
+  .sbs-case-study .sbs-ba-grid{grid-template-columns:1fr!important;gap:40px!important;--phw:var(--sbs-mock)}
+  .sbs-case-study .sbs-ba-spacer{display:none!important}
+  .sbs-case-study .sbs-ba-chips{max-width:var(--phw)!important}
+  .sbs-case-study .sbs-phone{margin-bottom:18px!important}
+  .sbs-case-study .sbs-plan-cell{padding:26px 0!important;border-right:0!important;border-bottom:1.5px solid #d3c8b4}
+  .sbs-case-study .sbs-plan-cell-last{border-bottom:0}
+  .sbs-case-study .sbs-plan-cell h3{min-height:0!important}
+  .sbs-case-study .sbs-compare-row{grid-template-columns:1fr!important;gap:4px!important;padding:14px 0!important}
+  .sbs-case-study .sbs-compare-row>span:nth-child(3){display:block!important;width:1em;line-height:1;transform:rotate(90deg);margin:3px 0}
+  .sbs-case-study .sbs-ba-lead,
+  .sbs-case-study .sbs-gallery-lead,
+  .sbs-case-study .sbs-community p{font-size:var(--sbs-body)!important;line-height:1.6!important}
 }
+@media(max-width:480px){
+  .sbs-case-study .sbs-gallery{grid-auto-rows:150px!important}
+}
+.sbs-case-study nav>div:last-child a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
+.sbs-case-study nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,clamp(319px,calc(442.7px - 10.31vw),400px))}
+@media(max-width:720px){.sbs-case-study nav{justify-content:center}.sbs-case-study nav>div:last-child{gap:0!important;width:min(97%,400px)}}
+.sbs-case-study .sbs-brand-section{position:relative;max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+.sbs-case-study .sbs-brand-section>.sbs-brand-heading{padding-left:20px;padding-right:20px}
+.sbs-case-study .sbs-brand-section .sbs-brand-grid{container-type:inline-size;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;width:100%;max-width:none!important;gap:0!important;margin:0!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-grid>div{container-type:inline-size;min-width:0;border:0!important;border-radius:0!important;aspect-ratio:auto!important;min-height:min(50cqi,640px)!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-text{padding:min(4.55cqi,58px)!important;justify-content:center!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-text>h3,.sbs-case-study .sbs-brand-section .sbs-brand-text>p{width:100%;max-width:525px;margin-left:auto!important;margin-right:auto!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-text h3{font-size:clamp(18px,10.5cqi,55px)!important;line-height:1.05!important;margin-bottom:clamp(7px,3.2cqi,17px)!important;text-wrap:balance}
+.sbs-case-study .sbs-brand-section .sbs-brand-text p{font-size:clamp(12px,5.2cqi,27.25px)!important;line-height:1.6!important;text-wrap:pretty}
+@font-face{font-family:'SBS Original Wordmark';src:url('assets/salty-babe-media/sbs-original-wordmark.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'SBS Original Subtitle';src:url('assets/salty-babe-media/sbs-original-subtitle.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+.sbs-case-study .sbs-brand-section .sbs-brand-wordmark{position:absolute;left:50%;top:50%;width:72.375%;height:auto;display:block;transform:translate(-50%,-50%);pointer-events:none;container-type:inline-size;text-align:center;color:#000}
+.sbs-case-study .sbs-brand-wordmark-title{display:block;font:400 17.03163cqi/1 'SBS Original Wordmark',serif;white-space:nowrap}
+.sbs-case-study .sbs-brand-wordmark-subtitle{display:block;font:600 3.163017cqi/1.2 'SBS Original Subtitle',sans-serif;letter-spacing:1.265207cqi;text-indent:1.265207cqi}
+.sbs-case-study .sbs-brand-section .sbs-brand-label{left:min(9.1cqi,58px)!important;bottom:min(9.1cqi,58px)!important;right:auto!important;top:auto!important;font-size:clamp(9px,3.4cqi,22px)!important;line-height:1!important;padding:.65em .9em!important;border-radius:2em!important;letter-spacing:.05em!important;width:fit-content;white-space:nowrap}
+.sbs-case-study .sbs-brand-section .sbs-brand-label--pattern{left:auto!important;bottom:auto!important;right:min(9.1cqi,58px)!important;top:min(9.1cqi,58px)!important}
+
+/* Salty Babe content follows the reference layout without fixed-width overflow. */
+.sbs-case-study{color:#371C07}
+.sbs-case-study .sbs-hero-actions{flex-wrap:wrap}
+.sbs-case-study .sbs-hero-actions a{max-width:100%;line-height:1.3;text-align:center}
+.sbs-case-study .sbs-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sbs-case-study .sbs-cards-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.sbs-case-study .sbs-brand-grid>[data-reveal]{transform:none}
+.sbs-case-study .sbs-ig-stats{flex-wrap:wrap}
+.sbs-case-study .sbs-ig-phone{touch-action:pan-y}
+@media(max-width:900px){
+  .sbs-case-study .sbs-steps>div{padding:28px!important}
+}
+@media(max-width:720px){
+  .sbs-case-study .sbs-cards-3,.sbs-case-study .sbs-steps{grid-template-columns:1fr!important}
+  .sbs-case-study .sbs-steps h3{font-size:var(--sbs-h3)!important}
+  .sbs-case-study .sbs-steps>div{padding:24px!important}
+  .sbs-case-study .sbs-steps>div>div:first-child{font-size:42px!important;margin-bottom:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .sbs-case-study [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .sbs-case-study .sbs-marquee>div,.sbs-case-study .sbs-hero-glow{animation:none!important}
+}
+/* Keep the complete project name on one line within its own hero column. */
+.sbs-case-study .sbs-hero-top h1{font-size:clamp(40px,7.5vw,118px)!important;white-space:nowrap;margin:0 0 26px!important}
+.sbs-case-study video.sbs-clip{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:901px){
+  .sbs-case-study .sbs-hero-grid{display:flex;flex-direction:column;justify-content:center;min-height:clamp(340px,36vw,620px)}
+  .sbs-case-study .sbs-hero-mockup{max-width:780px}
+}
+@media(max-width:900px){
+  .sbs-case-study .sbs-hero-top h1{font-size:clamp(35px,10.2vw,92px)!important;margin-bottom:32px!important}
+}
+/* A single, bounded phone preview and supporting mobile-design principles. */
+.sbs-case-study .sbs-mobile-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:center;max-width:1000px;margin:0 auto}
+.sbs-case-study .sbs-mobile-design-phone{width:100%;max-width:300px;justify-self:end;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:10px;box-shadow:0 30px 60px rgba(55,28,7,.22)}
+.sbs-case-study .sbs-mobile-design-screen{display:flex;flex-direction:column;aspect-ratio:348/754;border-radius:24px;overflow:hidden;background:#f5f5f3}
+.sbs-case-study .sbs-mobile-prototype{display:block;width:348px;height:754px;border:0;transform:scale(var(--sbs-preview-scale,1));transform-origin:top left;background:#fff}
+.sbs-case-study .sbs-mobile-design-copy{display:grid;gap:30px;max-width:460px;justify-self:start}
+.sbs-case-study .sbs-mobile-design-copy h3{font-size:30px;font-weight:500;line-height:1.1;margin:0 0 10px}
+.sbs-case-study .sbs-mobile-design-copy p{font:400 17px/1.65 'Space Grotesk';color:#6a6355;margin:0}
+@media(max-width:720px){
+  .sbs-case-study .sbs-mobile-design-grid{grid-template-columns:minmax(0,1fr);gap:40px;max-width:470px}
+  .sbs-case-study .sbs-mobile-design-phone{width:min(76vw,280px);justify-self:center}
+  .sbs-case-study .sbs-mobile-design-copy{gap:26px}
+  .sbs-case-study .sbs-mobile-design-copy h3{font-size:var(--sbs-h3)}
+}
+/* Keep the live mobile viewport contained within the rounded phone screen. */
+.sbs-case-study .sbs-mobile-webpage{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
 </style>
 </helmet>
-
-<div style="max-width:100%;margin:0 auto">
-
+<div class="sbs-case-study" style="max-width:100%;margin:0 auto">
 <!-- NAV + HERO (shared background so the gradient runs behind both, seamlessly) -->
 <div style="position:relative;overflow:hidden">
-<div style="position:absolute;width:520px;height:520px;left:-80px;top:-190px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(70px);opacity:.4;animation:drift 17s ease-in-out infinite;z-index:0"></div>
-<div style="position:absolute;width:480px;height:480px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.34;animation:drift2 21s ease-in-out infinite;z-index:0"></div>
-<div style="position:absolute;width:420px;height:420px;left:38%;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.28;animation:drift 24s ease-in-out infinite;z-index:0"></div>
-
+<div class="sbs-hero-glow" style="position:absolute;width:520px;height:520px;left:-80px;top:-190px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(70px);opacity:.4;animation:drift 17s ease-in-out infinite;z-index:0"></div>
+<div class="sbs-hero-glow" style="position:absolute;width:480px;height:480px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.34;animation:drift2 21s ease-in-out infinite;z-index:0"></div>
+<div class="sbs-hero-glow sbs-hero-glow-low" style="position:absolute;width:420px;height:420px;left:38%;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.28;animation:drift 24s ease-in-out infinite;z-index:0"></div>
 <!-- NAV -->
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:26px 56px;position:relative;z-index:5">
-<a href="index.html" style="font:700 18px/1 'Space Grotesk';letter-spacing:-.01em;text-decoration:none">MINDY<span style="color:#95ABD9">.</span>CAITO</a>
-<div style="display:flex;gap:32px;font:700 11px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#7a7266">
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px);position:relative;z-index:5">
+<div></div>
+<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#371C07">
 <a href="index.html" style="text-decoration:none">Home</a><a href="index.html#work" style="text-decoration:none;color:#371C07">Work</a><a href="index.html#about" style="text-decoration:none">About</a><a href="index.html#contact" style="text-decoration:none">Contact</a>
 </div>
 </nav>
-
 <!-- HERO -->
 <header style="position:relative;padding:60px 56px 84px">
-<div style="position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center">
-<div>
-<h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 6px">Salty <span style="color:#95ABD9">Babe</span> Shop</h1>
-<p style="font:500 20px/1.3 'Space Grotesk';color:#371C07;margin:0 0 22px;max-width:440px">[A one-line description of the project — what it's for and who it's for.]</p>
-<p style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:0 0 32px">[A short paragraph on the redesign's goal — the problem with the old site and what this one is built to do.]</p>
-<div style="display:flex;gap:14px;align-items:center">
-<a href="#overview" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#95ABD9;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">&#8594;</span></a>
-<a href="index.html#work" style="text-decoration:none;display:inline-flex;align-items:center;background:#E8BEF8;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Back to portfolio</a>
+<div class="sbs-hero-grid" style="position:relative;z-index:2">
+<div class="sbs-hero-top" style="max-width:calc(52.5% - 20px)">
+<h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Salty Babe Shop</h1>
+<p class="sbs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">[A one-line description of the project — what it's for and who it's for.]</p>
 </div>
+<div class="sbs-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
+<div class="sbs-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
+<div class="sbs-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc"><video id="sbs-hero-laptop" class="sbs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/salty-babe-media/sbs-desktop-4x3.jpg?v=f40731ec7fc0" aria-label="Desktop scrolling preview of the Salty Babe Shop prototype" style="background:url('assets/salty-babe-media/sbs-desktop-4x3.jpg?v=f40731ec7fc0') center/cover no-repeat"><source src="assets/salty-babe-media/sbs-desktop-4x3.webm?v=7603f4fe3d83" type="video/webm"><source src="assets/salty-babe-media/sbs-desktop-4x3.mp4?v=c0a1a7b1c1cb" type="video/mp4"></video></div>
+<div class="sbs-lap-base" style="height:14px;background:linear-gradient(#c4cad1,#aab2bb);border-radius:0 0 10px 10px;margin-top:2px"></div>
 </div>
-<div style="position:relative">
-<div style="background:#371C07;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
-<div style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc"><image-slot id="sbs-hero-laptop" shape="rect" placeholder="Desktop hero shot"></image-slot></div>
-<div style="height:14px;background:#2a251d;border-radius:0 0 10px 10px;margin-top:2px"></div>
+<div class="sbs-lap-foot" style="height:6px;width:70%;margin:0 auto;background:#a6aeb7;border-radius:0 0 8px 8px"></div>
+<div class="sbs-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><video id="sbs-hero-phone" class="sbs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/salty-babe-media/sbs-mobile.jpg?v=f9c2a3d2bff8" aria-label="Mobile scrolling preview of the Salty Babe Shop prototype" style="background:url('assets/salty-babe-media/sbs-mobile.jpg?v=f9c2a3d2bff8') center/cover no-repeat"><source src="assets/salty-babe-media/sbs-mobile.mp4?v=79e5c333185c" type="video/mp4"><source src="assets/salty-babe-media/sbs-mobile.webm?v=8cf282c238eb" type="video/webm"></video></div></div>
 </div>
-<div style="height:6px;width:70%;margin:0 auto;background:#c8bda8;border-radius:0 0 8px 8px"></div>
-<div style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:#371C07;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><image-slot id="sbs-hero-phone" shape="rect" placeholder="Mobile"></image-slot></div></div>
+<div class="sbs-hero-bottom" style="max-width:calc(52.5% - 20px)">
+<p class="sbs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">[A short paragraph on the redesign's goal — the problem with the old site and what this one is built to do.]</p>
+<div class="sbs-hero-actions" style="display:flex;gap:14px;align-items:center">
+<a href="https://nicrios.github.io/salty-babe-shop/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#A4B2BB;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">→</span></a>
+</div>
 </div>
 </div>
 </header>
 </div>
-
-<!-- MARQUEE -->
-<div style="background:#371C07;overflow:hidden;transform:rotate(-1.6deg);margin:6px -20px 0;padding:15px 0">
-<div style="display:flex;width:max-content;white-space:nowrap;animation:mq 26s linear infinite;font:700 15px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#F6EEDF">
-<span style="display:flex">&nbsp;[TAG ONE]&nbsp;✦&nbsp;[TAG TWO]&nbsp;✦&nbsp;[TAG THREE]&nbsp;✦&nbsp;[TAG FOUR]&nbsp;✦&nbsp;[TAG FIVE]&nbsp;✦&nbsp;[TAG ONE]&nbsp;✦&nbsp;[TAG TWO]&nbsp;✦&nbsp;[TAG THREE]&nbsp;✦&nbsp;[TAG FOUR]&nbsp;✦&nbsp;[TAG FIVE]&nbsp;✦&nbsp;</span>
-<span style="display:flex">&nbsp;[TAG ONE]&nbsp;✦&nbsp;[TAG TWO]&nbsp;✦&nbsp;[TAG THREE]&nbsp;✦&nbsp;[TAG FOUR]&nbsp;✦&nbsp;[TAG FIVE]&nbsp;✦&nbsp;[TAG ONE]&nbsp;✦&nbsp;[TAG TWO]&nbsp;✦&nbsp;[TAG THREE]&nbsp;✦&nbsp;[TAG FOUR]&nbsp;✦&nbsp;[TAG FIVE]&nbsp;✦&nbsp;</span>
-</div>
-</div>
-
 <!-- PROJECT OVERVIEW -->
-<section id="overview" style="padding:70px 56px 120px;max-width:1280px;margin:0 auto;scroll-margin-top:24px">
-<div data-reveal style="text-align:center;max-width:760px;margin:0 auto 26px">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">01 &mdash; The Overview</div>
+<section id="overview" style="padding:110px 56px 60px;max-width:1280px;margin:0 auto;scroll-margin-top:24px">
+<div data-reveal="" style="text-align:center;max-width:760px;margin:0 auto 26px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">01 — The Overview</div>
 <h2 style="font:400 64px/1.02 'DM Serif Display';margin:0">Project Overview</h2>
 </div>
-<p data-reveal style="text-align:center;max-width:760px;margin:0 auto;font:400 20px/1.65 'Space Grotesk';color:#4d463a">[Describe what the business does and the core problem the old site had — the goal for the redesign.]</p>
+<p data-reveal="" style="text-align:center;max-width:760px;margin:0 auto;font:400 16px/1.6 'Space Grotesk';color:#4d463a">[Describe what the business does and the core problem the old site had — the goal for the redesign.]</p>
 </section>
-
-<!-- ROLE GRADIENT CARD + 3 CARDS -->
-<section style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
-<div data-reveal style="position:relative;border-radius:24px;overflow:hidden;height:360px;margin-bottom:40px;background:linear-gradient(120deg,#95ABD9,#E8BEF8 40%,#EEE986 75%,#95ABD9)">
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px">
-<div style="width:150px;height:300px;background:#371C07;border-radius:24px;transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);overflow:hidden"><image-slot id="sbs-screen-1" shape="rect" placeholder="Screen"></image-slot></div>
-<div style="width:158px;height:320px;background:#371C07;border-radius:24px;z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);overflow:hidden"><image-slot id="sbs-screen-2" shape="rect" placeholder="Screen"></image-slot></div>
-<div style="width:150px;height:300px;background:#371C07;border-radius:24px;transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);overflow:hidden"><image-slot id="sbs-screen-3" shape="rect" placeholder="Screen"></image-slot></div>
+<!-- PROJECT OVERVIEW MOCKUPS + 3 CARDS -->
+<section class="sbs-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
+<div style="container-type:inline-size"><div class="sbs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#F8F5EE url('assets/salty-babe-media/sbs-shell-pattern-wide.png') center/145% auto no-repeat">
+<div class="sbs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
+<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-1" src="assets/salty-babe-media/sbs-overview-mobile-ocean-glow.jpg?v=a1caa5949cad" fit="cover" role="img" aria-label="Ocean Glow preset mobile product page" placeholder="Ocean Glow preset mobile product page" shape="rect"></image-slot></div></div>
+<div class="sbs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-2" src="assets/salty-babe-media/sbs-overview-mobile-hero.jpg?v=1bc88950e932" fit="cover" role="img" aria-label="Salty Babe mobile homepage hero" placeholder="Salty Babe mobile homepage hero" shape="rect"></image-slot></div></div>
+<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-3" src="assets/salty-babe-media/sbs-overview-mobile-gallery.jpg" fit="cover" role="img" aria-label="Salty Babe mobile print gallery" placeholder="Salty Babe mobile print gallery" shape="rect"></image-slot></div></div>
 </div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-<div data-reveal style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+</div></div>
+<div class="sbs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal="" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">UI Design</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">A user-centric, photo-forward interface. This section covers the project's unique visual challenges and the solutions that made the experience sing.</p>
 </div>
-<div data-reveal data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-8 0v1"/><circle cx="12" cy="8" r="3.2"/></svg></div>
+<div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M16 20v-1a4 4 0 0 0-8 0v1"></path><circle cx="12" cy="8" r="3.2"></circle></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">UX Research</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">A closer look at the pivotal role of user insight &mdash; the objective process of gathering and applying research to build a truly guest-centric flow.</p>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">A closer look at the pivotal role of user insight — the objective process of gathering and applying research to build a truly guest-centric flow.</p>
 </div>
-<div data-reveal data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 5v14"/></svg></div>
+<div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path d="M4 5v14"></path></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Brand &amp; Style Guide</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">How the project earns a cohesive visual identity &mdash; the systematic approach that keeps the brand consistent from end to end.</p>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">How the project earns a cohesive visual identity — the systematic approach that keeps the brand consistent from end to end.</p>
 </div>
 </div>
 </section>
-
-<!-- BEFORE & AFTER -->
-<section style="padding:110px 56px 120px;max-width:1280px;margin:0 auto">
-<div data-reveal style="text-align:center;max-width:760px;margin:0 auto 56px">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">02 &mdash; The Shift</div>
-<h2 style="font:400 64px/1 'DM Serif Display';margin:0 0 16px">Before &amp; After</h2>
-<p style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">A redesign that replaced a cluttered interface with a focused experience built around clarity and intent.</p>
+<!-- MOBILE FIRST DESIGN -->
+<section class="sbs-mobile-design" id="mobile-first-design" style="padding:110px 56px 120px;max-width:1280px;margin:0 auto">
+<div data-reveal="" style="text-align:center;max-width:760px;margin:0 auto 56px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">02 — Designed for Mobile</div>
+<h2 style="font:400 64px/1 'DM Serif Display';margin:0 0 16px">Mobile First Design</h2>
+<p class="sbs-mobile-design-lead" style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">An image-led shopping experience built for smaller screens, with clear navigation and a simple path from browsing to the next step.</p>
 </div>
-<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
-<div data-reveal>
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#9c9384;text-align:center;margin-bottom:20px">Before</div>
-<div style="width:210px;height:430px;margin:0 auto 26px;background:#d8cfbd;border-radius:34px;padding:9px;box-shadow:0 24px 44px rgba(55,28,7,.2);filter:grayscale(1)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#c2b9a6"><image-slot id="sbs-before-phone" shape="rect" placeholder="Old mobile"></image-slot></div></div>
-<div style="display:flex;flex-direction:column;gap:11px;max-width:260px;margin:0 auto">
-<span style="font:600 13px/1 'Space Grotesk';color:#6a6355;background:#EDE3D0;border:1.5px solid #d3c8b4;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Cluttered navigation</span>
-<span style="font:600 13px/1 'Space Grotesk';color:#6a6355;background:#EDE3D0;border:1.5px solid #d3c8b4;padding:11px 16px;border-radius:12px">&#8226;&nbsp; No visual hierarchy</span>
-<span style="font:600 13px/1 'Space Grotesk';color:#6a6355;background:#EDE3D0;border:1.5px solid #d3c8b4;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Small tap targets</span>
-<span style="font:600 13px/1 'Space Grotesk';color:#6a6355;background:#EDE3D0;border:1.5px solid #d3c8b4;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Poor spacing rhythm</span>
+<div class="sbs-mobile-design-grid">
+<div class="sbs-mobile-design-phone" data-reveal="">
+<div class="sbs-mobile-design-screen">
+<div class="sbs-mobile-webpage"><iframe class="sbs-mobile-prototype" src="https://nicrios.github.io/salty-babe-shop/" title="Salty Babe Shop interactive mobile prototype" width="348" height="754" loading="lazy"></iframe></div>
 </div>
 </div>
-<div style="display:flex;align-items:center;justify-content:center;height:100%"><div style="width:52px;height:52px;border-radius:50%;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 0 10px rgba(149,171,217,.16)">&#8594;</div></div>
-<div data-reveal data-reveal-delay="120">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;text-align:center;margin-bottom:20px">After</div>
-<div style="width:210px;height:430px;margin:0 auto 26px;background:#371C07;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#e6ddcc"><image-slot id="sbs-after-phone" shape="rect" placeholder="New mobile"></image-slot></div></div>
-<div style="display:flex;flex-direction:column;gap:11px;max-width:260px;margin:0 auto">
-<span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Clear focal point</span>
-<span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Generous whitespace</span>
-<span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#EEE986;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Strong CTA placement</span>
-<span style="font:700 13px/1 'Space Grotesk';color:#371C07;background:#95ABD9;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Consistent visual language</span>
+<div class="sbs-mobile-design-copy" data-reveal="" data-reveal-delay="120">
+<div>
+<h3>Clear navigation</h3>
+<p>A compact menu keeps the main destinations together, while Inquire stays directly accessible at the top of the page.</p>
+</div>
+<div>
+<h3>Photography that fits</h3>
+<p>Responsive galleries adapt to the screen, giving each image room while keeping the collection easy to browse.</p>
+</div>
+<div>
+<h3>Simple next steps</h3>
+<p>Clear links to presets, prints, and inquiries connect the photography to the next action without interrupting the experience.</p>
 </div>
 </div>
 </div>
 </section>
-
-<!-- PROJECT STATEMENT (bridge) -->
-<section style="position:relative;overflow:hidden;padding:100px 56px;background:#95ABD9">
-<div style="position:absolute;inset:0;opacity:.2"><image-slot id="sbs-pattern-bg3" shape="rect" fit="cover" placeholder="Brand pattern"></image-slot></div>
-<div data-reveal style="position:relative;max-width:1000px;margin:0 auto;text-align:center">
-<h2 style="font:400 56px/1.06 'DM Serif Display';color:#FFFCF7;margin:0">[A bold statement.] <span style="font-style:italic;color:#EEE986">[So we rebuilt the whole thing.]</span></h2>
-</div>
-</section>
-
 <!-- CHECKERBOARD -->
-<section style="padding:120px 56px;max-width:1280px;margin:0 auto">
-<div data-reveal style="max-width:760px;margin:0 auto 50px;text-align:center">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">03 &mdash; Two Things I'm Improving</div>
+<section class="sbs-brand-section" style="padding:120px 56px;max-width:1280px;margin:0 auto">
+<div class="sbs-brand-heading" data-reveal="" style="max-width:760px;margin:0 auto 50px;text-align:center">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">03 — Two Things I'm Improving</div>
 <h2 style="font:400 58px/1.02 'DM Serif Display';margin:0">The logo, and the pattern.</h2>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-<div data-reveal style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot id="sbs-logo" shape="rect" fit="contain" placeholder="Logo redesign"></image-slot></div>
-<div style="position:absolute;left:22px;bottom:22px;background:#EEE986;color:#371C07;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;WORDMARK</div>
+<div class="sbs-brand-grid" id="brand-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div data-reveal="" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-logo" src="assets/salty-babe-media/sbs-beach.png" placeholder="Salty Babe beach background" shape="rect"></image-slot></div>
+<div class="sbs-brand-wordmark" role="img" aria-label="Original Salty Babe Photo Co. wordmark"><span class="sbs-brand-wordmark-title" aria-hidden="true">SALTY BABE</span><span class="sbs-brand-wordmark-subtitle" aria-hidden="true">PHOTO CO</span></div>
+<div class="sbs-brand-label" style="position:absolute;left:22px;bottom:22px;background:#F3CACB;color:#1C1E23;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3CACB">THE WORDMARK</div>
 </div>
-<div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#E8BEF8;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<div class="sbs-brand-text" data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#909683;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
 <h3 style="font:400 34px/1.05 'DM Serif Display';color:#371C07;margin:0 0 16px">[A wordmark that works everywhere.]</h3>
 <p style="font:400 16px/1.65 'Space Grotesk';color:rgba(55,28,7,.85);margin:0">[Describe the old logo's problem and how the new wordmark fixes it — legible at every size, from favicon to signage.]</p>
 </div>
-<div data-reveal style="border-radius:20px;overflow:hidden;background:#95ABD9;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 16px">[A pattern pulled from the brand.]</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(255,252,247,.88);margin:0">[Describe the brand pattern's origin and where it's used — site, socials, print — so everything feels like one system.]</p>
+<div class="sbs-brand-text" data-reveal="" style="border-radius:20px;overflow:hidden;background:#A4B2BB;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#371C07;margin:0 0 16px">[A pattern pulled from the brand.]</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(55,28,7,.85);margin:0">[Describe the brand pattern's origin and where it's used — site, socials, print — so everything feels like one system.]</p>
 </div>
-<div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot id="sbs-pattern" shape="rect" placeholder="Brand pattern"></image-slot></div>
-<div style="position:absolute;right:22px;top:22px;background:#EEE986;color:#371C07;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;PATTERN</div>
-</div>
-</div>
-</section>
-
-<!-- INSTAGRAM / AUDIENCE -->
-<section style="padding:110px 56px 120px;background:#EDE3D0">
-<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
-<div data-reveal>
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:22px">04 &mdash; The Feed Is A Funnel</div>
-<h2 style="font:400 54px/1.02 'DM Serif Display';margin:0 0 26px">The audience is real. Let's give it a brand to match.</h2>
-<div style="display:flex;gap:26px;margin:0 0 26px">
-<div><div style="font:700 42px/1 'Space Grotesk';color:#95ABD9" data-count="1000" data-suffix="">0</div><div style="font:700 10px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#9c9384;margin-top:8px">Real followers</div></div>
-<div><div style="font:700 42px/1 'Space Grotesk';color:#95ABD9" data-count="50" data-suffix="">0</div><div style="font:700 10px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#9c9384;margin-top:8px">Posts &amp; counting</div></div>
-</div>
-<p style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0 0 30px;max-width:460px">[Describe how the feed supports the brand — from scrapbook to a real marketing channel.]</p>
-<div style="display:flex;flex-direction:column;border-top:1.5px solid #d3c8b4">
-<div style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1.5px solid #d3c8b4"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#95ABD9">LOGO</span><span style="font:400 15px 'Space Grotesk';color:#9c9384">[Old logo]</span><span style="color:#95ABD9">&#8594;</span><span style="font:700 15px 'Space Grotesk';color:#371C07">[New wordmark]</span></div>
-<div style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1.5px solid #d3c8b4"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#95ABD9">GRID</span><span style="font:400 15px 'Space Grotesk';color:#9c9384">Random, inconsistent</span><span style="color:#95ABD9">&#8594;</span><span style="font:700 15px 'Space Grotesk';color:#371C07">Curated, on-brand rhythm</span></div>
-<div style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#95ABD9">BIO</span><span style="font:400 15px 'Space Grotesk';color:#9c9384">Typo, unpolished</span><span style="color:#95ABD9">&#8594;</span><span style="font:700 15px 'Space Grotesk';color:#371C07">Clear, on-brand, one CTA</span></div>
-</div>
-</div>
-<div data-reveal data-reveal-delay="120" data-ba style="position:relative;width:320px;height:520px;margin:0 auto;border-radius:30px;overflow:hidden;user-select:none;box-shadow:0 30px 60px rgba(55,28,7,.25);cursor:ew-resize;background:#d8cfbd;border:1px solid #371C07">
-<div style="position:absolute;inset:0"><image-slot id="sbs-ig-before" shape="rect" placeholder="Old IG profile"></image-slot></div>
-<div data-ba-after style="position:absolute;inset:0;width:52%;overflow:hidden;border-right:3px solid #95ABD9">
-<div style="position:absolute;inset:0;width:320px;height:520px"><image-slot id="sbs-ig-after" shape="rect" placeholder="New IG profile"></image-slot></div>
-</div>
-<div style="position:absolute;left:16px;top:16px;font:700 10px/1 'Space Mono';letter-spacing:.1em;color:#FFFCF7;background:rgba(55,28,7,.6);padding:7px 10px;border-radius:14px">AFTER</div>
-<div style="position:absolute;right:16px;top:16px;font:700 10px/1 'Space Mono';letter-spacing:.1em;color:#FFFCF7;background:rgba(55,28,7,.6);padding:7px 10px;border-radius:14px">BEFORE</div>
-<div data-ba-handle style="position:absolute;top:50%;left:52%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,0,0,.3)">&#8596;</div>
+<div data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
+<div style="position:absolute;inset:0"><image-slot id="sbs-pattern" fit="cover" src="assets/salty-babe-media/sbs-shell-pattern.jpg" placeholder="Salty Babe shell pattern" shape="rect"></image-slot></div>
+<div class="sbs-brand-label sbs-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#F3CACB;color:#1C1E23;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3CACB">THE PATTERN</div>
 </div>
 </div>
 </section>
-
 <!-- A SITE THAT DOES THREE JOBS -->
 <section style="padding:120px 56px;max-width:1280px;margin:0 auto">
-<div data-reveal style="margin-bottom:50px">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">05 &mdash; What We're Going For</div>
+<div data-reveal="" style="margin-bottom:50px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">04 — What We're Going For</div>
 <h2 style="font:400 64px/1 'DM Serif Display';margin:0">A site that does three jobs.</h2>
 </div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-<div data-reveal style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
+<div class="sbs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal="" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:48px;height:48px;border-radius:14px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"></path></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Build trust instantly</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[List the trust signals that matter for this business — certifications, ratings, guarantees — up front.]</p>
 </div>
-<div data-reveal data-reveal-delay="90" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>
+<div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:48px;height:48px;border-radius:14px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="16" x="4" y="6"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Make the next step effortless</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[Describe the core conversion flow — clear options, clear pricing, one obvious next step on every screen.]</p>
 </div>
-<div data-reveal data-reveal-delay="180" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></div>
+<div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:48px;height:48px;border-radius:14px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 8h3l2-2h6l2 2h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Show what no one else can</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[Describe what makes this brand's photography or content uniquely theirs.]</p>
 </div>
 </div>
 </section>
-
 <!-- PHOTOGRAPHY / GALLERY -->
-<section style="padding:0 56px 40px;max-width:1280px;margin:0 auto">
-<div data-reveal style="margin-bottom:44px">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">The Edge No One Can Copy</div>
+<section class="sbs-sec-flush sbs-sec-tight" style="padding:0 56px 40px;max-width:1280px;margin:0 auto">
+<div data-reveal="" style="margin-bottom:44px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">The Edge No One Can Copy</div>
 <div style="position:relative">
 <h2 style="position:relative;z-index:1;font:400 64px/1 'DM Serif Display';margin:0 0 18px">The photography is the brand.</h2>
 </div>
-<p style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">[Describe the existing photo/content library and why the site is built gallery-first.]</p>
+<p class="sbs-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">[Describe the existing photo/content library and why the site is built gallery-first.]</p>
 </div>
-<div data-reveal style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:20px">
-<div style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g1" shape="rect" placeholder="Photo 1"></image-slot></div>
-<div style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g2" shape="rect" placeholder="Photo 2 (wide)"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g3" shape="rect" placeholder="Photo 3"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g4" shape="rect" placeholder="Photo 4"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g5" shape="rect" placeholder="Photo 5"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g6" shape="rect" placeholder="Photo 6"></image-slot></div>
-</div>
-</section>
-
-<!-- EVERY CUSTOMER IS A CONTENT CREATOR -->
-<section style="padding:80px 56px 120px;max-width:1280px;margin:0 auto">
-<div data-reveal style="position:relative;overflow:hidden;border-radius:24px;background:#95ABD9;padding:60px;box-shadow:0 24px 60px rgba(55,28,7,.22)">
-<div style="position:relative;max-width:720px">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:rgba(55,28,7,.75);margin-bottom:20px">It Grows Itself</div>
-<h2 style="font:400 50px/1.05 'DM Serif Display';color:#371C07;margin:0 0 20px">Every customer is a content creator.</h2>
-<p style="font:400 18px/1.7 'Space Grotesk';color:rgba(55,28,7,.85);margin:0">[Describe how customers already share photos/content, and how the redesign turns that into a feature — free, authentic marketing that builds the brand on autopilot.]</p>
-</div>
-</div>
-<div data-reveal data-reveal-delay="100" style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
-<div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
-<image-slot id="sbs-guest1" shape="rect" placeholder="Customer photo"></image-slot>
-<div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@customer_one</div>
-</div>
-<div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
-<image-slot id="sbs-guest2" shape="rect" placeholder="Customer photo"></image-slot>
-<div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@customer_two</div>
-</div>
-<div style="grid-column:span 2;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:21/9;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
-<image-slot id="sbs-guest3" shape="rect" placeholder="Customer photo"></image-slot>
-<div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@customer_three</div>
-</div>
+<div class="sbs-gallery" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
+<div class="sbs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g1" placeholder="Photo 1" shape="rect"></image-slot></div>
+<div class="sbs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g2" placeholder="Photo 2 (wide)" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g3" placeholder="Photo 3" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g4" placeholder="Photo 4" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g5" placeholder="Photo 5" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g6" placeholder="Photo 6" shape="rect"></image-slot></div>
 </div>
 </section>
-
 <!-- HOW WE CREATE VISIBILITY -->
 <section style="padding:110px 56px;max-width:1280px;margin:0 auto">
-<div data-reveal style="margin-bottom:50px">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">06 &mdash; The Growth Plan</div>
+<div data-reveal="" style="margin-bottom:50px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">05 — The Growth Plan</div>
 <h2 style="font:400 64px/1 'DM Serif Display';margin:0">How we create visibility.</h2>
 </div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
-<div data-reveal style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Search (SEO)</h3>
+<div class="sbs-plan" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
+<div class="sbs-plan-cell" data-reveal="" style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Search (SEO)</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[List example search terms this business should rank for.]</p>
 </div>
-<div data-reveal data-reveal-delay="80" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 11l8-4M8 13l8 4"/></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Social</h3>
+<div class="sbs-plan-cell" data-reveal="" data-reveal-delay="80" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><path d="M8 11l8-4M8 13l8 4"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Social</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Turn the photo library into a steady Instagram presence that feeds the site and builds a community.</p>
 </div>
-<div data-reveal data-reveal-delay="160" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Google Presence</h3>
+<div class="sbs-plan-cell" data-reveal="" data-reveal-delay="160" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Google Presence</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Dialed-in Google Business profile, maps, and reviews so they show up the moment someone looks.</p>
 </div>
-<div data-reveal data-reveal-delay="240" style="padding:34px 0 34px 26px">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7h-5M21 7v5"/></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px">Ads (when ready)</h3>
-<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Once organic is working, paid ads pour fuel on it &mdash; optional, and only when it pays off.</p>
+<div class="sbs-plan-cell sbs-plan-cell-last" data-reveal="" data-reveal-delay="240" style="padding:34px 0 34px 26px">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M3 17l6-6 4 4 8-8"></path><path d="M21 7h-5M21 7v5"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Ads (when ready)</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Once organic is working, paid ads pour fuel on it — optional, and only when it pays off.</p>
 </div>
 </div>
 </section>
-
 <!-- SIMPLE PATH -->
-<section style="background:#371C07;padding:110px 56px">
+<section style="background:#A4B2BB;padding:110px 56px">
 <div style="max-width:1280px;margin:0 auto">
-<h2 data-reveal style="font:400 64px/1 'DM Serif Display';color:#F6EEDF;margin:0 0 56px">A simple path, one step at a time.</h2>
+<h2 data-reveal="" style="font:400 64px/1 'DM Serif Display';color:#371C07;margin:0 0 56px">A simple path, one step at a time.</h2>
 <div style="position:relative">
-<div style="position:absolute;inset:-40px;opacity:.18;pointer-events:none"><image-slot id="sbs-pattern-bg" shape="rect" fit="cover" placeholder="Brand pattern"></image-slot></div>
-<div style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-<div data-reveal style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#95ABD9;margin-bottom:24px">01</div>
+<div style="position:absolute;inset:-40px;opacity:.18;pointer-events:none"><image-slot fit="cover" id="sbs-pattern-bg" placeholder="Brand pattern" shape="rect"></image-slot></div>
+<div class="sbs-steps" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal="" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+<div style="font:700 64px/1 'Space Grotesk';color:#909683;margin-bottom:24px">01</div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Launch the new site</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Get the polished, photo-forward site live and ready to convert.</p>
 </div>
-<div data-reveal data-reveal-delay="100" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#95ABD9;margin-bottom:24px">02</div>
+<div data-reveal="" data-reveal-delay="100" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+<div style="font:700 64px/1 'Space Grotesk';color:#909683;margin-bottom:24px">02</div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Build visibility</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">SEO, Google presence, and social to grow organic traffic.</p>
 </div>
-<div data-reveal data-reveal-delay="200" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#95ABD9;margin-bottom:24px">03</div>
+<div data-reveal="" data-reveal-delay="200" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+<div style="font:700 64px/1 'Space Grotesk';color:#909683;margin-bottom:24px">03</div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Scale what works</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Add paid ads only once the foundation is proven &mdash; optional.</p>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Add paid ads only once the foundation is proven — optional.</p>
 </div>
 </div>
 </div>
 </div>
 </section>
-
 <!-- CTA -->
-<section style="position:relative;overflow:hidden;padding:130px 56px">
-<div style="position:absolute;inset:0"><image-slot id="sbs-cta-bg" shape="rect" fit="cover" placeholder="Background photo"></image-slot></div>
-<div style="position:absolute;inset:0;background:#F6EEDF;opacity:.55"></div>
+<section class="sbs-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-cta-bg" placeholder="Background photo" shape="rect"></image-slot></div>
+<div class="sbs-cta-scrim" style="position:absolute;inset:0;background:#F6EEDF;opacity:.55"></div>
 <div style="position:absolute;width:520px;height:520px;left:-80px;top:-120px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(70px);opacity:.5"></div>
 <div style="position:absolute;width:480px;height:480px;right:-60px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.4"></div>
-<div data-reveal style="position:relative;text-align:center;max-width:820px;margin:0 auto">
-<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:24px">See It In Motion</div>
-<h2 style="font:400 72px/1 'DM Serif Display';color:#371C07;margin:0 0 22px">Ready to get started?</h2>
-<p style="font:500 19px/1.6 'Space Grotesk';color:#3a2a12;margin:0 0 38px">Walk the whole Salty Babe Shop experience &mdash; hero to checkout &mdash; in the live, clickable prototype.</p>
+<div data-reveal="" style="position:relative;text-align:center;max-width:820px;margin:0 auto">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:24px">See It In Motion</div>
+<h2 class="sbs-cta-title" style="font:400 72px/1 'DM Serif Display';color:#371C07;margin:0 0 22px">Ready to get started?</h2>
+<p style="font:500 19px/1.6 'Space Grotesk';color:#3a2a12;margin:0 0 38px">Walk the whole Salty Babe Shop experience — hero to checkout — in the live, clickable prototype.</p>
 <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-<a href="#overview" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#95ABD9;color:#371C07;font:700 15px/1 'Space Grotesk';padding:19px 30px;border-radius:44px;border:1px solid #371C07">Explore the live prototype <span style="font-size:16px">&#8594;</span></a>
-<a href="index.html#work" style="text-decoration:none;display:inline-flex;align-items:center;background:#E8BEF8;color:#371C07;font:700 15px/1 'Space Grotesk';padding:19px 30px;border-radius:44px;border:1px solid #371C07">Back to portfolio</a>
+<a href="https://nicrios.github.io/salty-babe-shop/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#A4B2BB;color:#371C07;font:700 15px/1 'Space Grotesk';padding:19px 30px;border-radius:44px;border:1px solid #371C07">Explore the live prototype <span style="font-size:16px">→</span></a>
 </div>
 </div>
 </section>
-
 <!-- FOOTER -->
 <footer style="background:#F6EEDF;padding:70px 56px 60px">
-<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+<div class="sbs-footer-grid" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
 <div>
 <h3 style="font:400 clamp(38px,5vw,64px)/1 'DM Serif Display',serif;margin:0 0 26px">Let's connect</h3>
 <div style="display:flex;gap:12px">
-<a href="index.html#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+<a href="index.html#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
 <a href="index.html#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none;font:700 14px 'Space Grotesk'">in</a>
-<a href="index.html#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+<a href="index.html#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1.2"></circle></svg></a>
 </div>
 <div style="font:400 14px 'Space Grotesk';color:#9c9384;margin-top:26px">mindycaito.com</div>
 </div>
-<div style="text-align:right">
+<div class="sbs-footer-pages" style="text-align:right">
 <div style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:20px">Pages</div>
 <div style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="index.html" style="text-decoration:none">Home</a><a href="index.html#work" style="text-decoration:none">Work</a><a href="index.html#about" style="text-decoration:none">About</a><a href="index.html#contact" style="text-decoration:none">Contact</a></div>
 </div>
 </div>
 </footer>
-
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script>
+<script data-dc-script="" type="text/x-dc">
 class Component extends DCLogic {
   componentDidMount() {
-    setTimeout(() => { this._reveals(); this._counters(); this._sliders(); }, 60);
+    this._setupTimer = setTimeout(() => { this._reveals(); this._counters(); this._sliders(); this._mobilePrototype(); }, 60);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._setupTimer);
+    if (this._phoneResizeObserver) this._phoneResizeObserver.disconnect();
+  }
+  _mobilePrototype() {
+    const screen = document.querySelector('.sbs-mobile-webpage');
+    if (!screen) return;
+    // Match the 348px mobile capture while letting the phone frame resize.
+    const fit = () => {
+      const width = screen.getBoundingClientRect().width;
+      if (width) screen.style.setProperty('--sbs-preview-scale', width / 348);
+    };
+    fit();
+    this._phoneResizeObserver = new ResizeObserver(fit);
+    this._phoneResizeObserver.observe(screen);
   }
   _reveals() {
     const els = document.querySelectorAll('[data-reveal]');
@@ -444,6 +544,11 @@ class Component extends DCLogic {
       const handle = box.querySelector('[data-ba-handle]');
       if (!after || !handle) return;
       let dragging = false;
+      // Touch needs an axis decision before it can claim the gesture. The box is
+      // ~650px tall and fills most of a phone screen, so swallowing every
+      // touchstart (as an unconditional preventDefault does) makes the page
+      // impossible to scroll past. Wait until the movement is clearly sideways.
+      let sx = 0, sy = 0, axis = null;
       const set = (clientX) => {
         const r = box.getBoundingClientRect();
         let pct = ((clientX - r.left) / r.width) * 100;
@@ -451,9 +556,31 @@ class Component extends DCLogic {
         after.style.width = pct + '%';
         handle.style.left = pct + '%';
       };
-      const down = (e) => { dragging = true; set((e.touches ? e.touches[0] : e).clientX); e.preventDefault(); };
-      const move = (e) => { if (dragging) set((e.touches ? e.touches[0] : e).clientX); };
-      const up = () => { dragging = false; };
+      const down = (e) => {
+        dragging = true;
+        if (e.touches) {
+          axis = null; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          return;                       // don't steal the gesture yet
+        }
+        axis = 'x'; set(e.clientX); e.preventDefault();
+      };
+      const move = (e) => {
+        if (!dragging) return;
+        if (e.touches) {
+          const t = e.touches[0];
+          if (axis === null) {
+            const dx = Math.abs(t.clientX - sx), dy = Math.abs(t.clientY - sy);
+            if (dx < 8 && dy < 8) return;         // not enough to tell yet
+            axis = dx > dy ? 'x' : 'y';
+            if (axis === 'y') { dragging = false; return; }  // let the page scroll
+          }
+          e.preventDefault();                      // horizontal: it's ours
+          set(t.clientX);
+          return;
+        }
+        set(e.clientX);
+      };
+      const up = () => { dragging = false; axis = null; };
       box.addEventListener('mousedown', down);
       box.addEventListener('touchstart', down, { passive: false });
       window.addEventListener('mousemove', move);
@@ -464,6 +591,102 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 }
+</script>
+<script>
+/* Hero screen recordings. Both clips share one 51.5s schedule and are cut
+   frame-for-frame against the same progress curve, so they only need to start
+   together — but each decodes independently and drifts, hence the resync. */
+(function () {
+  // support.js re-renders this document through React, which drops the
+  // valueless `muted` and `loop` attributes (`autoplay` and `playsinline`
+  // survive). An unmuted video is never allowed to autoplay, so the clips
+  // load fully and then sit on their poster. Re-apply both as PROPERTIES,
+  // and keep re-applying: a React re-render replaces the nodes, so a
+  // one-shot fix at load would be undone. Re-query for the same reason.
+  var reduce = window.matchMedia &&
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Watchdog state. Keyed weakly so a React re-render that swaps the nodes
+  // simply starts them over rather than leaking entries.
+  var lastT = new WeakMap(), stall = new WeakMap(),
+      tries = new WeakMap(), nextTry = new WeakMap();
+
+  function revive(v) {
+    var now = Date.now();
+    if ((nextTry.get(v) || 0) > now) return;      // respect the backoff
+    var n = (tries.get(v) || 0) + 1;
+    if (n > 12) return;                           // truly dead; stop thrashing
+    tries.set(v, n);
+    // Retry briskly. Each attempt calls load(), which resets the element --
+    // visually a no-op only because the poster is generated from the video's
+    // own first frame and is also painted as the CSS background, so every
+    // intermediate state is the same pixels. Regenerate the poster from the
+    // source instead and this reads as a flicker.
+    nextTry.set(v, now + Math.min(2000, 400 * n));
+    // Still failing after a few goes? Drop to H.264, which has much broader
+    // hardware-decoder support than VP9 and is already shipped as a source.
+    if (n >= 5 && !v.__sbsMp4) {
+      var mp4 = v.querySelector('source[type="video/mp4"]');
+      if (mp4) { v.__sbsMp4 = 1; v.src = mp4.src; }
+    }
+    try { v.load(); } catch (e) {}  // clears v.error and re-selects the source
+    v.muted = true; v.loop = true; v.playsInline = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+
+  function tick() {
+    var clips = [].slice.call(document.querySelectorAll('video.sbs-clip'));
+    if (!clips.length) return;
+    clips.forEach(function (v) {
+      v.muted = true; v.loop = true; v.playsInline = true;
+      if (reduce) { v.pause(); return; }
+      // On RELOAD (not first load) a clip regularly comes back reporting
+      // paused=false while frozen -- sometimes with MEDIA_ERR_DECODE, some-
+      // times silently stuck at t=0 -- because two VP9 decoders are being
+      // claimed while the previous page still holds its own. The files
+      // themselves decode clean, so recover rather than re-encode: catch
+      // both the error case and "not paused but time is not advancing".
+      if (v.error) { revive(v); return; }
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
+      var prev = lastT.get(v);
+      if (prev !== undefined && v.currentTime === prev) {
+        var s = (stall.get(v) || 0) + 1;
+        stall.set(v, s);
+        if (s >= 3) { stall.set(v, 0); revive(v); }   // ~1.5s frozen
+      } else { stall.set(v, 0); tries.set(v, 0); }
+      lastT.set(v, v.currentTime);
+    });
+    if (reduce) return;
+    // Both clips are cut against one shared schedule, but they decode
+    // independently and can start fractionally apart. Correct with playback
+    // RATE, not by seeking: a seek re-buffers and can cost more time than it
+    // recovers, which loops into a visible stutter every tick. Only a gross
+    // desync is worth a hard seek.
+    var lead = clips[0];
+    if (lead.paused || !lead.duration) return;
+    clips.forEach(function (v) {
+      if (v === lead || v.paused || !v.duration) return;
+      var d = lead.currentTime - v.currentTime;
+      // One clip wrapping before the other shows a near-full-duration delta;
+      // that resolves itself within a tick, so leave it alone.
+      if (Math.abs(d) > lead.duration / 2) { v.playbackRate = 1; return; }
+      if (Math.abs(d) > 2) { v.currentTime = lead.currentTime; v.playbackRate = 1; }
+      else if (Math.abs(d) > 0.25) { v.playbackRate = d > 0 ? 1.04 : 0.96; }
+      else v.playbackRate = 1;
+    });
+  }
+
+  tick();
+  window.addEventListener('load', tick);
+  setInterval(tick, 500);
+
+  // Autoplay refused for any other reason (iOS Low Power Mode) clears on the
+  // first user gesture.
+  var evts = ['pointerdown', 'keydown', 'touchstart'];
+  evts.forEach(function (e) {
+    document.addEventListener(e, tick, { passive: true, once: true });
+  });
+})();
 </script>
 </body>
 </html>

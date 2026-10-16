@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;family=Bagel+Fat+One&amp;family=Barlow+Condensed:wght@500;600&amp;family=Bebas+Neue&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-<script src="./image-slot.js"></script>
+<script src="./image-slot.js?v=20261003-crop"></script>
 <style>
 /* ---------------------------------------------------------------------------
    BASE — copied verbatim from index.html's style block so the two pages share
@@ -67,7 +67,7 @@ image-slot{display:block;width:100%;height:100%}
 .streamer__divider{flex:none;font:400 .72em/1 'Space Grotesk',sans-serif}
 /* Compact desktop statement: two deliberate lines. Tablet and mobile keep the
    existing four-line rhythm so the heading never relies on accidental wraps. */
-.statement-break-narrow{display:block}
+.statement-break-1,.statement-break-2{display:block}
 .about-editorial{display:grid;grid-template-columns:56% 44%;min-height:563px;background:#F6EEDF;border-bottom:1.5px solid #371C07}
 .about-editorial__copy{display:flex;align-items:center;padding:48px clamp(44px,8vw,120px)}
 .about-editorial__inner{position:relative;top:6px;width:100%;max-width:520px}
@@ -88,7 +88,7 @@ image-slot{display:block;width:100%;height:100%}
    background. The old 721-900 state stacked it into one tall column, which
    was a third layout nobody asked for; these rules used to start at 720. */
 @media(max-width:900px){.about-editorial__copy{padding-top:48px;padding-bottom:52px}.about-editorial__lead{margin-top:20px}.about-editorial__body{margin-top:24px}.about-editorial{grid-template-columns:1fr!important;padding:78px 24px 88px!important;border-bottom:0!important}.about-editorial__copy,.about-editorial__inner{display:contents!important}.about-editorial__portrait{display:none!important}.about-editorial__title{order:3!important}.about-editorial__lead{order:4!important}.about-editorial__body{order:5!important}.about-editorial__link{order:6!important;justify-self:start!important;background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}footer{padding:28px 0 61px!important;min-height:470px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}footer .wrap{grid-template-columns:1fr auto!important;align-items:baseline!important;position:relative!important;z-index:1!important;padding-left:16px!important;padding-right:24px!important}.footer-icon-row{justify-content:flex-start!important}.footer-pages-label{margin:0 0 10px!important;color:#FFFCF7!important;font-weight:900!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links{gap:13px!important;font-size:15px!important}.footer-photo{display:block!important;position:absolute!important;inset:0!important;margin:0!important;border-radius:100px 100px 0 0!important;min-height:0!important;z-index:0!important;overflow:hidden!important}.footer-photo image-slot{min-height:0!important;height:100%!important;transform:translateX(20px) scale(1.22)!important;transform-origin:50% 0%!important;filter:brightness(.82) saturate(1.05)!important}.footer-heading{color:#FFFCF7!important;font-size:28px!important;margin:0 0 16px!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-icon-link{border-color:#FFFCF7!important;color:#FFFCF7!important}.footer-tagline{color:#FFFCF7!important;font-weight:700!important;text-shadow:0 1px 6px rgba(20,17,13,.4)!important}.footer-nav-links a{color:#FFFCF7!important;text-shadow:0 1px 4px rgba(20,17,13,.7),0 2px 12px rgba(20,17,13,.45)!important}}
-@media(min-width:901px){.statement-break-narrow{display:none}.about-editorial__title{margin-top:40px}}
+@media(min-width:901px){.statement-break-1{display:none}.about-editorial__title{margin-top:40px}}@media(min-width:1100px){.statement-break-2{display:none}}
 @media(min-width:901px){.about-editorial__portrait{margin-top:-55px;clip-path:polygon(0% 1.2%,17% 0%,100% 0%,100% 100%,0% 100%)}}
 @media(min-width:901px){.about-editorial{margin-bottom:0}}
 @media(min-width:901px){.about-editorial__copy{transform:translateY(-10px)}}
@@ -189,69 +189,27 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
    the homepage; these rules add nothing that competes with it.
    ========================================================================== */
 
-/* Editorial banner hero: oversized ABOUT ME in the page lilac, with the
-   twinkle-framed portrait laid over it in the gap between the two words. Flat
-   cream band rather than the homepage's photographic arch -- the lettering is
-   the hero here, and an arch would fight it.
-   --lockup-w is redeclared because the shared <=720 nav rule reads it off
-   .hero-frame, which this hero deliberately does not use (that class carries
-   the homepage's 640-720px height). */
-/* The arched frame from the homepage hero: same 100px bottom radius, same
-   tone gradient, same three drifting blobs. No portrait behind it here -- the
-   photo is the homepage's subject, and this page already carries her twice
-   below -- so the gradient sits on the blue base instead and the wash is what
-   reads. --lockup-w is redeclared for the shared <=720 nav rule. */
+/* Restored condensed lettering, with the blue-lilac wash inside the glyphs.
+   The surrounding canvas continues the page's tan background. */
 .about-hero{--lockup-w:min(calc(100vw - 48px),380px);position:relative;background:#F6EEDF;padding-bottom:clamp(30px,4vw,54px)}
-.hero-arch{position:relative;overflow:hidden;border-radius:0 0 100px 100px;background:#9BA5BB;padding-bottom:clamp(56px,7vw,104px)}
-.hero-arch>nav a{color:#FFFCF7}
-.page-hero-tone{background:radial-gradient(circle at 16% 8%,#D6CBE4 0%,rgba(207,193,221,.92) 24%,rgba(207,193,221,0) 54%),linear-gradient(165deg,#D0BFDC 0%,#AAA9C5 42%,#94A1BB 69%,#716F74 100%)!important}
-/* Same box as .wrap, so the meta row and the intro sit on the content edge the
-   sections below use. The lettering deliberately escapes it. */
-.hero-rail{max-width:1280px;margin:0 auto;padding:0 40px}
-.hero-stage{position:relative;display:flex;align-items:center;justify-content:center;margin-top:clamp(34px,5vw,76px)}
-/* The stage only needs to be tall enough to hold the portrait. With the figure
-   commented out of the markup it collapses to the lettering on its own. */
-.hero-stage:has(.hero-figure){min-height:clamp(300px,33vw,470px)}
-/* The lettering is artwork, not type. The face is the one from the wordmark
-   specimen, which exists here only as an image -- so the seven glyphs were
-   traced out of it (assets/about-me.svg, built by scratchpad/trace.py) and the
-   words carry their colours as fills. Two files rather than one: an SVG cannot
-   rewrap, so the phone gets a stacked lockup instead of a scaled-down line. */
-.hero-word{position:relative;z-index:1;margin:0}
-/* No shared .hero-word img rule: a two-class selector like that outranks
-   the single-class .hero-word__wide below, and has now silently eaten a
-   display and a height off it on separate occasions. Everything the image
-   needs lives on the variant class instead.
-   (No drop shadow either: it read as depth behind outlined letters, but
-   behind a flat single-colour mark it just looks like a smudge.) */
-/* Spans the page's content box, so the lettering starts and ends on the
-   same edges as the copy and the pinboard below it. .wrap is max-width
-   1280 with 40px padding, hence 1200 and the 80px subtraction. */
-.hero-word__wide{display:block;width:calc(74vw - 58px);max-width:880px;height:auto;margin:0 auto}
-/* Measured: the space between ABOUT and ME lands at 69.4% of the viewport at
-   every width, because the lettering is sized in vw. margin:0 matters -- a bare
-   <figure> carries a 40px UA side margin that shunts it off the gap.
-   The cutout is taller than the stage, so it rises over the lettering; its
-   bottom is masked to a fade because the source photo ends in a hard crop at
-   the waist, which would otherwise read as a floating torso. */
-.hero-figure{position:absolute;z-index:2;margin:0;bottom:0;left:69.4%;transform:translateX(-50%);width:clamp(210px,23vw,340px);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 88%,transparent 100%)}
-/* Same grade the homepage puts on its portraits, so both pages match. */
-.hero-figure img{display:block;width:100%;height:auto;filter:saturate(.88) contrast(.98) brightness(.985) sepia(.02)}
-/* Statement left, resume button right. The top margin is what separates this
-   row from the ABOUT ME lettering. */
-/* Same highlight the homepage runs under "for humans". */
+.hero-arch{position:relative;overflow:hidden;border-radius:0 0 100px 100px;background:#F6EEDF}
+.hero-arch>nav a{color:#371C07}
+.hero-stage{position:relative;display:flex;align-items:center;justify-content:flex-start;min-height:clamp(212px,calc(37.44vw - 18px),572px);padding:0 clamp(24px,3.9vw,56px) 0 max(40px,calc((100vw - 1200px)/2))}
+.hero-word{position:relative;top:clamp(18px,2.8vw,36px);z-index:1;flex:none;width:max-content;margin:-.1em 0;padding:.1em 0;color:#8FA4C5;font:400 min(22.9vw,389px)/.75 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:.035em;word-spacing:.08em;white-space:nowrap;text-align:left;transform:scaleY(1.45);transform-origin:center}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .hero-word{background:radial-gradient(circle at 16% 8%,#D6CBE4 0%,rgba(207,193,221,.9) 24%,rgba(207,193,221,0) 54%),linear-gradient(165deg,#D0BFDC 0%,#A6ACC9 42%,#8FA4C5 69%,#707B91 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
 .bio__title .hl{background:linear-gradient(180deg,transparent 62%,#E8BEF8 62% 91%,transparent 91%);padding:0 3px}
-/* Under 720 the two words stack and the portrait drops into the corner they
-   make, so it still reads as standing inside the lettering. */
 @media(max-width:720px){
-  .hero-rail{padding:0 24px}
-  .hero-stage{padding:0;justify-content:center}
-  .hero-stage:has(.hero-figure){min-height:min(78vw,420px);align-items:flex-end}
-  /* One line at every width: the lockup widens on a phone rather than
-     breaking into two rows. */
-  .hero-word{padding:0 0 6vw}
-  .hero-word__wide{width:calc(100vw - 76px)}
-  .hero-figure{width:52vw;left:auto;right:-2vw;transform:none}
+  .hero-stage{min-height:clamp(184px,calc(41.76vw - 18px),283px);padding-left:40px;padding-right:max(24px,calc((100vw - 380px)/2))}
+  .hero-word{transform:scaleY(1.5)}
+}
+
+/* The About page uses the same tan canvas through the mobile footer. */
+@media(max-width:900px){
+  #contact .footer-photo{display:none!important}
+  #contact :is(.footer-heading,.footer-pages-label,.footer-tagline,.footer-nav-links a,.footer-icon-link){color:#371C07!important;text-shadow:none!important}
+  #contact .footer-icon-link{border-color:#371C07!important}
 }
 
 /* A two-part section title: the lead-in, then the statement on its own line. */
@@ -303,57 +261,35 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 
 
 /* ---------------------------------------------------------------------------
-   PINBOARD. Snapshots pinned up beside the bio -- hobbies and interests rather
-   than work.
-
-   The board starts at the copy's top edge and then runs to whatever height
-   five frames need -- it is not stretched to match the text. Stretching only
-   worked while enough frames were in play to fill the column; with five, the
-   spare height collected into one 400px gap at narrow widths. Now the board
-   simply ends where it ends, a little short of the copy on a narrow window and
-   a little past it on a wide one, WITHOUT the photographs having to stretch to
-   get there. Five frames at every width -- the wide-screen composition, kept
-   everywhere rather than adding frames on narrow screens to fill the taller
-   copy.
-
-   Every frame is an empty <image-slot>, so each draws its own dashed well and
-   label until a real photo is dropped in.
+   PHOTO GRID. Two straight columns of square frames. Beside the biography,
+   the grid matches its height; extra editable placeholders complete up to four
+   rows when the text wraps more. On mobile it flows below the copy.
    --------------------------------------------------------------------------- */
 .bio__board{position:relative}
-.pinboard{position:absolute;inset:0;display:flex;gap:clamp(14px,1.6vw,22px)}
-.pinboard__col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(14px,1.6vw,22px)}
-.polaroid{position:relative;margin:0;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;background:#FFFCF7;border:1.5px solid #371C07;box-shadow:0 3px 0 rgba(55,28,7,.12);padding:9px 9px 0}
-/* The pin sits half off the top edge; z-index keeps it above a neighbour that
-   a lapped card may have slid underneath. */
-.polaroid::before{content:"";position:absolute;z-index:2;top:-7px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#E8BEF8;border:1.5px solid #371C07;box-shadow:0 1px 0 rgba(55,28,7,.25)}
-.polaroid__shot{position:relative;flex:0 1 auto;min-height:0;overflow:hidden;background:#EFE7D6;border:1px solid rgba(55,28,7,.3)}
-.polaroid__cap{display:block;padding:10px 4px 12px;text-align:center;font:700 10px/1.35 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5c554a}
-.polaroid--port .polaroid__shot{aspect-ratio:3/4}
-.polaroid--land .polaroid__shot{aspect-ratio:4/3}
+.pinboard{--grid-rows:3;--grid-gap:clamp(12px,1.6vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);align-content:space-between;justify-items:center}
+.polaroid{position:relative;margin:0;width:100%;aspect-ratio:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:#FFFCF7;border:1.5px solid #371C07;box-shadow:0 3px 0 rgba(55,28,7,.12);padding:clamp(6px,.75vw,9px)}
+.polaroid[hidden]{display:none}
+.polaroid__shot{position:relative;flex:1;min-height:0;overflow:hidden;background:#EFE7D6;border:1px solid rgba(55,28,7,.3)}
+/* A shared soft, slightly warm print treatment, with exposure balanced per photo. */
+.polaroid__shot image-slot::part(image){filter:brightness(var(--photo-exposure,1.03)) contrast(.94) saturate(var(--photo-saturation,.9)) sepia(.055)}
+.polaroid__shot image-slot[src$="about-polaroid-3672.jpg"]{--photo-exposure:1.06}
+.polaroid__shot image-slot[src$="about-polaroid-9216.jpg"]{--photo-exposure:1.04}
+.polaroid__shot image-slot[src$="about-polaroid-underwater.jpg"]{--photo-exposure:1.1;--photo-saturation:.86}
+.polaroid__shot image-slot[src$="about-polaroid-8164.jpg"]{--photo-exposure:.99;--photo-saturation:.88}
 
-.polaroid--t1{transform:rotate(-3.4deg)}
-.polaroid--t2{transform:rotate(2.6deg)}
-.polaroid--t3{transform:rotate(2.8deg)}
-.polaroid--t4{z-index:3;transform:translateX(-16%) rotate(-2.4deg)}
-.polaroid--t5{z-index:4;transform:translate(-13%,6px) rotate(3.2deg)}
+@media(min-width:721px){
+  .bio__board{container-type:size}
+  .pinboard{position:absolute;inset:0}
+  .polaroid{width:min(100%,calc((100cqh - (var(--grid-rows) - 1)*var(--grid-gap))/var(--grid-rows)))}
+}
+
+@media(min-width:721px) and (max-width:1200px){
+  .bio__copy{margin-left:-8px}
+}
 
 @media(max-width:720px){
-  /* The bar is shorter on mobile (38px from the shared block), so it re-centres
-     4px higher; the photo leads the bio so the page opens on a face. */
   .about-body{padding-top:58px;padding-bottom:72px}
   .bio{grid-template-columns:1fr;gap:34px}
-  /* The copy sits above the board now, so there is no height to match: the
-     board returns to normal flow and the columns size to their own cards.
-     Angles ease off too -- the desktop rotations read as sloppy at half size. */
-  .bio__board{position:static}
-  .pinboard{position:static;gap:13px;padding-top:6px}
-  .pinboard__col{justify-content:flex-start;gap:13px}
-  .pinboard__col--drop{padding-top:22px}
-  .polaroid--t1{transform:rotate(-2.2deg)}
-  .polaroid--t2{transform:rotate(1.8deg)}
-  .polaroid--t3{transform:rotate(1.9deg)}
-  .polaroid--t4{transform:rotate(-1.7deg)}
-  .polaroid--t5{transform:rotate(2.2deg)}
   .bio__title{max-width:none}
   .skill-rail{margin-top:28px}
   .skill-card{width:clamp(150px,44vw,190px)}
@@ -367,7 +303,6 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <header style="padding:0 0 16px">
 <div class="about-hero">
 <div class="hero-arch">
-<div class="hero-tone-gradient page-hero-tone" style="position:absolute;inset:0;z-index:1;pointer-events:none"></div>
 
 <nav style="position:relative;z-index:3;display:flex;align-items:center">
 <div></div>
@@ -377,11 +312,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 </nav>
 
 <div class="hero-stage" style="position:relative;z-index:3">
-<h1 class="hero-word"><img class="hero-word__wide" src="assets/about-me.svg" alt="About Me"></h1>
-<!-- Portrait parked, not deleted. Uncomment to bring it back; the stage sizes
-     itself around it and assets/mindy-cutout.png is still in place.
-<figure class="hero-figure"><img src="assets/mindy-cutout.png" alt="Mindy Caito"></figure>
--->
+<h1 class="hero-word">ABOUT ME</h1>
 </div>
 
 </div>
@@ -401,15 +332,12 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 </div>
 <div class="bio__board" data-reveal="">
 <div class="pinboard">
-<div class="pinboard__col">
-<figure class="polaroid polaroid--land polaroid--t1"><div class="polaroid__shot"><image-slot id="about-pin-books" shape="rect" fit="cover" placeholder="Reading Pile"></image-slot></div><figcaption class="polaroid__cap">Reading Pile</figcaption></figure>
-<figure class="polaroid polaroid--port polaroid--t2"><div class="polaroid__shot"><image-slot id="about-pin-sun" shape="rect" fit="cover" placeholder="Golden Hour"></image-slot></div><figcaption class="polaroid__cap">Golden Hour</figcaption></figure>
-</div>
-<div class="pinboard__col pinboard__col--drop">
-<figure class="polaroid polaroid--land polaroid--t3"><div class="polaroid__shot"><image-slot id="about-pin-travel" shape="rect" fit="cover" placeholder="On The Road"></image-slot></div><figcaption class="polaroid__cap">On The Road</figcaption></figure>
-<figure class="polaroid polaroid--port polaroid--t4"><div class="polaroid__shot"><image-slot id="about-pin-ocean" shape="rect" fit="cover" placeholder="Ocean Days"></image-slot></div><figcaption class="polaroid__cap">Ocean Days</figcaption></figure>
-<figure class="polaroid polaroid--land polaroid--t5"><div class="polaroid__shot"><image-slot id="about-pin-home" shape="rect" fit="cover" placeholder="Home Base"></image-slot></div><figcaption class="polaroid__cap">Home Base</figcaption></figure>
-</div>
+<figure class="polaroid" aria-label="A conch shell over clear ocean water"><div class="polaroid__shot"><image-slot id="about-pin-books" shape="rect" fit="cover" src="assets/about-polaroid-3672.jpg" placeholder="A conch shell over clear ocean water"></image-slot></div></figure>
+<figure class="polaroid" aria-label="A coastal lookout"><div class="polaroid__shot"><image-slot id="about-pin-travel" shape="rect" fit="cover" src="assets/about-polaroid-9216.jpg" placeholder="A coastal lookout"></image-slot></div></figure>
+<figure class="polaroid" aria-label="Two dogs on the beach"><div class="polaroid__shot"><image-slot id="about-pin-sun" shape="rect" fit="cover" src="assets/about-polaroid-2731.jpg" placeholder="Two dogs on the beach"></image-slot></div></figure>
+<figure class="polaroid" aria-label="Snorkeling beneath a school of fish"><div class="polaroid__shot"><image-slot id="about-pin-ocean" shape="rect" fit="cover" src="assets/about-polaroid-underwater.jpg" placeholder="Snorkeling beneath a school of fish"></image-slot></div></figure>
+<figure class="polaroid polaroid--placeholder" aria-label="Photo placeholder"><div class="polaroid__shot"><image-slot id="about-pin-placeholder-1" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="polaroid polaroid--last" aria-label="Sushi dinner and wine glasses"><div class="polaroid__shot"><image-slot id="about-pin-home" shape="rect" fit="cover" src="assets/about-polaroid-8164.jpg" placeholder="Sushi dinner and wine glasses"></image-slot></div></figure>
 </div>
 </div>
 </div>
@@ -509,7 +437,83 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
 class Component extends DCLogic {
   componentDidMount() {
-    setTimeout(() => this._reveals(), 60);
+    setTimeout(() => { this._reveals(); this._fitHeroTitle(); this._fitPhotoGrid(); }, 60);
+  }
+  _fitPhotoGrid() {
+    const board = document.querySelector('.bio__board');
+    const grid = document.querySelector('.pinboard');
+    if (!board || !grid) return;
+    const placeholder = grid.querySelector('.polaroid--placeholder');
+    const last = grid.querySelector('.polaroid--last');
+    const fit = () => {
+      const gap = parseFloat(getComputedStyle(grid).columnGap);
+      const tileWidth = (board.clientWidth - gap) / 2;
+      // Follow the biography's wrapping, but keep the board to eight photos.
+      let rows = window.matchMedia('(min-width:721px)').matches
+        ? Math.min(4, Math.max(3, Math.round((board.clientHeight + gap) / (tileWidth + gap))))
+        : 3;
+      const placeholders = Array.from(grid.querySelectorAll('.polaroid--placeholder'));
+      // Keep existing editable slots mounted so previously saved photos remain
+      // available, even when the eight-photo limit keeps a slot hidden.
+      while (placeholders.length < Math.max(11, rows * 2 - 5)) {
+        const card = placeholder.cloneNode(true);
+        card.querySelector('image-slot').id = `about-pin-placeholder-${placeholders.length + 1}`;
+        grid.insertBefore(card, last);
+        placeholders.push(card);
+      }
+      const filled = placeholders.filter(card => card.querySelector('image-slot').hasAttribute('data-filled'));
+      rows = Math.min(4, Math.max(rows, Math.ceil((5 + filled.length) / 2)));
+      const visibleFilled = filled.slice(0, rows * 2 - 5);
+      let emptyNeeded = rows * 2 - 5 - visibleFilled.length;
+      placeholders.forEach(card => {
+        const hidden = filled.includes(card) ? !visibleFilled.includes(card) : emptyNeeded-- <= 0;
+        if (card.hidden !== hidden) card.hidden = hidden;
+      });
+      grid.style.setProperty('--grid-rows', rows);
+    };
+    fit();
+    this._photoGridObserver = new ResizeObserver(fit);
+    this._photoGridObserver.observe(board);
+    this._photoContentObserver = new MutationObserver(changes => {
+      if (changes.some(change => change.oldValue !== change.target.getAttribute('data-filled'))) fit();
+    });
+    this._photoContentObserver.observe(grid, {subtree:true,attributes:true,attributeFilter:['data-filled'],attributeOldValue:true});
+  }
+  _fitHeroTitle() {
+    const fit = () => {
+      const title = document.querySelector('.hero-word');
+      const stage = document.querySelector('.hero-stage');
+      const bio = document.querySelector('.bio__title');
+      const nav = document.querySelector('.hero-arch nav a:last-child');
+      if (!title || !stage || !bio || !nav) return;
+      const left = bio.getBoundingClientRect().left;
+      const right = nav.getBoundingClientRect().right;
+      const stageBox = stage.getBoundingClientRect();
+      const available = right - left;
+      if (available <= 0) return;
+      stage.style.paddingLeft = `${left - stageBox.left}px`;
+      stage.style.paddingRight = `${stageBox.right - right}px`;
+      const style = getComputedStyle(title);
+      const size = parseFloat(style.fontSize);
+      const context = document.createElement('canvas').getContext('2d');
+      // Optical glyph bounds omit the font's side bearings and trailing
+      // tracking, so the painted A and E meet the requested content edges.
+      const measure = fontSize => {
+        context.font = `${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+        context.letterSpacing = `${parseFloat(style.letterSpacing) * fontSize / size}px`;
+        context.wordSpacing = `${parseFloat(style.wordSpacing) * fontSize / size}px`;
+        return context.measureText(title.textContent);
+      };
+      const bounds = measure(size);
+      const inkWidth = bounds.actualBoundingBoxLeft + bounds.actualBoundingBoxRight;
+      if (inkWidth <= 0) return;
+      const fittedSize = size * available / inkWidth;
+      title.style.fontSize = `${fittedSize}px`;
+      title.style.left = `${measure(fittedSize).actualBoundingBoxLeft}px`;
+    };
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit, { passive: true });
   }
   _reveals() {
     const els = document.querySelectorAll('[data-reveal]');
