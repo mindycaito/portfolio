@@ -294,7 +294,6 @@ image-slot{display:block;width:100%;height:100%}
      viewport -- but the FLOOR is raised to --wh-h3 so it agrees with the rest
      at phone widths. */
   .dv-opts>.dv-opt:last-child .wh-plan-cell h3{font-size:var(--wh-h3)!important;line-height:1.1!important}
-  .dv-opts>.dv-opt:last-child .wh-brand-text h3{font-size:clamp(20px,11.2cqi,66px)!important;line-height:1.1!important}
 
   /* Section headings. The flat 32px below dropped 10px at the 720 boundary
      against the authored clamp; ramp it instead so it resolves to exactly 42
@@ -398,59 +397,6 @@ image-slot{display:block;width:100%;height:100%}
   .dv-opts>.dv-opt:last-child .wh-plan-cell{padding:26px 0!important;border-right:0!important;border-bottom:1.5px solid #d3c8b4}
   .dv-opts>.dv-opt:last-child .wh-plan-cell-last{border-bottom:0}
   .dv-opts>.dv-opt:last-child .wh-plan-cell h3{min-height:0!important}
-  /* The brand checkerboard stays 2x2 at every width -- it only reads as a
-     checkerboard in pairs. The cards already carry `container-type:inline-size`,
-     so the type is sized in `cqi` and scales with the cell; all that has to give
-     on a phone are the clamp MINIMUMS, which were floored for a ~400px cell and
-     would otherwise burst out of a ~165px one. */
-  .dv-opts>.dv-opt:last-child .wh-brand-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
-  /* Release the 1:1 on the TEXT cards only: their copy now sets the row height,
-     and the image cards (still 1:1) stretch to match, so the checkerboard holds
-     its shape while the type is free to stay readable rather than being shrunk
-     to fit a square. Body copy floors at the same 13px as every other section. */
-  /* All four cells stay square and identical, so the copy has to fit INSIDE the
-     square -- that puts a hard ceiling on the type. These are the largest values
-     that still clear the longest card at 360px (the tightest case): the body
-     rises from 5.4 to 6.2cqi, and the floors are set just low enough that the
-     narrowest cell doesn't clip. Raising them further crops the last line. */
-  /* The card's own `padding:7cqi` has NO ancestor container, so cqi falls back
-     to the viewport: at 390px that is 27px of padding on a 169px card, eating a
-     third of it and forcing the copy to clip. Pad from vw instead, then let the
-     type size purely from the card (cqi inside the card DOES resolve against
-     it). Floors are set below where they would ever bind at >=320px, so the
-     whole card scales proportionally and fills ~85% of the square at every
-     width -- as large as the copy allows without cropping. */
-  /* Carry the DESKTOP proportions down rather than inventing mobile ones.
-     Desktop pads 40px inside a 438px cell (9.1%) and sets type from the card at
-     11.2cqi / 5.4cqi -- that ratio is why the inset reads even on all four sides
-     there. Mobile reuses all three, with `--bpad` shared by the copy and the
-     corner pill so text and pill sit on the same margin. Floors keep the copy
-     readable; where a floor makes it taller than a square the ROW grows rather
-     than cropping, and grid-auto-rows:1fr keeps all four cells identical, so it
-     still reads as a grid. */
-  /* Split the two axes. A narrow column is starved of measure -- at 350px a
-     150px cell with even padding leaves ~17 characters per line, which is what
-     produced those one-and-two-word lines. Pulling the SIDE padding in widens
-     the measure where it is scarce, while the top/bottom padding stays larger,
-     which is also the proportion that reads correctly on a tall card. */
-  .dv-opts>.dv-opt:last-child .wh-brand-grid{--bpadx:clamp(11px,2.7vw,40px);--bpady:clamp(18px,4.6vw,40px);grid-auto-rows:1fr!important}
-  /* Square is the FLOOR, not the shape: min-height equals the column width
-     (2 cols inside 100vw - 40 padding - 12 gap), so a card can only ever grow
-     DOWNWARD from square when the copy needs it -- it can never go squat. */
-  .dv-opts>.dv-opt:last-child .wh-brand-grid>div{aspect-ratio:auto!important;min-height:calc(50vw - 25px)!important}
-  /* Top-align the copy: centering gave each card a different inset above its
-     heading (whichever card had less text got pushed further down), so the two
-     text cards never lined up. Starting both at --bpad makes the space above
-     every heading identical. */
-  .dv-opts>.dv-opt:last-child .wh-brand-text{padding:var(--bpady) var(--bpadx)!important;justify-content:flex-start!important}
-  .dv-opts>.dv-opt:last-child .wh-brand-text h3{font-size:clamp(20px,11.2cqi,var(--wh-h3))!important;line-height:1.1!important;margin-bottom:clamp(6px,3.2cqi,22px)!important;text-wrap:balance}
-  /* `pretty` stops the last line stranding a single word */
-  .dv-opts>.dv-opt:last-child .wh-brand-text p{font-size:var(--wh-body)!important;line-height:1.6!important;text-wrap:pretty}
-  /* pill sits UNDER the body size -- it is a label, not copy, and at parity it
-     was competing with the wordmark art behind it */
-  .dv-opts>.dv-opt:last-child .wh-brand-grid>div:not(.wh-brand-text)>div:last-child{left:var(--bpadx)!important;right:var(--bpadx)!important;bottom:var(--bpady)!important;top:auto!important;font-size:11px!important;padding:.5em .8em!important;letter-spacing:.05em!important;width:-moz-fit-content;width:fit-content}
-  .dv-opts>.dv-opt:last-child .wh-brand-grid>div:not(.wh-brand-text):last-child>div:last-child{left:auto!important;top:var(--bpady)!important;bottom:auto!important;margin-left:auto}
-
   /* --- comparison rows: 4 columns of ~110px is unreadable; stack them --- */
   .dv-opts>.dv-opt:last-child .wh-compare-row{grid-template-columns:1fr!important;gap:4px!important;padding:14px 0!important}
   /* Stacked, the old and new values read as two unrelated lines -- the whole
@@ -473,6 +419,21 @@ image-slot{display:block;width:100%;height:100%}
 nav>div:last-child a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,clamp(319px,calc(442.7px - 10.31vw),400px))}
 @media(max-width:720px){nav{justify-content:center}nav>div:last-child{gap:0!important;width:min(97%,400px)}}
+/* Edge-to-edge brand cards use their container width, never screen height.
+   Minimum type sizes let narrow rows grow only when the copy needs the room. */
+.dv-opts>.dv-opt:last-child .wh-brand-section{position:relative;max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+/* Match the next section across the existing bottom padding at every width. */
+.dv-opts>.dv-opt:last-child .wh-brand-section::after{content:"";position:absolute;inset:auto 0 0;height:0;padding-bottom:inherit;background:#EDE3D0;pointer-events:none}
+.dv-opts>.dv-opt:last-child .wh-brand-section>.wh-brand-heading{padding-left:20px;padding-right:20px}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-grid{container-type:inline-size;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;width:100%;max-width:none!important;gap:0!important;margin:0!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-grid>div{container-type:inline-size;min-width:0;border:0!important;border-radius:0!important;aspect-ratio:auto!important;min-height:min(50cqi,640px)!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text{padding:min(4.55cqi,58px)!important;justify-content:center!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text>h3,.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text>p{width:100%;max-width:525px;margin-left:auto!important;margin-right:auto!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text h3{font-size:clamp(18px,10.5cqi,55px)!important;line-height:1.05!important;margin-bottom:clamp(7px,3.2cqi,17px)!important;text-wrap:balance}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text p{font-size:clamp(12px,5.2cqi,27.25px)!important;line-height:1.6!important;text-wrap:pretty}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-wordmark{width:min(82%,525px)!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-label{left:min(9.1cqi,58px)!important;bottom:min(9.1cqi,58px)!important;right:auto!important;top:auto!important;font-size:clamp(9px,3.4cqi,22px)!important;line-height:1!important;padding:.65em .9em!important;border-radius:2em!important;letter-spacing:.05em!important;width:fit-content;white-space:nowrap}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-label--pattern{left:auto!important;bottom:auto!important;right:min(9.1cqi,58px)!important;top:min(9.1cqi,58px)!important}
 </style>
 </helmet>
 
@@ -523,14 +484,6 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 </div>
 </div>
 </header>
-
-<!-- MARQUEE -->
-<div style="background:#0b0b10;overflow:hidden;transform:rotate(-1.6deg);margin:14px -20px 0;padding:14px 0">
-<div style="display:flex;width:max-content;white-space:nowrap;animation:mq 26s linear infinite;font:700 15px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#fff">
-<span>SNORKEL&nbsp;✦&nbsp;MANTA&nbsp;NIGHT&nbsp;DIVE&nbsp;✦&nbsp;KONA&nbsp;COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;SNORKEL&nbsp;✦&nbsp;MANTA&nbsp;NIGHT&nbsp;DIVE&nbsp;✦&nbsp;KONA&nbsp;COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;</span>
-<span>SNORKEL&nbsp;✦&nbsp;MANTA&nbsp;NIGHT&nbsp;DIVE&nbsp;✦&nbsp;KONA&nbsp;COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;SNORKEL&nbsp;✦&nbsp;MANTA&nbsp;NIGHT&nbsp;DIVE&nbsp;✦&nbsp;KONA&nbsp;COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;</span>
-</div>
-</div>
 
 <!-- PROJECT OVERVIEW -->
 <section style="padding:70px 56px 120px;max-width:1280px;margin:0 auto">
@@ -857,14 +810,6 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 </header>
 </div>
 
-<!-- MARQUEE -->
-<div class="wh-marquee" style="background:#004E72;overflow:hidden;transform:rotate(-1.6deg);margin:6px -20px 0;padding:15px 0">
-<div style="display:flex;width:max-content;white-space:nowrap;animation:mq 26s linear infinite;font:700 15px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#F6EEDF">
-<span style="display:flex">&nbsp;SNORKEL&nbsp;✦&nbsp;MANTA NIGHT DIVE&nbsp;✦&nbsp;KONA COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;SNORKEL&nbsp;✦&nbsp;MANTA NIGHT DIVE&nbsp;✦&nbsp;KONA COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;</span>
-<span style="display:flex">&nbsp;SNORKEL&nbsp;✦&nbsp;MANTA NIGHT DIVE&nbsp;✦&nbsp;KONA COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;SNORKEL&nbsp;✦&nbsp;MANTA NIGHT DIVE&nbsp;✦&nbsp;KONA COAST&nbsp;✦&nbsp;REEF-SAFE&nbsp;✦&nbsp;BOOKING-FIRST&nbsp;✦&nbsp;</span>
-</div>
-</div>
-
 <!-- PROJECT OVERVIEW -->
 <section id="overview" style="padding:110px 56px 60px;max-width:1280px;margin:0 auto;scroll-margin-top:24px">
 <div data-reveal style="text-align:center;max-width:760px;margin:0 auto 26px">
@@ -943,16 +888,16 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 </section>
 
 <!-- CHECKERBOARD -->
-<section style="padding:120px 56px;max-width:1280px;margin:0 auto">
-<div data-reveal style="max-width:760px;margin:0 auto 50px;text-align:center">
+<section class="wh-brand-section" style="padding:120px 56px;max-width:1280px;margin:0 auto">
+<div class="wh-brand-heading" data-reveal style="max-width:760px;margin:0 auto 50px;text-align:center">
 <div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">03 &mdash; Defining the Brand</div>
 <h2 style="font:400 58px/1.02 'DM Serif Display';margin:0">The logo, and the pattern.</h2>
 </div>
-<div class="wh-brand-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto">
+<div id="brand-cards" class="wh-brand-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto">
 <div data-reveal style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
 <div style="position:absolute;inset:0"><image-slot id="sb-logo" shape="rect" fit="cover" src="assets/wild-hawaii-ocean-water-texture.jpg" placeholder="Logo redesign"></image-slot></div>
-<img src="assets/wild-hawaii-wordmark-cutout.png" alt="Wild Hawaii wordmark" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82%;pointer-events:none">
-<div style="position:absolute;left:22px;bottom:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;WORDMARK</div>
+<img class="wh-brand-wordmark" src="assets/wild-hawaii-wordmark-cutout.png" alt="Wild Hawaii wordmark" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82%;pointer-events:none">
+<div class="wh-brand-label" style="position:absolute;left:22px;bottom:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;WORDMARK</div>
 </div>
 <div data-reveal data-reveal-delay="110" class="wh-brand-text" style="border-radius:20px;overflow:hidden;background:#004E72;container-type:inline-size;padding:clamp(24px,7cqi,40px);display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
 <h3 style="font:400 34px/1.05 'DM Serif Display';font-size:clamp(26px,11.2cqi,66px);color:#FFFCF7;margin:0 0 clamp(10px,3.2cqi,22px)">A Better First Impression.</h3>
@@ -964,7 +909,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 </div>
 <div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
 <div style="position:absolute;inset:0"><image-slot id="sb-pattern" shape="rect" fit="cover" src="assets/wild-hawaii-brand-pattern.jpg" placeholder="Brand pattern"></image-slot></div>
-<div style="position:absolute;right:22px;top:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;PATTERN</div>
+<div class="wh-brand-label wh-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;PATTERN</div>
 </div>
 </div>
 </section>
