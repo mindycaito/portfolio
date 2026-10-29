@@ -193,15 +193,26 @@ image-slot{display:block;width:100%;height:100%}
   .sbs-case-study [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
   .sbs-case-study .sbs-marquee>div,.sbs-case-study .sbs-hero-glow{animation:none!important}
 }
-/* Keep the complete project name on one line within its own hero column. */
-.sbs-case-study .sbs-hero-top h1{font-size:clamp(40px,7.5vw,118px)!important;white-space:nowrap;margin:0 0 26px!important}
+/* Hero lockup mirrors Wild Hawaii: project name over a condensed subtitle line.
+   Desktop size comes from the shared h1 rule above; each band below matches the
+   same band in Wild Hawaii. nowrap keeps the name on one line in its column. */
+.sbs-case-study .sbs-hero-top h1{white-space:nowrap;margin:0 0 4px!important}
+@media(max-width:1024px){
+  .sbs-case-study .sbs-hero-top h1{font-size:clamp(58px,7.4vw,86px)!important}
+  .sbs-case-study .sbs-hero-top>div{font-size:clamp(40px,5.3vw,62px)!important}
+}
 .sbs-case-study video.sbs-clip{display:block;width:100%;height:100%;object-fit:cover}
 @media(min-width:901px){
   .sbs-case-study .sbs-hero-grid{display:flex;flex-direction:column;justify-content:center;min-height:clamp(340px,36vw,620px)}
   .sbs-case-study .sbs-hero-mockup{max-width:780px}
 }
 @media(max-width:900px){
-  .sbs-case-study .sbs-hero-top h1{font-size:clamp(35px,10.2vw,92px)!important;margin-bottom:32px!important}
+  .sbs-case-study .sbs-hero-top h1{font-size:clamp(72.8px,12.6vw,128.8px)!important}
+  .sbs-case-study .sbs-hero-top>div{font-size:clamp(47.6px,8.96vw,84px)!important;order:2;margin-bottom:28px!important}
+}
+@media(max-width:720px){
+  .sbs-case-study .sbs-hero-top h1{font-size:clamp(61.6px,12.6vw,91px)!important}
+  .sbs-case-study .sbs-hero-top>div{font-size:clamp(39.2px,8.96vw,64.4px)!important}
 }
 /* A single, bounded phone preview and supporting mobile-design principles. */
 .sbs-case-study .sbs-mobile-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:center;max-width:1000px;margin:0 auto}
@@ -224,7 +235,6 @@ image-slot{display:block;width:100%;height:100%}
 <div class="sbs-case-study" style="max-width:100%;margin:0 auto">
 <!-- NAV + HERO (shared background so the gradient runs behind both, seamlessly) -->
 <div style="position:relative;overflow:hidden">
-<div class="sbs-hero-glow" style="position:absolute;width:520px;height:520px;left:-80px;top:-190px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(70px);opacity:.4;animation:drift 17s ease-in-out infinite;z-index:0"></div>
 <div class="sbs-hero-glow" style="position:absolute;width:480px;height:480px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.34;animation:drift2 21s ease-in-out infinite;z-index:0"></div>
 <div class="sbs-hero-glow sbs-hero-glow-low" style="position:absolute;width:420px;height:420px;left:38%;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.28;animation:drift 24s ease-in-out infinite;z-index:0"></div>
 <!-- NAV -->
@@ -238,8 +248,9 @@ image-slot{display:block;width:100%;height:100%}
 <header style="position:relative;padding:60px 56px 84px">
 <div class="sbs-hero-grid" style="position:relative;z-index:2">
 <div class="sbs-hero-top" style="max-width:calc(52.5% - 20px)">
-<h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Salty Babe Shop</h1>
-<p class="sbs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">[A one-line description of the project — what it's for and who it's for.]</p>
+<h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Salty Babe</h1>
+<div style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Shop &amp; Collection</div>
+<p class="sbs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">Let&rsquo;s capture something magical.</p>
 </div>
 <div class="sbs-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
 <div class="sbs-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
@@ -250,7 +261,7 @@ image-slot{display:block;width:100%;height:100%}
 <div class="sbs-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><video id="sbs-hero-phone" class="sbs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/salty-babe-media/sbs-mobile.jpg?v=f9c2a3d2bff8" aria-label="Mobile scrolling preview of the Salty Babe Shop prototype" style="background:url('assets/salty-babe-media/sbs-mobile.jpg?v=f9c2a3d2bff8') center/cover no-repeat"><source src="assets/salty-babe-media/sbs-mobile.mp4?v=79e5c333185c" type="video/mp4"><source src="assets/salty-babe-media/sbs-mobile.webm?v=8cf282c238eb" type="video/webm"></video></div></div>
 </div>
 <div class="sbs-hero-bottom" style="max-width:calc(52.5% - 20px)">
-<p class="sbs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">[A short paragraph on the redesign's goal — the problem with the old site and what this one is built to do.]</p>
+<p class="sbs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">Salty Babe captures the beauty of the ocean through vibrant underwater photography and coastal imagery. The website was designed to showcase her work and make it easy for visitors to explore her services, from booking personalized photo sessions to purchasing high-quality prints or photography preset packs to bring her signature editing style to their own photos.</p>
 <div class="sbs-hero-actions" style="display:flex;gap:14px;align-items:center">
 <a href="https://nicrios.github.io/salty-babe-shop/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#A4B2BB;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">→</span></a>
 </div>
@@ -264,11 +275,17 @@ image-slot{display:block;width:100%;height:100%}
 <div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">01 — The Overview</div>
 <h2 style="font:400 64px/1.02 'DM Serif Display';margin:0">Project Overview</h2>
 </div>
-<p data-reveal="" style="text-align:center;max-width:760px;margin:0 auto;font:400 16px/1.6 'Space Grotesk';color:#4d463a">[Describe what the business does and the core problem the old site had — the goal for the redesign.]</p>
+<p data-reveal="" style="text-align:center;max-width:760px;margin:0 auto;font:400 16px/1.6 'Space Grotesk';color:#4d463a">With a growing social media audience of photographers and ocean enthusiasts, Salty Babe had an opportunity to turn online engagement into a more lasting connection with her brand. Without a dedicated website, her audience had limited ways to interact with her business beyond watching her content. The goal was to bridge that gap by creating a centralized platform where visitors could explore her work and access her offerings, regardless of whether they lived on Oahu or halfway around the world.</p>
+<p data-reveal="" style="text-align:center;max-width:760px;margin:24px auto 0;font:400 16px/1.6 'Space Grotesk';color:#4d463a">I designed the website to make discovering and engaging with her work feel seamless, combining immersive imagery with clear content organization and intuitive navigation. The project included the overall site structure and UI design, product pages for photography preset packs and high-quality prints, and a streamlined booking experience for photo sessions above or below the water. Together, these elements create a cohesive digital experience that extends her brand beyond social media while supporting her creative work and business goals.</p>
 </section>
 <!-- PROJECT OVERVIEW MOCKUPS + 3 CARDS -->
 <section class="sbs-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
-<div style="container-type:inline-size"><div class="sbs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#F8F5EE url('assets/salty-babe-media/sbs-shell-pattern-wide.png') center/145% auto no-repeat">
+<div style="container-type:inline-size"><div class="sbs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:linear-gradient(115deg,#909683 0%,#8d9a92 38%,#8fa2ab 68%,#A4B2BB 100%)">
+<!-- Salty Babe palette gradient: sage green (#909683) sweeping to blue-gray
+     (#A4B2BB), with a soft white highlight up top. -->
+<div style="position:absolute;inset:0;background:radial-gradient(36% 46% at 50% 6%,rgba(255,255,255,.28),rgba(255,255,255,0) 72%)"></div>
+<!-- Vignette: darkens the corners so the frames sit in a lit pocket. -->
+<div style="position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.28) 100%)"></div>
 <div class="sbs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
 <div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-1" src="assets/salty-babe-media/sbs-overview-mobile-ocean-glow.jpg?v=a1caa5949cad" fit="cover" role="img" aria-label="Ocean Glow preset mobile product page" placeholder="Ocean Glow preset mobile product page" shape="rect"></image-slot></div></div>
 <div class="sbs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-2" src="assets/salty-babe-media/sbs-overview-mobile-hero.jpg?v=1bc88950e932" fit="cover" role="img" aria-label="Salty Babe mobile homepage hero" placeholder="Salty Babe mobile homepage hero" shape="rect"></image-slot></div></div>
@@ -277,19 +294,19 @@ image-slot{display:block;width:100%;height:100%}
 </div></div>
 <div class="sbs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal="" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
-<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">UI Design</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">A user-centric, photo-forward interface. This section covers the project's unique visual challenges and the solutions that made the experience sing.</p>
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Extend the Brand</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Create a dedicated online presence that connects Salty Babe with her growing audience beyond social media.</p>
 </div>
 <div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M16 20v-1a4 4 0 0 0-8 0v1"></path><circle cx="12" cy="8" r="3.2"></circle></svg></div>
-<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">UX Research</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">A closer look at the pivotal role of user insight — the objective process of gathering and applying research to build a truly guest-centric flow.</p>
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M16 20v-1a4 4 0 0 0-8 0v1"></path><circle cx="12" cy="8" r="3.2"></circle></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Showcase the Work</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Use immersive imagery and clear organization to highlight her photography, preset packs, and print collection.</p>
 </div>
 <div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path d="M4 5v14"></path></svg></div>
-<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Brand &amp; Style Guide</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">How the project earns a cohesive visual identity — the systematic approach that keeps the brand consistent from end to end.</p>
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path d="M4 5v14"></path></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Simplify the Journey</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Make it easy for visitors to explore services, purchase products, and book personalized photo sessions from anywhere.</p>
 </div>
 </div>
 </section>
@@ -298,7 +315,7 @@ image-slot{display:block;width:100%;height:100%}
 <div data-reveal="" style="text-align:center;max-width:760px;margin:0 auto 56px">
 <div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">02 — Designed for Mobile</div>
 <h2 style="font:400 64px/1 'DM Serif Display';margin:0 0 16px">Mobile First Design</h2>
-<p class="sbs-mobile-design-lead" style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">An image-led shopping experience built for smaller screens, with clear navigation and a simple path from browsing to the next step.</p>
+<p class="sbs-mobile-design-lead" style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">Salty Babe&rsquo;s primary audience is currently discovering her work through social media on their phones, so a mobile-first approach was essential to creating a seamless transition from content to website. The design prioritizes responsive layouts, immersive photography, and intuitive navigation to ensure visitors can explore her work, shop products, and book sessions with ease on any device.</p>
 </div>
 <div class="sbs-mobile-design-grid">
 <div class="sbs-mobile-design-phone" data-reveal="">
@@ -348,30 +365,6 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 </div>
 </section>
-<!-- A SITE THAT DOES THREE JOBS -->
-<section style="padding:120px 56px;max-width:1280px;margin:0 auto">
-<div data-reveal="" style="margin-bottom:50px">
-<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">04 — What We're Going For</div>
-<h2 style="font:400 64px/1 'DM Serif Display';margin:0">A site that does three jobs.</h2>
-</div>
-<div class="sbs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-<div data-reveal="" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"></path></svg></div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Build trust instantly</h3>
-<p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[List the trust signals that matter for this business — certifications, ratings, guarantees — up front.]</p>
-</div>
-<div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="16" x="4" y="6"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg></div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Make the next step effortless</h3>
-<p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[Describe the core conversion flow — clear options, clear pricing, one obvious next step on every screen.]</p>
-</div>
-<div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 8h3l2-2h6l2 2h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg></div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Show what no one else can</h3>
-<p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[Describe what makes this brand's photography or content uniquely theirs.]</p>
-</div>
-</div>
-</section>
 <!-- PHOTOGRAPHY / GALLERY -->
 <section class="sbs-sec-flush sbs-sec-tight" style="padding:0 56px 40px;max-width:1280px;margin:0 auto">
 <div data-reveal="" style="margin-bottom:44px">
@@ -398,22 +391,22 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div class="sbs-plan" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
 <div class="sbs-plan-cell" data-reveal="" style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Search (SEO)</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[List example search terms this business should rank for.]</p>
 </div>
 <div class="sbs-plan-cell" data-reveal="" data-reveal-delay="80" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><path d="M8 11l8-4M8 13l8 4"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><path d="M8 11l8-4M8 13l8 4"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Social</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Turn the photo library into a steady Instagram presence that feeds the site and builds a community.</p>
 </div>
 <div class="sbs-plan-cell" data-reveal="" data-reveal-delay="160" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Google Presence</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Dialed-in Google Business profile, maps, and reviews so they show up the moment someone looks.</p>
 </div>
 <div class="sbs-plan-cell sbs-plan-cell-last" data-reveal="" data-reveal-delay="240" style="padding:34px 0 34px 26px">
-<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M3 17l6-6 4 4 8-8"></path><path d="M21 7h-5M21 7v5"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M3 17l6-6 4 4 8-8"></path><path d="M21 7h-5M21 7v5"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Ads (when ready)</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Once organic is working, paid ads pour fuel on it — optional, and only when it pays off.</p>
 </div>
