@@ -34,6 +34,7 @@ image-slot{display:block;width:100%;height:100%}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes mq{to{transform:translateX(-33.333333%)} }
+@keyframes streamer-scroll{to{transform:translateX(-50%)}}
 .bar-link{display:flex;align-items:center;padding:29px var(--content-edge);font:500 clamp(38px,4vw,54px)/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;text-decoration:none}
 .bar-link__label{display:inline-flex;align-items:center;gap:14px}
 .bar-link__arrow{font-family:'Space Grotesk',sans-serif;font-size:.78em;line-height:1;transition:transform .25s ease}
@@ -57,6 +58,9 @@ image-slot{display:block;width:100%;height:100%}
 .streamer--lime{top:55px;background:#E8BEF8;transform:none}
 .streamer--blue{display:none}
 .streamer__content{display:flex;align-items:center;gap:14px;width:max-content;padding:0 18px}
+/* Straight banner only (901px and up): the track holds its phrase set twice and slides left by exactly one set (right padding = the gap, so -50% lands on the repeat), about 50px/s. The crossed ribbons at 900px and below stay still. */
+@media(min-width:901px){.streamer__content{padding:0 14px 0 0;animation:streamer-scroll 34s linear infinite}}
+@media(prefers-reduced-motion:reduce){.streamer__content{animation:none}}
 .streamer__content--mobile{display:none}
 .streamer__content span{flex:none}
 .streamer__divider{flex:none;font:400 .72em/1 'Space Grotesk',sans-serif}
@@ -77,7 +81,6 @@ image-slot{display:block;width:100%;height:100%}
 .about-editorial__portrait{position:relative;isolation:isolate;min-height:563px;overflow:hidden;background:#D2C8B7;border-left:1.5px solid #371C07}
 #home-about-portrait::part(frame){background:transparent}
 .about-editorial__portrait image-slot{position:relative;z-index:0;width:100%;height:100%;min-height:563px}
-.about-editorial__portrait image-slot::part(image){filter:grayscale(1) contrast(.72) brightness(1.15) sepia(.3)}
 /* The about section goes straight from the two-column desktop layout to the
    mobile treatment -- portrait hidden, that photo re-used as the footer
    background. The old 721-900 state stacked it into one tall column, which
@@ -102,6 +105,7 @@ image-slot{display:block;width:100%;height:100%}
 .footer-photo{display:none;position:relative;overflow:hidden}
 .footer-photo image-slot{display:block;width:100%;height:100%}
 .footer-photo__gradient{position:absolute;inset:0;pointer-events:none;background:linear-gradient(165deg,rgba(232,190,248,.6) 0%,rgba(149,171,217,.5) 30%,rgba(238,233,134,.55) 100%)}
+@media(max-width:720px){.footer-photo image-slot{transform:translate(20px,-40px) scale(1.22)!important}} /* phone: lift the portrait so the text sits below her chin */
 .footer-pages{text-align:right}
 .hero-typewriter{display:block;margin-top:14px;font:700 clamp(20px,1.4vw + 13px,28px)/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#FFFCF7;text-shadow:0 1px 6px rgba(20,17,13,.4)}
 .hero-subtitle{display:none!important}
@@ -306,7 +310,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <!-- HORIZONTAL STREAMER DIVIDER -->
 <div class="fullbleed streamer-divider" aria-hidden="true">
 <div class="streamer streamer--blue"><div class="streamer__content"><span>Built To Last</span><i class="streamer__divider">✦</i><span>Creative Solutions</span><i class="streamer__divider">✦</i><span>Intentional Details</span><i class="streamer__divider">✦</i><span>Built To Last</span><i class="streamer__divider">✦</i><span>Creative Solutions</span><i class="streamer__divider">✦</i><span>Intentional Details</span><i class="streamer__divider">✦</i></div></div>
-<div class="streamer streamer--lime"><div class="streamer__content streamer__content--desktop"><span>Thoughtful Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human-Centered</span><i class="streamer__divider">✦</i><span>Built To Last</span><i class="streamer__divider">✦</i><span>Creative Solutions</span><i class="streamer__divider">✦</i><span>Intentional Details</span><i class="streamer__divider">✦</i><span>Clarity &amp; Character</span><i class="streamer__divider">✦</i><span>Designed With Purpose</span><i class="streamer__divider">✦</i><span>Confident Voice</span><i class="streamer__divider">✦</i><span>Real Impact</span><i class="streamer__divider">✦</i></div><div class="streamer__content streamer__content--mobile"><span>Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human Centered</span><i class="streamer__divider">✦</i><span>Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human Centered</span><i class="streamer__divider">✦</i><span>Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human Centered</span><i class="streamer__divider">✦</i></div></div>
+<div class="streamer streamer--lime"><div class="streamer__content streamer__content--desktop"><span>Thoughtful Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human-Centered</span><i class="streamer__divider">✦</i><span>Built To Last</span><i class="streamer__divider">✦</i><span>Creative Solutions</span><i class="streamer__divider">✦</i><span>Intentional Details</span><i class="streamer__divider">✦</i><span>Clarity &amp; Character</span><i class="streamer__divider">✦</i><span>Designed With Purpose</span><i class="streamer__divider">✦</i><span>Confident Voice</span><i class="streamer__divider">✦</i><span>Real Impact</span><i class="streamer__divider">✦</i><span>Thoughtful Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human-Centered</span><i class="streamer__divider">✦</i><span>Built To Last</span><i class="streamer__divider">✦</i><span>Creative Solutions</span><i class="streamer__divider">✦</i><span>Intentional Details</span><i class="streamer__divider">✦</i><span>Clarity &amp; Character</span><i class="streamer__divider">✦</i><span>Designed With Purpose</span><i class="streamer__divider">✦</i><span>Confident Voice</span><i class="streamer__divider">✦</i><span>Real Impact</span><i class="streamer__divider">✦</i></div><div class="streamer__content streamer__content--mobile"><span>Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human Centered</span><i class="streamer__divider">✦</i><span>Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human Centered</span><i class="streamer__divider">✦</i><span>Design</span><i class="streamer__divider">✦</i><span>Memorable Brands</span><i class="streamer__divider">✦</i><span>Human Centered</span><i class="streamer__divider">✦</i></div></div>
 </div>
 
 <!-- ABOUT / DESIGNED BY -->
@@ -319,7 +323,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <a class="about-editorial__link" href="about.html">More about me <span>→</span></a>
 </div>
 </div>
-  <div class="about-editorial__portrait"><image-slot id="home-about-portrait" shape="rect" fit="cover" src="assets/mindy-about-controlled-v17.png" placeholder="Portrait"></image-slot></div>
+  <div class="about-editorial__portrait"><image-slot id="home-about-portrait" shape="rect" fit="cover" src="assets/mindy-portrait.jpg" placeholder="Portrait"></image-slot></div>
 </section>
 
 <!-- FOOTER -->
@@ -339,7 +343,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <div class="footer-nav-links" style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="about.html" style="text-decoration:none">About</a><a href="contact.html" style="text-decoration:none">Contact</a></div>
 </div>
 </div>
-<div class="footer-photo fullbleed"><image-slot id="home-footer-portrait" shape="rect" fit="cover" src="assets/mindy-about-natural.png" placeholder="Portrait"></image-slot><div class="footer-photo__gradient hero-tone-gradient"></div></div>
+<div class="footer-photo fullbleed"><image-slot id="home-footer-portrait" shape="rect" fit="cover" src="assets/mindy-portrait-landscape.jpg" placeholder="Portrait"></image-slot><div class="footer-photo__gradient hero-tone-gradient"></div></div>
 </footer>
 
 </div>
