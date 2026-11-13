@@ -10,12 +10,17 @@
 /* Match the Salty Babe hero title scale without changing the other case studies. */
 .cs-case-study .cs-hero-top h1{font-size:clamp(40px,7.5vw,118px)!important}
 @media(max-width:900px){.cs-case-study .cs-hero-top h1{font-size:clamp(35px,10.2vw,92px)!important}}
+/* Title + subtitle lockup styled like the Wild Hawaii hero: a tight title, then a large condensed uppercase subtitle (same sizes and breakpoints). */
+.cs-case-study .cs-hero-top h1{margin-bottom:4px!important}
+@media(max-width:1024px){.cs-case-study .cs-hero-top>.cs-hero-sub{font-size:clamp(40px,5.3vw,62px)!important}}
+@media(max-width:900px){.cs-case-study .cs-hero-top h1{margin-bottom:4px!important}.cs-case-study .cs-hero-top>.cs-hero-sub{font-size:clamp(47.6px,8.96vw,84px)!important;order:2;margin-bottom:28px!important}}
+@media(max-width:720px){.cs-case-study .cs-hero-top>.cs-hero-sub{font-size:clamp(39.2px,8.96vw,64.4px)!important}}
 /* Match the overview image width so both pattern placements use the same sun size. */
 :root{--sd-pattern-width:min(1168px,calc(100vw - 112px))}
 @media(max-width:1024px){:root{--sd-pattern-width:calc(100vw - 80px)}}
 @media(max-width:900px){:root{--sd-pattern-width:calc(100vw - 64px)}}
 @media(max-width:720px){:root{--sd-pattern-width:calc(100vw - 40px)}}
-#sd-pattern{background:#573C36 url('assets/sundrenched-media/sd-pattern-original.png') center/var(--sd-pattern-width) auto repeat}
+#sd-pattern{background:#573C36 url('assets/sundrenched-media/sd-pattern-original.png') center/calc(var(--sd-pattern-width)*1.69) auto repeat} /* brand-grid pattern tile zoomed in 30%, then another 30% (1.3 x 1.3 = 1.69) */
 </style>
 <script src="image-slot.js" defer></script><script src="assets/case-study-skeleton.js" defer></script>
 <script src="assets/sundrenched-media/hero-previews.js" defer></script>
@@ -24,7 +29,6 @@
 <div class="cs-case-study" style="max-width:100%;margin:0 auto">
 <!-- NAV + HERO (shared background so the gradient runs behind both, seamlessly) -->
 <div style="position:relative;overflow:hidden">
-<div class="cs-hero-glow" style="position:absolute;width:520px;height:520px;left:-80px;top:-190px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(70px);opacity:.4;animation:drift 17s ease-in-out infinite;z-index:0"></div>
 <div class="cs-hero-glow" style="position:absolute;width:480px;height:480px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.34;animation:drift2 21s ease-in-out infinite;z-index:0"></div>
 <div class="cs-hero-glow cs-hero-glow-low" style="position:absolute;width:420px;height:420px;left:38%;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.28;animation:drift 24s ease-in-out infinite;z-index:0"></div>
 <!-- NAV -->
@@ -39,6 +43,7 @@
 <div class="cs-hero-grid" style="position:relative;z-index:2">
 <div class="cs-hero-top" style="max-width:calc(52.5% - 20px)">
 <h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Sun Drenched</h1>
+<div class="cs-hero-sub" style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Women’s Swimwear</div>
 <p class="cs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">A swimwear label built around a way of life.</p>
 </div>
 <div class="cs-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
@@ -68,26 +73,26 @@
 </section>
 <!-- ROLE GRADIENT CARD + 3 CARDS -->
 <section class="cs-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
-<div style="container-type:inline-size"><div class="cs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#573C36 url('assets/sundrenched-media/sd-pattern-original.png') center/cover no-repeat">
+<div style="container-type:inline-size"><div class="cs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#533D37 url('assets/sundrenched-media/sd-trio-bg-v4.webp') center/cover no-repeat">
 <div class="cs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
-<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-1" src="assets/sundrenched-media/sd-overview-mobile-about.jpg?v=58c2211c1eca" fit="cover" role="img" aria-label="Sun Drenched mobile About Us page" placeholder="Sun Drenched mobile About Us page" shape="rect"></image-slot></div></div>
-<div class="cs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-2" src="assets/sundrenched-media/sd-overview-mobile-home.jpg?v=ab50fe7238d9" fit="cover" role="img" aria-label="Sun Drenched mobile homepage" placeholder="Sun Drenched mobile homepage" shape="rect"></image-slot></div></div>
-<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-3" src="assets/sundrenched-media/sd-overview-mobile-shop.jpg?v=a6ba6f69fe7c" fit="cover" role="img" aria-label="Sun Drenched mobile shop page" placeholder="Sun Drenched mobile shop page" shape="rect"></image-slot></div></div>
+<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-1" src="assets/sundrenched-media/sd-overview-mobile-shop.jpg?v=a6ba6f69fe7c" fit="cover" role="img" aria-label="Sun Drenched mobile shop page" placeholder="Sun Drenched mobile shop page" shape="rect"></image-slot></div></div>
+<div class="cs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 28px 56px rgba(55,28,7,.34),0 34px 70px rgba(243,235,220,.24);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-2" src="assets/sundrenched-media/sd-overview-mobile-home.jpg?v=ab50fe7238d9" fit="cover" role="img" aria-label="Sun Drenched mobile homepage" placeholder="Sun Drenched mobile homepage" shape="rect"></image-slot></div></div>
+<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-3" src="assets/sundrenched-media/sd-overview-mobile-about.jpg?v=58c2211c1eca" fit="cover" role="img" aria-label="Sun Drenched mobile About Us page" placeholder="Sun Drenched mobile About Us page" shape="rect"></image-slot></div></div>
 </div>
 </div></div>
 <div class="cs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal="" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Brand identity</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add the creative direction, wordmark exploration, palette, and visual rules that define the brand.]</p>
 </div>
 <div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M16 20v-1a4 4 0 0 0-8 0v1"></path><circle cx="12" cy="8" r="3.2"></circle></svg></div>
+<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M16 20v-1a4 4 0 0 0-8 0v1"></path><circle cx="12" cy="8" r="3.2"></circle></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Product design</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Show how original swimwear designs developed, from early sketches to considered shapes, prints, and details.]</p>
 </div>
 <div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path d="M4 5v14"></path></svg></div>
+<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path d="M4 5v14"></path></svg></div>
 <h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Website design</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Explain how the brand translates into an inviting, easy-to-browse shopping experience.]</p>
 </div>
@@ -130,20 +135,20 @@
 </div>
 <div class="cs-brand-grid" id="brand-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
 <div data-reveal="" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-logo" src="assets/sundrenched-media/sd-wordmark-beach.png" placeholder="Sun Drenched wordmark on a beach" shape="rect"></image-slot></div>
-<div class="cs-brand-label" style="position:absolute;left:22px;bottom:22px;background:#E27661;color:#371C07;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE WORDMARK</div>
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-logo" src="assets/sundrenched-media/sd-wordmark-surf-v2.webp" placeholder="Sun Drenched wordmark over a black-and-white surf photo" shape="rect"></image-slot></div>
+<div class="cs-brand-label" style="position:absolute;left:22px;bottom:22px;background:#E27661;color:#F3EBDC;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3EBDC">THE WORDMARK</div>
 </div>
-<div class="cs-brand-text" data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#F3EBDC;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#371C07;margin:0 0 16px">A brand with a point of view.</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(55,28,7,.85);margin:0">[Show how the name, wordmark, color, and type express the character of Sun Drenched.]</p>
+<div class="cs-brand-text" data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#533D37;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#F3EBDC;margin:0 0 16px">A brand with a point of view.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:#F3EBDC;margin:0">[Show how the name, wordmark, color, and type express the character of Sun Drenched.]</p>
 </div>
 <div class="cs-brand-text" data-reveal="" style="border-radius:20px;overflow:hidden;background:#E27661;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#371C07;margin:0 0 16px">Designed for a life in the sun.</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:rgba(55,28,7,.85);margin:0">[Connect the original swimwear designs to the brand: silhouettes, colors, prints, and the details that make the collection feel cohesive.]</p>
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#F3EBDC;margin:0 0 16px">Designed for a life in the sun.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:#F3EBDC;margin:0">[Connect the original swimwear designs to the brand: silhouettes, colors, prints, and the details that make the collection feel cohesive.]</p>
 </div>
 <div data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
 <div id="sd-pattern" role="img" aria-label="Sun Drenched brand pattern" style="position:absolute;inset:0"></div>
-<div class="cs-brand-label cs-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#E27661;color:#371C07;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE PATTERN</div>
+<div class="cs-brand-label cs-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#E27661;color:#F3EBDC;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3EBDC">THE PATTERN</div>
 </div>
 </div>
 </section>
@@ -155,17 +160,17 @@
 </div>
 <div class="cs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal="" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"></path></svg></div>
+<div style="width:48px;height:48px;border-radius:14px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"></path></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Set the mood</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[Explain how the first screen introduces the brand world and invites someone into it.]</p>
 </div>
 <div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="16" x="4" y="6"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg></div>
+<div style="width:48px;height:48px;border-radius:14px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="16" x="4" y="6"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Help people find their fit</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[Outline the collection structure, product information, and guidance that make browsing feel straightforward.]</p>
 </div>
 <div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:48px;height:48px;border-radius:14px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 8h3l2-2h6l2 2h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg></div>
+<div style="width:48px;height:48px;border-radius:14px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 8h3l2-2h6l2 2h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg></div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';margin:0 0 12px">Make the collection memorable</h3>
 <p style="font:400 15px/1.65 'Space Grotesk';color:#6a6355;margin:0">[Show how original design details carry through the site, packaging, and campaign imagery.]</p>
 </div>
@@ -197,46 +202,46 @@
 </div>
 <div class="cs-plan" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
 <div class="cs-plan-cell" data-reveal="" style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Discovery</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Introduce the campaign, social, or search touchpoints that bring people into the brand.]</p>
 </div>
 <div class="cs-plan-cell" data-reveal="" data-reveal-delay="80" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><path d="M8 11l8-4M8 13l8 4"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><path d="M8 11l8-4M8 13l8 4"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Collection story</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Connect products through a clear creative direction and a reason to explore.]</p>
 </div>
 <div class="cs-plan-cell" data-reveal="" data-reveal-delay="160" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Product confidence</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Show the information that supports fit, quality, and purchase decisions.]</p>
 </div>
 <div class="cs-plan-cell cs-plan-cell-last" data-reveal="" data-reveal-delay="240" style="padding:34px 0 34px 26px">
-<div style="width:44px;height:44px;border-radius:12px;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M3 17l6-6 4 4 8-8"></path><path d="M21 7h-5M21 7v5"></path></svg></div>
+<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M3 17l6-6 4 4 8-8"></path><path d="M21 7h-5M21 7v5"></path></svg></div>
 <h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">A reason to return</h3>
 <p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Outline future collection launches, editorial content, or community ideas.]</p>
 </div>
 </div>
 </section>
 <!-- SIMPLE PATH -->
-<section style="background:#371C07;padding:110px 56px">
+<section style="background:#533D37;padding:110px 56px">
 <div style="max-width:1280px;margin:0 auto">
-<h2 data-reveal="" style="font:400 64px/1 'DM Serif Display';color:#F6EEDF;margin:0 0 56px">A simple path, one step at a time.</h2>
+<h2 data-reveal="" style="font:400 64px/1 'DM Serif Display';color:#FFFFFF;margin:0 0 56px">A simple path, one step at a time.</h2>
 <div style="position:relative">
 <div style="position:absolute;inset:-40px;opacity:.18;pointer-events:none"><image-slot fit="cover" id="sd-pattern-bg" placeholder="Original product designs" shape="rect"></image-slot></div>
 <div class="cs-steps" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal="" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#95ABD9;margin-bottom:24px">01</div>
+<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:24px">01</div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Define the feeling</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Document the audience, creative direction, and brand principles.]</p>
 </div>
 <div data-reveal="" data-reveal-delay="100" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#95ABD9;margin-bottom:24px">02</div>
+<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:24px">02</div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Design the collection</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add sketches, product decisions, and the visual system.]</p>
 </div>
 <div data-reveal="" data-reveal-delay="200" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#95ABD9;margin-bottom:24px">03</div>
+<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:24px">03</div>
 <h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Bring it online</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add the responsive website, feedback, and the next iteration.]</p>
 </div>
@@ -248,8 +253,6 @@
 <section class="cs-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
 <div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-cta-bg" placeholder="Background photo" shape="rect"></image-slot></div>
 <div class="cs-cta-scrim" style="position:absolute;inset:0;background:#F6EEDF;opacity:.55"></div>
-<div style="position:absolute;width:520px;height:520px;left:-80px;top:-120px;border-radius:50%;background:radial-gradient(circle,#E8BEF8,transparent 62%);filter:blur(70px);opacity:.5"></div>
-<div style="position:absolute;width:480px;height:480px;right:-60px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.4"></div>
 <div data-reveal="" style="position:relative;text-align:center;max-width:820px;margin:0 auto">
 <div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:24px">Explore the direction</div>
 <h2 class="cs-cta-title" style="font:400 72px/1 'DM Serif Display';color:#371C07;margin:0 0 22px">Step into Sun Drenched.</h2>
