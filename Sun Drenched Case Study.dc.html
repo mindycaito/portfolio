@@ -20,6 +20,11 @@
 @media(max-width:1024px){:root{--sd-pattern-width:calc(100vw - 80px)}}
 @media(max-width:900px){:root{--sd-pattern-width:calc(100vw - 64px)}}
 @media(max-width:720px){:root{--sd-pattern-width:calc(100vw - 40px)}}
+/* Gallery: the row height follows the gallery width at every breakpoint, so a small frame is always 277:245 (the desktop shape), the tall frame ~0.54:1 and the wide frame ~2.3:1. The photos keep the same orientation from phone to desktop, and the photo crops hold. */
+#project-story{container-type:inline-size}
+.cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 60px)*.22112)!important} /* four columns, 20px gaps */
+@media(max-width:900px){.cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 20px)*.44225)!important}} /* two columns, 20px gap */
+@media(max-width:720px){.cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 12px)*.44225)!important}} /* two columns, 12px gap */
 #sd-pattern{background:#573C36 url('assets/sundrenched-media/sd-pattern-original.png') center/calc(var(--sd-pattern-width)*1.69) auto repeat} /* brand-grid pattern tile zoomed in 30%, then another 30% (1.3 x 1.3 = 1.69) */
 </style>
 <script src="image-slot.js" defer></script><script src="assets/case-study-skeleton.js" defer></script>
@@ -57,7 +62,7 @@
 <div class="cs-hero-bottom" style="max-width:calc(52.5% - 20px)">
 <p class="cs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">Brand identity, original product designs, and a website that brings the Sun Drenched world together.</p>
 <div class="cs-hero-actions" style="display:flex;gap:14px;align-items:center">
-<a href="https://nicrios.github.io/sundrenched/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#95ABD9;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">→</span></a>
+<a href="https://nicrios.github.io/sundrenched/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#E27661;color:#F3EBDC;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #F3EBDC">Explore the live prototype <span style="font-size:15px">→</span></a>
 </div>
 </div>
 </div>
@@ -73,7 +78,7 @@
 </section>
 <!-- ROLE GRADIENT CARD + 3 CARDS -->
 <section class="cs-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
-<div style="container-type:inline-size"><div class="cs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#533D37 url('assets/sundrenched-media/sd-trio-bg-v4.webp') center/cover no-repeat">
+<div style="container-type:inline-size"><div class="cs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#533D37 url('assets/sundrenched-media/sd-trio-bg-v5.webp') center/cover no-repeat">
 <div class="cs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
 <div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-1" src="assets/sundrenched-media/sd-overview-mobile-shop.jpg?v=a6ba6f69fe7c" fit="cover" role="img" aria-label="Sun Drenched mobile shop page" placeholder="Sun Drenched mobile shop page" shape="rect"></image-slot></div></div>
 <div class="cs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 28px 56px rgba(55,28,7,.34),0 34px 70px rgba(243,235,220,.24);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-2" src="assets/sundrenched-media/sd-overview-mobile-home.jpg?v=ab50fe7238d9" fit="cover" role="img" aria-label="Sun Drenched mobile homepage" placeholder="Sun Drenched mobile homepage" shape="rect"></image-slot></div></div>
@@ -186,41 +191,12 @@
 <p class="cs-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">[Build the story around the feeling of a sun-filled day. Show how art direction, product design, and everyday moments make the swimwear part of a life someone wants to step into.]</p>
 </div>
 <div class="cs-gallery" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
-<div class="cs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g1" placeholder="Lifestyle direction" shape="rect"></image-slot></div>
-<div class="cs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g2" placeholder="Campaign moodboard" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g3" placeholder="Fabric &amp; color" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g4" placeholder="Product sketch" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g5" placeholder="Collection details" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g6" placeholder="Brand in the real world" shape="rect"></image-slot></div>
-</div>
-</section>
-<!-- HOW WE CREATE VISIBILITY -->
-<section style="padding:110px 56px;max-width:1280px;margin:0 auto">
-<div data-reveal="" style="margin-bottom:50px">
-<div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">05 — The Experience Plan</div>
-<h2 style="font:400 64px/1 'DM Serif Display';margin:0">From first impression to favorite.</h2>
-</div>
-<div class="cs-plan" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
-<div class="cs-plan-cell" data-reveal="" style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Discovery</h3>
-<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Introduce the campaign, social, or search touchpoints that bring people into the brand.]</p>
-</div>
-<div class="cs-plan-cell" data-reveal="" data-reveal-delay="80" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><path d="M8 11l8-4M8 13l8 4"></path></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Collection story</h3>
-<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Connect products through a clear creative direction and a reason to explore.]</p>
-</div>
-<div class="cs-plan-cell" data-reveal="" data-reveal-delay="160" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
-<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Product confidence</h3>
-<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Show the information that supports fit, quality, and purchase decisions.]</p>
-</div>
-<div class="cs-plan-cell cs-plan-cell-last" data-reveal="" data-reveal-delay="240" style="padding:34px 0 34px 26px">
-<div style="width:44px;height:44px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M3 17l6-6 4 4 8-8"></path><path d="M21 7h-5M21 7v5"></path></svg></div>
-<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">A reason to return</h3>
-<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Outline future collection launches, editorial content, or community ideas.]</p>
-</div>
+<div class="cs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g1" src="assets/sundrenched-media/sd-gallery-sunprint-friends.webp" fit="cover" role="img" aria-label="Two friends in matching chocolate sun-print bikinis running out of the sea, laughing" placeholder="Lifestyle direction" shape="rect"></image-slot></div>
+<div class="cs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g2" src="assets/sundrenched-media/sd-gallery-diver.webp" fit="cover" role="img" aria-label="A snorkeler in a pink and yellow patterned swimsuit gliding above a purple coral reef in sunlit water" placeholder="Campaign moodboard" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g3" src="assets/sundrenched-media/sd-gallery-rack.webp" fit="cover" role="img" aria-label="A rack of Sun Drenched swimsuits and surf suits in sun, shark and shell prints hanging in the shade of palm trees" placeholder="Fabric &amp; color" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g4" src="assets/sundrenched-media/sd-gallery-surfboard.webp" fit="cover" role="img" aria-label="A woman in a cream and blue shark-print long-sleeve swimsuit holding a yellow surfboard on the beach" placeholder="Product sketch" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g5" src="assets/sundrenched-media/sd-gallery-shell.webp" fit="cover" role="img" aria-label="A woman holding a large white spiny shell to her ear on the beach" placeholder="Collection details" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g6" src="assets/sundrenched-media/sd-gallery-zip-onepiece.webp" fit="cover" role="img" aria-label="A woman at the water’s edge in a pink and chocolate sun-print front-zip one-piece swimsuit" placeholder="Brand in the real world" shape="rect"></image-slot></div>
 </div>
 </section>
 <!-- SIMPLE PATH -->
@@ -258,7 +234,7 @@
 <h2 class="cs-cta-title" style="font:400 72px/1 'DM Serif Display';color:#371C07;margin:0 0 22px">Step into Sun Drenched.</h2>
 <p style="font:500 19px/1.6 'Space Grotesk';color:#3a2a12;margin:0 0 38px">Explore the starter prototype as the brand and shopping experience take shape.</p>
 <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-<a href="https://nicrios.github.io/sundrenched/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#95ABD9;color:#371C07;font:700 15px/1 'Space Grotesk';padding:19px 30px;border-radius:44px;border:1px solid #371C07">Explore the live prototype <span style="font-size:16px">→</span></a>
+<a href="https://nicrios.github.io/sundrenched/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#E27661;color:#F3EBDC;font:700 15px/1 'Space Grotesk';padding:19px 30px;border-radius:44px;border:1px solid #F3EBDC">Explore the live prototype <span style="font-size:16px">→</span></a>
 </div>
 </div>
 </section>
