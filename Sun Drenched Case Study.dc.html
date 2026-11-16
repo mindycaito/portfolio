@@ -22,6 +22,10 @@
 @media(max-width:720px){:root{--sd-pattern-width:calc(100vw - 40px)}}
 /* Gallery: the row height follows the gallery width at every breakpoint, so a small frame is always 277:245 (the desktop shape), the tall frame ~0.54:1 and the wide frame ~2.3:1. The photos keep the same orientation from phone to desktop, and the photo crops hold. */
 #project-story{container-type:inline-size}
+/* Closing section: same type treatment as the Wild Hawaii and Salty Babe case studies (one-line uppercase title scaled to the 1120px column, 16px body, 14px button). Text stays dark because this band sits on a light background. */
+.cs-case-study h2.cs-cta-title{font-size:10.3cqi!important;font-weight:400!important;line-height:.84!important;white-space:nowrap}
+/* Closing section now has a photo: keep the same 55% cream wash at every width (the skeleton raises it to 80% on tablet and phone). */
+.cs-case-study .cs-cta-band .cs-cta-scrim{opacity:.55!important}
 /* Simple-path band: 40% shorter than the original, then 15% taller again (spacing only, type sizes unchanged). */
 @media(max-width:900px){.cs-case-study .sd-path{padding-top:clamp(46px,6.4vw,52px)!important;padding-bottom:clamp(46px,6.4vw,52px)!important}.cs-case-study .sd-path .cs-steps>div{padding:20px!important}}
 @media(max-width:720px){.cs-case-study .sd-path .cs-steps{gap:20px!important}.cs-case-study .sd-path .cs-steps>div{padding:22px!important}.cs-case-study .sd-path .cs-steps>div>div:first-child{margin-bottom:12px!important}}
@@ -124,16 +128,16 @@
 </div>
 <div class="cs-mobile-design-copy" data-reveal="" data-reveal-delay="120">
 <div>
-<h3>Easy collection discovery</h3>
-<p>[Outline the mobile menu and the shortest route from inspiration to a collection.]</p>
+<h3>Keep it Simple</h3>
+<p>A streamlined layout removes digital clutter, letting shoppers focus entirely on the collection.</p>
 </div>
 <div>
-<h3>Confidence in the details</h3>
-<p>[Show where fit, fabric, sizing, and product imagery help someone choose.]</p>
+<h3>Showcase the Vibe</h3>
+<p>Large, swipeable galleries give the playful coastal photography the exact space it deserves.</p>
 </div>
 <div>
-<h3>A natural next step</h3>
-<p>[Describe a clear path from product discovery to the next action.]</p>
+<h3>Shop the Look</h3>
+<p>Intuitive page structures seamlessly guide users from discovering a new print to finding their fit.</p>
 </div>
 </div>
 </div>
@@ -150,12 +154,12 @@
 <div class="cs-brand-label" style="position:absolute;left:22px;bottom:22px;background:#E27661;color:#F3EBDC;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3EBDC">THE WORDMARK</div>
 </div>
 <div class="cs-brand-text" data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#533D37;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#F3EBDC;margin:0 0 16px">A brand with a point of view.</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:#F3EBDC;margin:0">[Show how the name, wordmark, color, and type express the character of Sun Drenched.]</p>
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#F3EBDC;margin:0 0 16px">A Warmer Welcome.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:#F3EBDC;margin:0">Playful, inviting, and full of personality, the new logo establishes a sunny foundation for the brand and instantly connects shoppers to that nostalgic coastal feeling.</p>
 </div>
 <div class="cs-brand-text" data-reveal="" style="border-radius:20px;overflow:hidden;background:#E27661;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
-<h3 style="font:400 34px/1.05 'DM Serif Display';color:#F3EBDC;margin:0 0 16px">Designed for a life in the sun.</h3>
-<p style="font:400 16px/1.65 'Space Grotesk';color:#F3EBDC;margin:0">[Connect the original swimwear designs to the brand: silhouettes, colors, prints, and the details that make the collection feel cohesive.]</p>
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#F3EBDC;margin:0 0 16px">The Sunny Details.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:#F3EBDC;margin:0">A custom pattern brings movement to the visual system, creating a cohesive graphic element that carries the joyful spirit of Sun Drenched across the entire collection.</p>
 </div>
 <div data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
 <div id="sd-pattern" role="img" aria-label="Sun Drenched brand pattern" style="position:absolute;inset:0"></div>
@@ -166,11 +170,11 @@
 <!-- PROJECT STORY / GALLERY -->
 <section id="project-story" class="cs-sec-flush cs-sec-tight" style="padding:0 56px 64px;max-width:1280px;margin:0 auto">
 <div data-reveal="" style="margin-bottom:44px">
-<div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">The idea behind the experience</div>
+<div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">04 — The Idea Behind the Experience</div>
 <div style="position:relative">
-<h2 style="position:relative;z-index:1;font:400 64px/1 'DM Serif Display';margin:0 0 18px">A lifestyle, not just a product.</h2>
+<h2 style="position:relative;z-index:1;font:400 64px/1 'DM Serif Display';margin:0 0 18px">More Than Apparel. A Mindful Lifestyle.</h2>
 </div>
-<p class="cs-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">[Build the story around the feeling of a sun-filled day. Show how art direction, product design, and everyday moments make the swimwear part of a life someone wants to step into.]</p>
+<p class="cs-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">Sun Drenched isn’t just about what you wear; it’s about how it’s made. Recognizing the fashion industry’s environmental footprint, the brand prioritizes sustainable, ocean-friendly production to protect the waters we actually swim in. The digital experience was crafted to reflect this exact standard, balancing the brand’s energetic aesthetic with its deep commitment to the environment. The gallery below highlights how this mindful lifestyle takes shape across the website’s imagery and layout.</p>
 </div>
 <div class="cs-gallery" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
 <div class="cs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g1" src="assets/sundrenched-media/sd-gallery-reef.webp" fit="cover" role="img" aria-label="A woman in a coral-print swimsuit and dive mask tending pink coral on an underwater restoration line" placeholder="Lifestyle direction" shape="rect"></image-slot></div>
@@ -184,24 +188,24 @@
 <!-- SIMPLE PATH -->
 <section class="sd-path" style="background:#533D37;padding:52px 56px">
 <div style="max-width:1280px;margin:0 auto">
-<h2 data-reveal="" style="font:400 64px/1 'DM Serif Display';color:#FFFFFF;margin:0 0 34px">A simple path, one step at a time.</h2>
+<h2 data-reveal="" style="font:400 64px/1 'DM Serif Display';color:#FFFFFF;margin:0 0 34px">The Launch Framework.</h2>
 <div style="position:relative">
 <div style="position:absolute;inset:-40px;opacity:.18;pointer-events:none"><image-slot fit="cover" id="sd-pattern-bg" placeholder="Original product designs" shape="rect"></image-slot></div>
 <div class="cs-steps" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal="" style="border-radius:20px;background:#FFFCF7;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
 <div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:12px">01</div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Define the feeling</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Document the audience, creative direction, and brand principles.]</p>
+<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Capturing Interest</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Initial campaigns rely on striking visual content to confidently introduce the brand’s aesthetic and broadcast its environmental approach.</p>
 </div>
 <div data-reveal="" data-reveal-delay="100" style="border-radius:20px;background:#FFFCF7;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
 <div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:12px">02</div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Design the collection</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add sketches, product decisions, and the visual system.]</p>
+<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Driving Conversion</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Once users arrive on the website, a highly intentional layout removes friction to effortlessly guide them from browsing into checking out.</p>
 </div>
 <div data-reveal="" data-reveal-delay="200" style="border-radius:20px;background:#FFFCF7;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
 <div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:12px">03</div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Bring it online</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add the responsive website, feedback, and the next iteration.]</p>
+<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Building Community</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Targeted email marketing campaigns reinforce the coastal lifestyle after purchase, ensuring that first-time shoppers become lifelong fans.</p>
 </div>
 </div>
 </div>
@@ -209,14 +213,13 @@
 </section>
 <!-- CTA -->
 <section class="cs-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
-<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-cta-bg" placeholder="Background photo" shape="rect"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-cta-bg" src="assets/sundrenched-media/sd-cta-bg.webp" role="img" aria-label="Tall palm trees beside a turquoise ocean with rolling waves under a pale blue sky" placeholder="Background photo" shape="rect"></image-slot></div>
 <div class="cs-cta-scrim" style="position:absolute;inset:0;background:#F6EEDF;opacity:.55"></div>
-<div data-reveal="" style="position:relative;text-align:center;max-width:820px;margin:0 auto">
-<div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:24px">Explore the direction</div>
+<div data-reveal="" style="position:relative;text-align:center;max-width:1120px;margin:0 auto;container-type:inline-size">
 <h2 class="cs-cta-title" style="font:400 72px/1 'DM Serif Display';color:#371C07;margin:0 0 22px">Step into Sun Drenched.</h2>
-<p style="font:500 19px/1.6 'Space Grotesk';color:#3a2a12;margin:0 0 38px">Explore the starter prototype as the brand and shopping experience take shape.</p>
+<p style="font:500 16px/1.6 'Space Grotesk';color:rgba(55,28,7,.85);max-width:620px;margin:0 auto 38px;text-wrap:balance">Translating the brand’s sunny personality to the screen meant keeping the interface intentionally quiet. I designed a frictionless, easy-to-navigate layout that steps back so the vibrant swimwear can truly shine and encourage natural exploration. Jump into the live prototype below to see the final flow in action.</p>
 <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-<a href="https://nicrios.github.io/sundrenched/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#E27661;color:#F3EBDC;font:700 15px/1 'Space Grotesk';padding:19px 30px;border-radius:44px;border:1px solid #F3EBDC">Explore the live prototype <span style="font-size:16px">→</span></a>
+<a href="https://nicrios.github.io/sundrenched/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#E27661;color:#F3EBDC;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #F3EBDC">Explore the live prototype <span style="font-size:15px">→</span></a>
 </div>
 </div>
 </section>
