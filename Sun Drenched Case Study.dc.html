@@ -22,6 +22,11 @@
 @media(max-width:720px){:root{--sd-pattern-width:calc(100vw - 40px)}}
 /* Gallery: the row height follows the gallery width at every breakpoint, so a small frame is always 277:245 (the desktop shape), the tall frame ~0.54:1 and the wide frame ~2.3:1. The photos keep the same orientation from phone to desktop, and the photo crops hold. */
 #project-story{container-type:inline-size}
+/* Simple-path band: 40% shorter than the original, then 15% taller again (spacing only, type sizes unchanged). */
+@media(max-width:900px){.cs-case-study .sd-path{padding-top:clamp(46px,6.4vw,52px)!important;padding-bottom:clamp(46px,6.4vw,52px)!important}.cs-case-study .sd-path .cs-steps>div{padding:20px!important}}
+@media(max-width:720px){.cs-case-study .sd-path .cs-steps{gap:20px!important}.cs-case-study .sd-path .cs-steps>div{padding:22px!important}.cs-case-study .sd-path .cs-steps>div>div:first-child{margin-bottom:12px!important}}
+/* Gap between the gallery and the brown band below it: 60% more than the skeleton's clamp(24px,4vw,36px) (desktop is the inline 64px). */
+@media(max-width:900px){.cs-case-study #project-story.cs-sec-tight{padding-bottom:clamp(38.4px,6.4vw,57.6px)!important}}
 .cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 60px)*.22112)!important} /* four columns, 20px gaps */
 @media(max-width:900px){.cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 20px)*.44225)!important}} /* two columns, 20px gap */
 @media(max-width:720px){.cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 12px)*.44225)!important}} /* two columns, 12px gap */
@@ -49,7 +54,7 @@
 <div class="cs-hero-top" style="max-width:calc(52.5% - 20px)">
 <h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Sun Drenched</h1>
 <div class="cs-hero-sub" style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Women’s Swimwear</div>
-<p class="cs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">A swimwear label built around a way of life.</p>
+<p class="cs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px;text-wrap:balance">Bringing a Little Sunshine to Swimwear</p>
 </div>
 <div class="cs-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
 <div class="cs-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
@@ -60,7 +65,7 @@
 <div class="cs-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><video id="sd-hero-phone" class="cs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/sundrenched-media/sd-mobile.jpg?v=af3f7c20725e" aria-label="Mobile scrolling preview of the Sun Drenched prototype"><source src="assets/sundrenched-media/sd-mobile.mp4?v=0b6eb39947d1" type="video/mp4"></video></div></div>
 </div>
 <div class="cs-hero-bottom" style="max-width:calc(52.5% - 20px)">
-<p class="cs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">Brand identity, original product designs, and a website that brings the Sun Drenched world together.</p>
+<p class="cs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:540px;margin:7px 0 32px">Inspired by long days in the sun and a love for everything ocean-related, Sun Drenched puts a fresh spin on women’s swimwear. The concept blends playful designs, coastal influences, and a more thoughtful approach to fashion and sustainability. From the brand identity to the digital storefront, this project explores how personality, purpose, and thoughtful design can come together to create a cohesive brand experience.</p>
 <div class="cs-hero-actions" style="display:flex;gap:14px;align-items:center">
 <a href="https://nicrios.github.io/sundrenched/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#E27661;color:#F3EBDC;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #F3EBDC">Explore the live prototype <span style="font-size:15px">→</span></a>
 </div>
@@ -74,11 +79,12 @@
 <div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">01 — The Overview</div>
 <h2 style="font:400 64px/1.02 'DM Serif Display';margin:0">Project Overview</h2>
 </div>
-<p data-reveal="" style="text-align:center;max-width:760px;margin:0 auto;font:400 16px/1.6 'Space Grotesk';color:#4d463a">[Introduce the swimwear label, the audience it is designed for, and the opportunity to connect original product design with a distinctive online experience.]</p>
+<p data-reveal="" style="text-align:center;max-width:760px;margin:0 auto;font:400 16px/1.6 'Space Grotesk';color:#4d463a">I wanted the Sun Drenched website to feel like a natural place to discover the brand and explore its collection. That meant finding a balance between creating something visually distinctive and making sure the website was practical, intuitive, and easy to shop.</p>
+<p data-reveal="" data-reveal-delay="90" style="text-align:center;max-width:760px;margin:16px auto 0;font:400 16px/1.6 'Space Grotesk';color:#4d463a">Throughout the process, I considered how each page would contribute to the overall experience. I built the direction around three main priorities, each helping shape how the brand comes across, how products are discovered, and how customers move through the shopping experience.</p>
 </section>
 <!-- ROLE GRADIENT CARD + 3 CARDS -->
 <section class="cs-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
-<div style="container-type:inline-size"><div class="cs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#533D37 url('assets/sundrenched-media/sd-trio-bg-v6.webp') center/cover no-repeat">
+<div style="container-type:inline-size"><div class="cs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#533D37 url('assets/sundrenched-media/sd-trio-bg-v9.webp') center/cover no-repeat">
 <div class="cs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
 <div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-1" src="assets/sundrenched-media/sd-overview-mobile-shop.jpg?v=a6ba6f69fe7c" fit="cover" role="img" aria-label="Sun Drenched mobile shop page" placeholder="Sun Drenched mobile shop page" shape="rect"></image-slot></div></div>
 <div class="cs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 28px 56px rgba(55,28,7,.34),0 34px 70px rgba(243,235,220,.24);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-2" src="assets/sundrenched-media/sd-overview-mobile-home.jpg?v=ab50fe7238d9" fit="cover" role="img" aria-label="Sun Drenched mobile homepage" placeholder="Sun Drenched mobile homepage" shape="rect"></image-slot></div></div>
@@ -87,19 +93,19 @@
 </div></div>
 <div class="cs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
 <div data-reveal="" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
-<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Brand identity</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add the creative direction, wordmark exploration, palette, and visual rules that define the brand.]</p>
+<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Brand Presence</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Build a distinctive online identity that feels cohesive, recognizable, and memorable.</p>
 </div>
 <div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M16 20v-1a4 4 0 0 0-8 0v1"></path><circle cx="12" cy="8" r="3.2"></circle></svg></div>
-<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Product design</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Show how original swimwear designs developed, from early sketches to considered shapes, prints, and details.]</p>
+<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Product Focus</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Give the collection room to shine with engaging visuals and organized product displays.</p>
 </div>
 <div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
-<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path d="M4 5v14"></path></svg></div>
-<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Website design</h3>
-<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Explain how the brand translates into an inviting, easy-to-browse shopping experience.]</p>
+<div style="width:46px;height:46px;border-radius:12px;background:#E27661;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Simple Navigation</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Keep the experience straightforward with clear page structures and intuitive navigation.</p>
 </div>
 </div>
 </section>
@@ -108,7 +114,7 @@
 <div data-reveal="" style="text-align:center;max-width:760px;margin:0 auto 56px">
 <div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">02 — Designed for Mobile</div>
 <h2 style="font:400 64px/1 'DM Serif Display';margin:0 0 16px">Mobile First Design</h2>
-<p class="cs-mobile-design-lead" style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Explain how collection discovery, product details, and fit information come together on a smaller screen.]</p>
+<p class="cs-mobile-design-lead" style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">Knowing that most of our community shops straight from their phones, designing the mobile experience wasn’t an afterthought—it was the starting point. I crafted the interface to prioritize smooth, intuitive browsing without the clutter. Whether you are scanning the latest drops or exploring the brand’s story, every touchpoint is optimized for smaller screens to make discovering a new favorite swimsuit effortless.</p>
 </div>
 <div class="cs-mobile-design-grid">
 <div class="cs-mobile-design-phone" data-reveal="">
@@ -158,7 +164,7 @@
 </div>
 </section>
 <!-- PROJECT STORY / GALLERY -->
-<section id="project-story" class="cs-sec-flush cs-sec-tight" style="padding:0 56px 40px;max-width:1280px;margin:0 auto">
+<section id="project-story" class="cs-sec-flush cs-sec-tight" style="padding:0 56px 64px;max-width:1280px;margin:0 auto">
 <div data-reveal="" style="margin-bottom:44px">
 <div class="cs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">The idea behind the experience</div>
 <div style="position:relative">
@@ -176,25 +182,25 @@
 </div>
 </section>
 <!-- SIMPLE PATH -->
-<section style="background:#533D37;padding:110px 56px">
+<section class="sd-path" style="background:#533D37;padding:52px 56px">
 <div style="max-width:1280px;margin:0 auto">
-<h2 data-reveal="" style="font:400 64px/1 'DM Serif Display';color:#FFFFFF;margin:0 0 56px">A simple path, one step at a time.</h2>
+<h2 data-reveal="" style="font:400 64px/1 'DM Serif Display';color:#FFFFFF;margin:0 0 34px">A simple path, one step at a time.</h2>
 <div style="position:relative">
 <div style="position:absolute;inset:-40px;opacity:.18;pointer-events:none"><image-slot fit="cover" id="sd-pattern-bg" placeholder="Original product designs" shape="rect"></image-slot></div>
 <div class="cs-steps" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-<div data-reveal="" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:24px">01</div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Define the feeling</h3>
+<div data-reveal="" style="border-radius:20px;background:#FFFCF7;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:12px">01</div>
+<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Define the feeling</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Document the audience, creative direction, and brand principles.]</p>
 </div>
-<div data-reveal="" data-reveal-delay="100" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:24px">02</div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Design the collection</h3>
+<div data-reveal="" data-reveal-delay="100" style="border-radius:20px;background:#FFFCF7;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:12px">02</div>
+<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Design the collection</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add sketches, product decisions, and the visual system.]</p>
 </div>
-<div data-reveal="" data-reveal-delay="200" style="border-radius:20px;background:#FFFCF7;padding:40px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
-<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:24px">03</div>
-<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 12px">Bring it online</h3>
+<div data-reveal="" data-reveal-delay="200" style="border-radius:20px;background:#FFFCF7;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)">
+<div style="font:700 64px/1 'Space Grotesk';color:#E27661;margin-bottom:12px">03</div>
+<h3 style="font:400 26px/1.05 'DM Serif Display';color:#371C07;margin:0 0 8px">Bring it online</h3>
 <p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">[Add the responsive website, feedback, and the next iteration.]</p>
 </div>
 </div>
