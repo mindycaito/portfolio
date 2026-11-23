@@ -9,7 +9,7 @@ Portable static-site export of the current portfolio prototype.
 - `Wild Hawaii Case Study.dc.html` — Wild Hawaii case study
 - `Salty Babe Shop Case Study.dc.html` — Salty Babe Shop case study
 - `Sun Drenched Case Study.dc.html` — Sun Drenched case-study skeleton
-- `Analyst Inside Case Study.dc.html` — Analyst Inside case-study skeleton
+- `Gostly AI Case Study.dc.html` — Gostly AI case-study skeleton
 - `Portfolio Home Palette B.dc.html` — editable mirror of the current homepage
 - `assets/` — wordmarks, portraits, and local font files
 - `uploads/` — project imagery and video source files
@@ -27,12 +27,12 @@ Then open `http://127.0.0.1:4173/`.
 
 ## New case-study skeletons
 
-The Sun Drenched and Analyst Inside homepage cards link to their case-study pages. Each includes image placeholders, project-specific writing prompts, and an interactive mobile preview of its separate prototype. Their shared layout and preview behavior live in `assets/case-study-skeleton.css` and `assets/case-study-skeleton.js`; image-slot IDs are unique to each project.
+The Sun Drenched and Gostly AI homepage cards link to their case-study pages. Each includes image placeholders, project-specific writing prompts, and an interactive mobile preview of its separate prototype. Their shared layout and preview behavior live in `assets/case-study-skeleton.css` and `assets/case-study-skeleton.js`; image-slot IDs are unique to each project.
 
 | Project | Prototype repository | Public prototype |
 | --- | --- | --- |
 | Sun Drenched | https://github.com/NicRios/sundrenched | https://nicrios.github.io/sundrenched/ |
-| Analyst Inside | https://github.com/NicRios/analyst-inside | https://nicrios.github.io/analyst-inside/ |
+| Gostly AI | https://github.com/NicRios/analyst-inside | https://nicrios.github.io/analyst-inside/ |
 
 The prototypes are starter pages. Replace the prompts and image placeholders with approved project material as each case study develops.
 
