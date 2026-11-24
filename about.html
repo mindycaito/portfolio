@@ -228,6 +228,11 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 .about-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.6cqw,18px)}
 .about-photo{position:relative;margin:0;min-height:0;overflow:hidden;padding:0;border:1.5px solid #371C07;box-shadow:0 10px 24px -12px rgba(55,28,7,.32)}
 .about-photo--feature{grid-column:1/-1;aspect-ratio:50/33}
+/* Desktop: the wide frame is 15% shorter than on tablet/phone. The block still matches the copy's height, so the four frames beneath it take up the difference. */
+@media(min-width:901px){.about-photo--feature{aspect-ratio:1000/561}}
+/* At every size the last two photos swap places (conch before cockatiels); the markup keeps the cockatiels first. */
+.about-photo:nth-child(4){order:2}
+.about-photo:nth-child(5){order:1}
 .about-photo__shot{position:relative;width:100%;height:100%;overflow:hidden;background:#EFE7D6}
 .about-photo__shot image-slot{position:absolute;inset:0;width:100%;height:100%}
 .about-photo__shot image-slot[src]::part(ring){display:none}
@@ -343,18 +348,15 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <div class="about-id"><p>Mindy Caito</p><p>UX/UI Designer</p></div>
 <div class="about-bio">
 <div class="about-bio__copy" data-reveal="">
-<p>Beyond the pixels and the prototypes, I think it matters that you can see the person behind the work. Travel and the outdoors are where most of my ideas start, and that perspective follows me back to the desk &mdash; whether I'm mapping a user experience or heading out on a new adventure.</p>
-<p>I've spent my career in the space between brand and product. That means I'm just as comfortable naming a color palette as I am mapping a checkout flow &mdash; and I've learned that the projects that work best are the ones where those two things were never treated as separate jobs.</p>
-<p>Today I work with founders and small teams on UX/UI, brand identity, and websites that need to do more than look good in a portfolio. I like unglamorous problems, honest feedback, and shipping things that hold up once real people start using them.</p>
-<p>My skillset extends past design, too: I'm a storyteller, a problem-solver, and a relentless optimist. I believe good design can genuinely change how people move through the world, and I'm committed to making that kind of impact on every project I take on.</p>
-<p>When I'm not experimenting with something new, you'll find me soaking up the sunshine with my family, exploring new depths underwater, or working through a stack of books I keep adding to.</p>
+<p>Outside of work, I'm happiest when I'm doing something that lets me explore, learn, or simply enjoy the moment. I love traveling, freediving, and karaoke nights with my family. I'm a curious hobby collector, and someone who is always finding something new to get excited about. I think some of the best inspiration comes from experiencing life outside of your usual routine, and I try to make room for plenty of that.</p>
+<p>I've always been drawn to creative work, especially web design and digital art. I love having an outlet where I can experiment with ideas, play with different styles, and turn a little inspiration into something of my own. That love of creating is a big part of what led me to the job I have now, and it's what keeps the work interesting. I enjoy collaborating with people, getting to know their ideas, and helping them bring those ideas to life through thoughtful design that looks good, feels right, and serves a purpose.</p>
 </div>
 <div class="about-photos" data-reveal="">
-<figure class="about-photo about-photo--feature" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-lookout" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
-<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-conch" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
-<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-dogs" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
-<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-snorkel" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
-<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-sushi" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo about-photo--feature" aria-label="Two people sitting on a lookout above the coastline"><div class="about-photo__shot"><image-slot id="about-photo-lookout" shape="rect" fit="cover" src="assets/about-photo-lookout.jpg" placeholder="Two people sitting on a lookout above the coastline"></image-slot></div></figure>
+<figure class="about-photo" aria-label="A black dog and a golden retriever lying on the grass"><div class="about-photo__shot"><image-slot id="about-photo-small-1" shape="rect" fit="cover" src="assets/about-photo-dogs.jpg" placeholder="A black dog and a golden retriever lying on the grass"></image-slot></div></figure>
+<figure class="about-photo" aria-label="A freediver swimming above a shark in deep blue water"><div class="about-photo__shot"><image-slot id="about-photo-small-2" shape="rect" fit="cover" src="assets/about-photo-freediver.jpg" placeholder="A freediver swimming above a shark in deep blue water"></image-slot></div></figure>
+<figure class="about-photo" aria-label="Two cockatiels perched on a branch in an aviary"><div class="about-photo__shot"><image-slot id="about-photo-small-3" shape="rect" fit="cover" src="assets/about-photo-cockatiels.jpg" placeholder="Two cockatiels perched on a branch in an aviary"></image-slot></div></figure>
+<figure class="about-photo" aria-label="A hand holding a conch shell over clear turquoise water"><div class="about-photo__shot"><image-slot id="about-photo-small-4" shape="rect" fit="cover" src="assets/about-photo-conch.jpg" placeholder="A hand holding a conch shell over clear turquoise water"></image-slot></div></figure>
 </div>
 </div>
 </section>
@@ -364,15 +366,14 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <div class="cv-panel" data-reveal="">
 <h2 class="cv-title">Experience</h2>
 <ul class="cv-list">
-<li class="cv-row"><span class="cv-org">Creative Lab</span><span class="cv-role">// Intern Graphic Designer</span><span class="cv-years">2018-2020</span></li>
-<li class="cv-row"><span class="cv-org">Vivid Design</span><span class="cv-role">// Junior Graphic Designer</span><span class="cv-years">2020-2023</span></li>
-<li class="cv-row"><span class="cv-org">Studio North</span><span class="cv-role">// Senior Graphic Designer</span><span class="cv-years">2023-2025</span></li>
+<li class="cv-row"><span class="cv-org">Gostly AI Startup</span><span class="cv-role">Brand and Content</span><span class="cv-years">2026</span></li>
+<li class="cv-row"><span class="cv-org">Freelance Projects</span><span class="cv-role">Design and Consulting</span><span class="cv-years">2025-Present</span></li>
+<li class="cv-row"><span class="cv-org">Siebert Consulting Group</span><span class="cv-role">Designer</span><span class="cv-years">2024-2025</span></li>
 </ul>
 <h2 class="cv-title">Education</h2>
 <ul class="cv-list">
-<li class="cv-row"><span class="cv-org">Stonebridge School</span><span class="cv-role">// Senior High School</span><span class="cv-years">2008-2011</span></li>
-<li class="cv-row"><span class="cv-org">Wardiere University</span><span class="cv-role">// Bachelor of Graphic Design</span><span class="cv-years">2011-2015</span></li>
-<li class="cv-row"><span class="cv-org">University of Parkside</span><span class="cv-role">// Master of Graphic Design</span><span class="cv-years">2015-2017</span></li>
+<li class="cv-row"><span class="cv-org">University of Utah</span><span class="cv-role">Bachelor's Degree</span><span class="cv-years">Completed 2023</span></li>
+<li class="cv-row"><span class="cv-org">Layton High School</span><span class="cv-role">High School Diploma</span><span class="cv-years">Completed 2019</span></li>
 </ul>
 </div>
 </section>
