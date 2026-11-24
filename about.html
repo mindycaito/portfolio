@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <helmet data-dc-atomics="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;family=Bagel+Fat+One&amp;family=Barlow+Condensed:wght@500;600&amp;family=Bebas+Neue&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;family=Bagel+Fat+One&amp;family=Barlow+Condensed:wght@500;600&amp;family=Bebas+Neue&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <script src="./image-slot.js?v=20261003-crop"></script>
 <style>
 /* ---------------------------------------------------------------------------
@@ -189,24 +189,76 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
    the homepage; these rules add nothing that competes with it.
    ========================================================================== */
 
-/* Restored condensed lettering, with the blue-lilac wash inside the glyphs.
-   The surrounding canvas continues the page's tan background. */
-.about-hero{--lockup-w:min(calc(100vw - 48px),380px);position:relative;background:#F6EEDF;padding-bottom:clamp(30px,4vw,54px)}
-.hero-arch{position:relative;overflow:hidden;border-radius:0 0 100px 100px;background:#F6EEDF}
-.hero-arch>nav a{color:#371C07}
-.hero-stage{position:relative;display:flex;align-items:center;justify-content:flex-start;min-height:clamp(212px,calc(37.44vw - 18px),572px);padding:0 clamp(24px,3.9vw,56px) 0 max(40px,calc((100vw - 1200px)/2))}
-.hero-word{position:relative;top:clamp(18px,2.8vw,36px);z-index:1;flex:none;width:max-content;margin:-.1em 0;padding:.1em 0;color:#8FA4C5;font:400 min(22.9vw,389px)/.75 'Bebas Neue','Arial Narrow',sans-serif;letter-spacing:.035em;word-spacing:.08em;white-space:nowrap;text-align:left;transform:scaleY(1.45);transform-origin:center}
-@supports ((background-clip:text) or (-webkit-background-clip:text)){
-  .hero-word{background:radial-gradient(circle at 16% 8%,#D6CBE4 0%,rgba(207,193,221,.9) 24%,rgba(207,193,221,0) 54%),linear-gradient(165deg,#D0BFDC 0%,#A6ACC9 42%,#8FA4C5 69%,#707B91 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-}
-.bio__title .hl{background:linear-gradient(180deg,transparent 62%,#E8BEF8 62% 91%,transparent 91%);padding:0 3px}
-@media(max-width:720px){
-  .hero-stage{min-height:clamp(184px,calc(41.76vw - 18px),283px);padding-left:40px;padding-right:max(24px,calc((100vw - 380px)/2))}
-  .hero-word{transform:scaleY(1.5)}
+/* ---------------------------------------------------------------------------
+   PAGE GUTTERS. Tablet and phone keep the 40px side margin. From 901px up the
+   margin is 8% of the window (so it keeps growing with the screen), and once
+   the content would pass 1120px wide the margin takes over from there, so the
+   text never runs wider than that. Every section on the page reads the same
+   variable, so the title, bio, lists, skills heading and footer share edges.
+   --------------------------------------------------------------------------- */
+:root{--about-gutter:40px}
+@media(min-width:901px){
+  :root{--about-gutter:max(8vw,calc((100vw - 1120px)/2))}
+  .about-top,.about-cv,#learning>.wrap,#contact .wrap{max-width:none;padding-left:var(--about-gutter);padding-right:var(--about-gutter)}
 }
 
-/* The About page uses the same tan canvas through the mobile footer. */
+/* ---------------------------------------------------------------------------
+   TOP BLOCK. The title, the name row and the bio + photos share one container
+   (.about-top), and every size inside it is measured against that container's
+   width (cqw), so the layout scales as one piece instead of re-flowing.
+   The title is sized by CSS alone so the painted letters run exactly edge to
+   edge: 26.19cqw is 100 / (Anton's ink width of 3.678em + 7 letter gaps of
+   .02em), and the -.0146em nudge cancels the A's left bearing. The first font
+   declaration is the same sum in viewport units, for browsers without cqw.
+   _fitTitle() at the bottom only steps in if Anton fails to load.
+   --------------------------------------------------------------------------- */
+.about-top{container-type:inline-size;padding-top:clamp(28px,4.2cqw,56px);padding-bottom:clamp(56px,8cqw,96px);scroll-margin-top:20px}
+.about-title{position:relative;left:-.0146em;display:block;margin:0;color:#371C07;font:400 calc((100vw - 2*var(--about-gutter))/3.818)/.84 'Anton','Archivo',sans-serif;font:400 26.19cqw/.84 'Anton','Archivo',sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.about-id{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:clamp(18px,3cqw,34px) 0 0;padding-bottom:clamp(14px,1.9cqw,22px);border-bottom:1.5px solid #371C07;color:#371C07;font:800 clamp(13px,2.2cqw,22px)/1 'Archivo',sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.about-id p{margin:0}
+
+/* ---------------------------------------------------------------------------
+   BIO. Copy on the left, photos on the right, the same height. The photo grid
+   stretches to the copy's height: one wide photo on top, four across two rows
+   beneath it. Stacks on mobile.
+   --------------------------------------------------------------------------- */
+.about-bio{display:grid;grid-template-columns:minmax(0,.9066fr) minmax(0,1fr);column-gap:clamp(32px,5.4cqw,64px);align-items:stretch;margin-top:clamp(28px,4.4cqw,52px)}
+.about-bio__copy p{margin:0 0 1.05em;color:rgba(55,28,7,.86);font:400 clamp(15px,1.95cqw,22px)/1.65 'Space Grotesk',sans-serif;letter-spacing:.005em;text-wrap:pretty}
+.about-bio__copy p:last-child{margin-bottom:0}
+.about-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.6cqw,18px)}
+.about-photo{position:relative;margin:0;min-height:0;overflow:hidden;padding:0;border:1.5px solid #371C07;box-shadow:0 10px 24px -12px rgba(55,28,7,.32)}
+.about-photo--feature{grid-column:1/-1;aspect-ratio:50/33}
+.about-photo__shot{position:relative;width:100%;height:100%;overflow:hidden;background:#EFE7D6}
+.about-photo__shot image-slot{position:absolute;inset:0;width:100%;height:100%}
+.about-photo__shot image-slot[src]::part(ring){display:none}
+/* A shared soft print treatment so different snapshots sit together once photos are added. */
+.about-photo__shot image-slot::part(image){filter:brightness(var(--photo-exposure,1.03)) contrast(.94) saturate(var(--photo-saturation,.9)) sepia(.055)}
+/* Tablet and down: the copy runs full width, then the photos beneath it, the
+   wide one on top and the four small ones in a single row. */
 @media(max-width:900px){
+  .about-bio{grid-template-columns:1fr;row-gap:40px;margin-top:30px}
+  .about-bio__copy p{font-size:17px}
+  .about-photos{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}
+  .about-photo--feature{aspect-ratio:200/99}
+  .about-photo:not(.about-photo--feature){aspect-ratio:3/4}
+}
+/* Mobile: the four small photos drop to two rows of two. */
+@media(max-width:720px){
+  .about-top{padding-top:22px}
+  .about-id{font-size:clamp(11px,3.6vw,16px);letter-spacing:.07em}
+  .about-bio{row-gap:36px;margin-top:26px}
+  .about-bio__copy p{font-size:16px;line-height:1.65;margin-bottom:.9em}
+  .about-photos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);aspect-ratio:1/1.98}
+  .about-photo--feature{aspect-ratio:50/33}
+  .about-photo:not(.about-photo--feature){aspect-ratio:auto}
+}
+
+/* The About page uses the same tan canvas through the mobile footer. The shared
+   footer is tall and bottom-aligned so the home page's photo has room; with no
+   photo here that only leaves a blank band, so the footer starts 40px under the
+   skills rail instead (the desktop footer already has 40px of top padding). */
+@media(max-width:900px){
+  #contact{min-height:0!important;justify-content:flex-start!important;padding-top:40px!important}
   #contact .footer-photo{display:none!important}
   #contact :is(.footer-heading,.footer-pages-label,.footer-tagline,.footer-nav-links a,.footer-icon-link){color:#371C07!important;text-shadow:none!important}
   #contact .footer-icon-link{border-color:#371C07!important}
@@ -228,22 +280,6 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 }
 
 /* ---------------------------------------------------------------------------
-   BIO. Long-form personal copy, single column. This ran two-up against a
-   framed portrait until the photos came out; if one goes back in, the column
-   becomes the left half of a grid again.
-   --------------------------------------------------------------------------- */
-/* The bio and the three cards are one section: the copy runs, the board sits
-   beside it, then a single paragraph carries the same voice into the work
-   itself. No heading between them -- on an about page the services read as
-   part of the introduction, not as a separate pitch. */
-.about-body{padding-top:88px;padding-bottom:104px;scroll-margin-top:20px}
-.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(34px,4.6vw,68px);align-items:stretch}
-.bio__title{margin:0 0 24px;font:800 clamp(27px,3vw,40px)/1.1 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
-.bio__copy p{margin:0 0 19px;max-width:560px;color:#5c554a;font:400 16px/1.75 'Space Grotesk',sans-serif}
-.bio__copy p:last-child{margin-bottom:0}
-.bio__copy strong{color:#371C07;font-weight:700}
-
-/* ---------------------------------------------------------------------------
    SKILLS RAIL. One row that drifts slowly and can also be advanced by hand.
    The rail is a real scroll container and everything moves scrollLeft: the
    drift is a slow interval, the buttons are scrollBy, and because the track
@@ -257,40 +293,32 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 .skill-rail::-webkit-scrollbar{display:none}
 .skill-track{display:flex;gap:clamp(15px,1.8vw,24px);width:max-content;will-change:transform}
 .skill-card{flex:none;margin:0;width:clamp(186px,21vw,262px)}
-.skill-card__shot{position:relative;aspect-ratio:4/3;overflow:hidden;background:#EFE7D6;border:1.5px solid #371C07}
-
+.skill-card__shot{position:relative;aspect-ratio:10/9;overflow:hidden;background:#EFE7D6;border:1.5px solid #371C07}
 
 /* ---------------------------------------------------------------------------
-   PHOTO GRID. Two straight columns of square frames. Beside the biography,
-   the grid matches its height; extra editable placeholders complete up to four
-   rows when the text wraps more. On mobile it flows below the copy.
+   EXPERIENCE + EDUCATION. Two lists on the page background, edge to edge with the
+   title above it. Each row is employer / role / years with a hairline under
+   it; on mobile the role drops below.
    --------------------------------------------------------------------------- */
-.bio__board{position:relative}
-.pinboard{--grid-rows:3;--grid-gap:clamp(12px,1.6vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);align-content:space-between;justify-items:center}
-.polaroid{position:relative;margin:0;width:100%;aspect-ratio:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:#FFFCF7;border:1.5px solid #371C07;box-shadow:0 3px 0 rgba(55,28,7,.12);padding:clamp(6px,.75vw,9px)}
-.polaroid[hidden]{display:none}
-.polaroid__shot{position:relative;flex:1;min-height:0;overflow:hidden;background:#EFE7D6;border:1px solid rgba(55,28,7,.3)}
-/* A shared soft, slightly warm print treatment, with exposure balanced per photo. */
-.polaroid__shot image-slot::part(image){filter:brightness(var(--photo-exposure,1.03)) contrast(.94) saturate(var(--photo-saturation,.9)) sepia(.055)}
-.polaroid__shot image-slot[src$="about-polaroid-3672.jpg"]{--photo-exposure:1.06}
-.polaroid__shot image-slot[src$="about-polaroid-9216.jpg"]{--photo-exposure:1.04}
-.polaroid__shot image-slot[src$="about-polaroid-underwater.jpg"]{--photo-exposure:1.1;--photo-saturation:.86}
-.polaroid__shot image-slot[src$="about-polaroid-8164.jpg"]{--photo-exposure:.99;--photo-saturation:.88}
-
-@media(min-width:721px){
-  .bio__board{container-type:size}
-  .pinboard{position:absolute;inset:0}
-  .polaroid{width:min(100%,calc((100cqh - (var(--grid-rows) - 1)*var(--grid-gap))/var(--grid-rows)))}
-}
-
-@media(min-width:721px) and (max-width:1200px){
-  .bio__copy{margin-left:-8px}
-}
-
+.about-cv{container-type:inline-size;padding-bottom:clamp(56px,8cqw,96px)}
+.cv-panel{background:transparent;color:#371C07}
+/* Same type as the Skills section: Archivo 800 caps for the headings, Space Grotesk for the rows. */
+.cv-title{margin:0;font:800 clamp(30px,3.6vw,44px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.cv-list~.cv-title{margin-top:clamp(40px,6cqw,72px)}
+.cv-list{list-style:none;margin:clamp(18px,2.4cqw,28px) 0 0;padding:0}
+.cv-row{display:grid;grid-template-columns:41.6% minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:15px 0;border-bottom:1.5px solid rgba(55,28,7,.22);color:#5c554a;font:400 16px/1.5 'Space Grotesk',sans-serif}
+.cv-org,.cv-years{color:#371C07;font-weight:700}
+.cv-role{font-weight:400}
+.cv-years{text-align:right;white-space:nowrap}
 @media(max-width:720px){
-  .about-body{padding-top:58px;padding-bottom:72px}
-  .bio{grid-template-columns:1fr;gap:34px}
-  .bio__title{max-width:none}
+  .cv-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"org years" "role role";row-gap:2px;padding:13px 0;font-size:15px}
+  .cv-org{grid-area:org}
+  .cv-years{grid-area:years}
+  .cv-role{grid-area:role}
+}
+
+/* Skills rail, mobile sizing */
+@media(max-width:720px){
   .skill-rail{margin-top:28px}
   .skill-card{width:clamp(150px,44vw,190px)}
 }
@@ -299,52 +327,59 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 
 <div style="max-width:100%;margin:0 auto">
 
-<!-- ABOUT ME HERO -->
-<header style="padding:0 0 16px">
-<div class="about-hero">
-<div class="hero-arch">
-
+<!-- NAV -->
+<header>
 <nav style="position:relative;z-index:3;display:flex;align-items:center">
 <div></div>
 <div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#371C07">
 <a href="index.html" style="text-decoration:none">Home</a><a href="index.html#work" style="text-decoration:none">Work</a><a href="about.html" aria-current="page" style="text-decoration:none">About</a><a href="contact.html" style="text-decoration:none">Contact</a>
 </div>
 </nav>
-
-<div class="hero-stage" style="position:relative;z-index:3">
-<h1 class="hero-word">ABOUT ME</h1>
-</div>
-
-</div>
-</div>
 </header>
 
-<!-- BIO: PERSONAL INTRO -->
-<section id="story" class="wrap about-body">
-<div class="bio">
-<div class="bio__copy" data-reveal="">
-<h2 class="bio__title">Hi, I'm Mindy Caito<br>a designer on <span class="hl">Oahu</span></h2>
+<!-- TITLE, NAME ROW, BIO + PHOTOS -->
+<section id="story" class="wrap about-top">
+<h1 class="about-title">ABOUT ME</h1>
+<div class="about-id"><p>Mindy Caito</p><p>UX/UI Designer</p></div>
+<div class="about-bio">
+<div class="about-bio__copy" data-reveal="">
 <p>Beyond the pixels and the prototypes, I think it matters that you can see the person behind the work. Travel and the outdoors are where most of my ideas start, and that perspective follows me back to the desk &mdash; whether I'm mapping a user experience or heading out on a new adventure.</p>
-<p><strong>I've spent my career in the space between brand and product.</strong> That means I'm just as comfortable naming a color palette as I am mapping a checkout flow &mdash; and I've learned that the projects that work best are the ones where those two things were never treated as separate jobs.</p>
+<p>I've spent my career in the space between brand and product. That means I'm just as comfortable naming a color palette as I am mapping a checkout flow &mdash; and I've learned that the projects that work best are the ones where those two things were never treated as separate jobs.</p>
 <p>Today I work with founders and small teams on UX/UI, brand identity, and websites that need to do more than look good in a portfolio. I like unglamorous problems, honest feedback, and shipping things that hold up once real people start using them.</p>
 <p>My skillset extends past design, too: I'm a storyteller, a problem-solver, and a relentless optimist. I believe good design can genuinely change how people move through the world, and I'm committed to making that kind of impact on every project I take on.</p>
 <p>When I'm not experimenting with something new, you'll find me soaking up the sunshine with my family, exploring new depths underwater, or working through a stack of books I keep adding to.</p>
 </div>
-<div class="bio__board" data-reveal="">
-<div class="pinboard">
-<figure class="polaroid" aria-label="A conch shell over clear ocean water"><div class="polaroid__shot"><image-slot id="about-pin-books" shape="rect" fit="cover" src="assets/about-polaroid-3672.jpg" placeholder="A conch shell over clear ocean water"></image-slot></div></figure>
-<figure class="polaroid" aria-label="A coastal lookout"><div class="polaroid__shot"><image-slot id="about-pin-travel" shape="rect" fit="cover" src="assets/about-polaroid-9216.jpg" placeholder="A coastal lookout"></image-slot></div></figure>
-<figure class="polaroid" aria-label="Two dogs on the beach"><div class="polaroid__shot"><image-slot id="about-pin-sun" shape="rect" fit="cover" src="assets/about-polaroid-2731.jpg" placeholder="Two dogs on the beach"></image-slot></div></figure>
-<figure class="polaroid" aria-label="Snorkeling beneath a school of fish"><div class="polaroid__shot"><image-slot id="about-pin-ocean" shape="rect" fit="cover" src="assets/about-polaroid-underwater.jpg" placeholder="Snorkeling beneath a school of fish"></image-slot></div></figure>
-<figure class="polaroid polaroid--placeholder" aria-label="Photo placeholder"><div class="polaroid__shot"><image-slot id="about-pin-placeholder-1" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
-<figure class="polaroid polaroid--last" aria-label="Sushi dinner and wine glasses"><div class="polaroid__shot"><image-slot id="about-pin-home" shape="rect" fit="cover" src="assets/about-polaroid-8164.jpg" placeholder="Sushi dinner and wine glasses"></image-slot></div></figure>
-</div>
+<div class="about-photos" data-reveal="">
+<figure class="about-photo about-photo--feature" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-lookout" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-conch" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-dogs" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-snorkel" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo" aria-label="Photo placeholder"><div class="about-photo__shot"><image-slot id="about-photo-sushi" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
 </div>
 </div>
 </section>
 
+<!-- EXPERIENCE + EDUCATION -->
+<section id="experience" class="wrap about-cv">
+<div class="cv-panel" data-reveal="">
+<h2 class="cv-title">Experience</h2>
+<ul class="cv-list">
+<li class="cv-row"><span class="cv-org">Creative Lab</span><span class="cv-role">// Intern Graphic Designer</span><span class="cv-years">2018-2020</span></li>
+<li class="cv-row"><span class="cv-org">Vivid Design</span><span class="cv-role">// Junior Graphic Designer</span><span class="cv-years">2020-2023</span></li>
+<li class="cv-row"><span class="cv-org">Studio North</span><span class="cv-role">// Senior Graphic Designer</span><span class="cv-years">2023-2025</span></li>
+</ul>
+<h2 class="cv-title">Education</h2>
+<ul class="cv-list">
+<li class="cv-row"><span class="cv-org">Stonebridge School</span><span class="cv-role">// Senior High School</span><span class="cv-years">2008-2011</span></li>
+<li class="cv-row"><span class="cv-org">Wardiere University</span><span class="cv-role">// Bachelor of Graphic Design</span><span class="cv-years">2011-2015</span></li>
+<li class="cv-row"><span class="cv-org">University of Parkside</span><span class="cv-role">// Master of Graphic Design</span><span class="cv-years">2015-2017</span></li>
+</ul>
+</div>
+</section>
+
+
 <!-- SKILLS IN PROGRESS -->
-<section id="learning" style="padding-bottom:104px;scroll-margin-top:20px">
+<section id="learning" style="padding-bottom:0;scroll-margin-top:20px">
 <div class="wrap">
 <p data-reveal="" class="section-eyebrow">In progress</p>
 <h2 data-reveal="" class="section-title">Skills I'm working on</h2>
@@ -437,82 +472,43 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
 class Component extends DCLogic {
   componentDidMount() {
-    setTimeout(() => { this._reveals(); this._fitHeroTitle(); this._fitPhotoGrid(); }, 60);
+    setTimeout(() => { this._reveals(); this._fitTitle(); }, 60);
   }
-  _fitPhotoGrid() {
-    const board = document.querySelector('.bio__board');
-    const grid = document.querySelector('.pinboard');
-    if (!board || !grid) return;
-    const placeholder = grid.querySelector('.polaroid--placeholder');
-    const last = grid.querySelector('.polaroid--last');
+  /* Safety net for the ABOUT ME title. With Anton loaded the CSS size is already
+     exact (see the TOP BLOCK note), so this leaves it alone. If Anton did not
+     load, the stand-in font has different proportions and would overrun the
+     page, so the title is resized from its real rendered width instead. It
+     reads the width from the page itself (no canvas measuring), so it cannot
+     disagree with what is actually painted. */
+  _fitTitle() {
+    const ANTON_ADVANCE = 3.871; // width of "ABOUT ME" in Anton, in em, including the tracking
     const fit = () => {
-      const gap = parseFloat(getComputedStyle(grid).columnGap);
-      const tileWidth = (board.clientWidth - gap) / 2;
-      // Follow the biography's wrapping, but keep the board to eight photos.
-      let rows = window.matchMedia('(min-width:721px)').matches
-        ? Math.min(4, Math.max(3, Math.round((board.clientHeight + gap) / (tileWidth + gap))))
-        : 3;
-      const placeholders = Array.from(grid.querySelectorAll('.polaroid--placeholder'));
-      // Keep existing editable slots mounted so previously saved photos remain
-      // available, even when the eight-photo limit keeps a slot hidden.
-      while (placeholders.length < Math.max(11, rows * 2 - 5)) {
-        const card = placeholder.cloneNode(true);
-        card.querySelector('image-slot').id = `about-pin-placeholder-${placeholders.length + 1}`;
-        grid.insertBefore(card, last);
-        placeholders.push(card);
-      }
-      const filled = placeholders.filter(card => card.querySelector('image-slot').hasAttribute('data-filled'));
-      rows = Math.min(4, Math.max(rows, Math.ceil((5 + filled.length) / 2)));
-      const visibleFilled = filled.slice(0, rows * 2 - 5);
-      let emptyNeeded = rows * 2 - 5 - visibleFilled.length;
-      placeholders.forEach(card => {
-        const hidden = filled.includes(card) ? !visibleFilled.includes(card) : emptyNeeded-- <= 0;
-        if (card.hidden !== hidden) card.hidden = hidden;
-      });
-      grid.style.setProperty('--grid-rows', rows);
-    };
-    fit();
-    this._photoGridObserver = new ResizeObserver(fit);
-    this._photoGridObserver.observe(board);
-    this._photoContentObserver = new MutationObserver(changes => {
-      if (changes.some(change => change.oldValue !== change.target.getAttribute('data-filled'))) fit();
-    });
-    this._photoContentObserver.observe(grid, {subtree:true,attributes:true,attributeFilter:['data-filled'],attributeOldValue:true});
-  }
-  _fitHeroTitle() {
-    const fit = () => {
-      const title = document.querySelector('.hero-word');
-      const stage = document.querySelector('.hero-stage');
-      const bio = document.querySelector('.bio__title');
-      const nav = document.querySelector('.hero-arch nav a:last-child');
-      if (!title || !stage || !bio || !nav) return;
-      const left = bio.getBoundingClientRect().left;
-      const right = nav.getBoundingClientRect().right;
-      const stageBox = stage.getBoundingClientRect();
-      const available = right - left;
-      if (available <= 0) return;
-      stage.style.paddingLeft = `${left - stageBox.left}px`;
-      stage.style.paddingRight = `${stageBox.right - right}px`;
+      const title = document.querySelector('.about-title');
+      const box = document.querySelector('.about-top');
+      if (!title || !box) return;
       const style = getComputedStyle(title);
       const size = parseFloat(style.fontSize);
-      const context = document.createElement('canvas').getContext('2d');
-      // Optical glyph bounds omit the font's side bearings and trailing
-      // tracking, so the painted A and E meet the requested content edges.
-      const measure = fontSize => {
-        context.font = `${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
-        context.letterSpacing = `${parseFloat(style.letterSpacing) * fontSize / size}px`;
-        context.wordSpacing = `${parseFloat(style.wordSpacing) * fontSize / size}px`;
-        return context.measureText(title.textContent);
-      };
-      const bounds = measure(size);
-      const inkWidth = bounds.actualBoundingBoxLeft + bounds.actualBoundingBoxRight;
-      if (inkWidth <= 0) return;
-      const fittedSize = size * available / inkWidth;
-      title.style.fontSize = `${fittedSize}px`;
-      title.style.left = `${measure(fittedSize).actualBoundingBoxLeft}px`;
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      const width = range.getBoundingClientRect().width;
+      if (!width || !size) return;
+      if (Math.abs(width / size - ANTON_ADVANCE) < 0.05) {
+        title.style.fontSize = '';
+        title.style.left = '';
+        return;
+      }
+      const boxStyle = getComputedStyle(box);
+      const available = box.clientWidth - parseFloat(boxStyle.paddingLeft) - parseFloat(boxStyle.paddingRight);
+      if (available <= 0) return;
+      const tracking = parseFloat(style.letterSpacing) || 0;
+      title.style.fontSize = `${size * available / (width - tracking)}px`;
+      title.style.left = '0px';
     };
     fit();
-    if (document.fonts) document.fonts.ready.then(fit);
+    if (document.fonts) {
+      document.fonts.load("400 100px Anton").then(fit, fit);
+      document.fonts.ready.then(fit);
+    }
     window.addEventListener('resize', fit, { passive: true });
   }
   _reveals() {
