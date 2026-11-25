@@ -1,0 +1,214 @@
+.ga-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 104px) 56px;
+}
+
+.ga-section--flush {
+  padding-top: 0;
+}
+
+.ga-section-copy {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.ga-section-copy h2 {
+  margin: 0 0 18px;
+}
+
+.ga-section p,
+.ga-section figcaption,
+.ga-section li {
+  font: 400 16px/1.65 "Space Grotesk", sans-serif;
+  color: #4d463a;
+}
+
+.ga-section p {
+  margin: 0;
+}
+
+.ga-section .ga-project-scope {
+  margin-top: 16px;
+}
+
+.ga-project-scope strong {
+  margin-right: 6px;
+}
+
+.ga-section h3 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 2.7vw, 32px);
+  line-height: 1;
+}
+
+.ga-section figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.ga-section figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0d19;
+  border-radius: 16px;
+}
+
+.ga-section figcaption {
+  margin: 14px 0 0;
+}
+
+.ga-screen-spread {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 3vw, 44px);
+  padding: clamp(18px, 5vw, 60px);
+  margin-bottom: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #d7dfed, #e1d5ef 55%, #b7c8e7);
+}
+
+.ga-screen-spread img {
+  display: block;
+  min-width: 0;
+  width: min(30%, 204px);
+  height: auto;
+  border: clamp(2px, .58vw, 8px) solid #252632;
+  border-radius: clamp(8px, 2.1vw, 26px);
+  box-shadow: 0 10px 20px rgb(22 19 33 / .16);
+}
+
+.ga-cards,
+.ga-route,
+.ga-demo-grid,
+.ga-system-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.ga-cards > div,
+.ga-outcome > div {
+  padding: clamp(22px, 3vw, 36px);
+  background: #fffcf7;
+  border-radius: 18px;
+}
+
+.ga-band {
+  max-width: none;
+  background: #eee5db;
+}
+
+.ga-route {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 980px;
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+}
+
+.ga-route li {
+  border-top: 2px solid #95abd9;
+  padding-top: 12px;
+}
+
+.ga-route strong {
+  display: block;
+}
+
+.ga-demo-grid,
+.ga-system-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ga-system-grid {
+  align-items: center;
+}
+
+.ga-mark-card {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: 230px;
+  aspect-ratio: 16/10;
+  border-radius: 18px;
+  color: #fcfbff;
+  font: 700 clamp(25px, 4vw, 50px)/1.1 "Space Grotesk", sans-serif;
+  background:
+    linear-gradient(rgb(153 161 222 / .09) 1px, transparent 1px) center / 30px 30px,
+    linear-gradient(90deg, rgb(153 161 222 / .09) 1px, transparent 1px) center / 30px 30px,
+    radial-gradient(ellipse, #08090d 26%, #212044);
+}
+
+.ga-ghost {
+  display: block;
+  width: clamp(108px, 16vw, 190px);
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url("gostly-logo-white.png") center / 150% no-repeat luminance;
+}
+
+.ga-outcome {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.ga-text-link,
+.ga-primary-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font: 700 15px/1.4 "Space Grotesk", sans-serif;
+  text-underline-offset: 4px;
+}
+
+.ga-section > .ga-text-link {
+  padding: 12px 0;
+  margin-top: 18px;
+}
+
+.ga-primary-link {
+  padding: 15px 23px;
+  color: #371c07;
+  background: #95abd9;
+  border: 1px solid #371c07;
+  border-radius: 40px;
+  text-decoration: none;
+}
+
+.ga-primary-link:hover {
+  background: #b7c8e7;
+}
+
+.ga-cta {
+  padding: clamp(66px, 10vw, 128px) 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at bottom, #e8bef8, transparent 75%), #f6eedf;
+}
+
+.ga-cta h2 {
+  margin: 0 0 24px;
+}
+
+.ga-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 24px;
+}
+
+@media (max-width: 720px) {
+  .ga-route,
+  .ga-demo-grid,
+  .ga-system-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ga-section-copy {
+    margin-bottom: 28px;
+  }
+}
