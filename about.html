@@ -225,37 +225,37 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 .about-bio{display:grid;grid-template-columns:minmax(0,.9066fr) minmax(0,1fr);column-gap:clamp(32px,5.4cqw,64px);align-items:stretch;margin-top:clamp(28px,4.4cqw,52px)}
 .about-bio__copy p{margin:0 0 1.05em;color:rgba(55,28,7,.86);font:400 clamp(15px,1.95cqw,22px)/1.65 'Space Grotesk',sans-serif;letter-spacing:.005em;text-wrap:pretty}
 .about-bio__copy p:last-child{margin-bottom:0}
-.about-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.6cqw,18px)}
+.about-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6cqw,18px)}
 .about-photo{position:relative;margin:0;min-height:0;overflow:hidden;padding:0;border:1.5px solid #371C07;box-shadow:0 10px 24px -12px rgba(55,28,7,.32)}
-.about-photo--feature{grid-column:1/-1;aspect-ratio:50/33}
-/* Desktop: the wide frame is 15% shorter than on tablet/phone. The block still matches the copy's height, so the four frames beneath it take up the difference. */
-@media(min-width:901px){.about-photo--feature{aspect-ratio:1000/561}}
-/* At every size the last two photos swap places (conch before cockatiels); the markup keeps the cockatiels first. */
-.about-photo:nth-child(4){order:2}
-.about-photo:nth-child(5){order:1}
+/* Four portrait frames, no wide ones. Each spans two of four columns, so they make a 2 x 2 block (desktop and phone); on desktop the block stretches to the height of the copy. Tablet puts all four in a row. */
+.about-photo{grid-column:span 2}
+/* Desktop only: the copy is set a little smaller (about 20px at full width, down from about 22px), which also makes the whole row shorter, since the photo block stretches to the copy's height. Tablet and phone keep their own sizes. */
+@media(min-width:901px){
+  .about-bio__copy p{font-size:clamp(14px,1.78cqw,20px)}
+}
 .about-photo__shot{position:relative;width:100%;height:100%;overflow:hidden;background:#EFE7D6}
 .about-photo__shot image-slot{position:absolute;inset:0;width:100%;height:100%}
-.about-photo__shot image-slot[src]::part(ring){display:none}
+.about-photo__shot image-slot[src]::part(ring),.skill-card__shot image-slot[src]::part(ring){display:none}
 /* A shared soft print treatment so different snapshots sit together once photos are added. */
 .about-photo__shot image-slot::part(image){filter:brightness(var(--photo-exposure,1.03)) contrast(.94) saturate(var(--photo-saturation,.9)) sepia(.055)}
-/* Tablet and down: the copy runs full width, then the photos beneath it, the
-   wide one on top and the four small ones in a single row. */
+/* Tablet and down: the copy runs full width, then the four photos beneath it. */
 @media(max-width:900px){
   .about-bio{grid-template-columns:1fr;row-gap:40px;margin-top:30px}
   .about-bio__copy p{font-size:17px}
-  .about-photos{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}
-  .about-photo--feature{aspect-ratio:200/99}
-  .about-photo:not(.about-photo--feature){aspect-ratio:3/4}
+  .about-photos{grid-template-rows:auto}
+  .about-photo{aspect-ratio:3/4}
 }
-/* Mobile: the four small photos drop to two rows of two. */
+/* Tablet only: the four photos sit in a single row. */
+@media(min-width:721px) and (max-width:900px){
+  .about-photos{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .about-photo{grid-column:auto}
+}
+/* Mobile: the four photos make two rows of two. */
 @media(max-width:720px){
   .about-top{padding-top:22px}
   .about-id{font-size:clamp(11px,3.6vw,16px);letter-spacing:.07em}
   .about-bio{row-gap:36px;margin-top:26px}
   .about-bio__copy p{font-size:16px;line-height:1.65;margin-bottom:.9em}
-  .about-photos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);aspect-ratio:1/1.98}
-  .about-photo--feature{aspect-ratio:50/33}
-  .about-photo:not(.about-photo--feature){aspect-ratio:auto}
 }
 
 /* The About page uses the same tan canvas through the mobile footer. The shared
@@ -297,7 +297,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 .skill-rail{margin-top:40px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 .skill-rail::-webkit-scrollbar{display:none}
 .skill-track{display:flex;gap:clamp(15px,1.8vw,24px);width:max-content;will-change:transform}
-.skill-card{flex:none;margin:0;width:clamp(186px,21vw,262px)}
+.skill-card{flex:none;margin:0;width:clamp(214px,24.15vw,301px)}
 .skill-card__shot{position:relative;aspect-ratio:10/9;overflow:hidden;background:#EFE7D6;border:1.5px solid #371C07}
 
 /* ---------------------------------------------------------------------------
@@ -311,21 +311,17 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 .cv-title{margin:0;font:800 clamp(30px,3.6vw,44px)/1.06 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
 .cv-list~.cv-title{margin-top:clamp(40px,6cqw,72px)}
 .cv-list{list-style:none;margin:clamp(18px,2.4cqw,28px) 0 0;padding:0}
-.cv-row{display:grid;grid-template-columns:41.6% minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:15px 0;border-bottom:1.5px solid rgba(55,28,7,.22);color:#5c554a;font:400 16px/1.5 'Space Grotesk',sans-serif}
+.cv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:15px 0;border-bottom:1.5px solid rgba(55,28,7,.22);color:#5c554a;font:400 16px/1.5 'Space Grotesk',sans-serif}
 .cv-org,.cv-years{color:#371C07;font-weight:700}
-.cv-role{font-weight:400}
 .cv-years{text-align:right;white-space:nowrap}
 @media(max-width:720px){
-  .cv-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"org years" "role role";row-gap:2px;padding:13px 0;font-size:15px}
-  .cv-org{grid-area:org}
-  .cv-years{grid-area:years}
-  .cv-role{grid-area:role}
+  .cv-row{padding:13px 0;font-size:15px}
 }
 
 /* Skills rail, mobile sizing */
 @media(max-width:720px){
   .skill-rail{margin-top:28px}
-  .skill-card{width:clamp(150px,44vw,190px)}
+  .skill-card{width:clamp(172.5px,50.6vw,218.5px)}
 }
 </style>
 </helmet>
@@ -352,11 +348,10 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <p>I've always been drawn to creative work, especially web design and digital art. I love having an outlet where I can experiment with ideas, play with different styles, and turn a little inspiration into something of my own. That love of creating is a big part of what led me to the job I have now, and it's what keeps the work interesting. I enjoy collaborating with people, getting to know their ideas, and helping them bring those ideas to life through thoughtful design that looks good, feels right, and serves a purpose.</p>
 </div>
 <div class="about-photos" data-reveal="">
-<figure class="about-photo about-photo--feature" aria-label="Two people sitting on a lookout above the coastline"><div class="about-photo__shot"><image-slot id="about-photo-lookout" shape="rect" fit="cover" src="assets/about-photo-lookout.jpg" placeholder="Two people sitting on a lookout above the coastline"></image-slot></div></figure>
-<figure class="about-photo" aria-label="A black dog and a golden retriever lying on the grass"><div class="about-photo__shot"><image-slot id="about-photo-small-1" shape="rect" fit="cover" src="assets/about-photo-dogs.jpg" placeholder="A black dog and a golden retriever lying on the grass"></image-slot></div></figure>
-<figure class="about-photo" aria-label="A freediver swimming above a shark in deep blue water"><div class="about-photo__shot"><image-slot id="about-photo-small-2" shape="rect" fit="cover" src="assets/about-photo-freediver.jpg" placeholder="A freediver swimming above a shark in deep blue water"></image-slot></div></figure>
-<figure class="about-photo" aria-label="Two cockatiels perched on a branch in an aviary"><div class="about-photo__shot"><image-slot id="about-photo-small-3" shape="rect" fit="cover" src="assets/about-photo-cockatiels.jpg" placeholder="Two cockatiels perched on a branch in an aviary"></image-slot></div></figure>
-<figure class="about-photo" aria-label="A hand holding a conch shell over clear turquoise water"><div class="about-photo__shot"><image-slot id="about-photo-small-4" shape="rect" fit="cover" src="assets/about-photo-conch.jpg" placeholder="A hand holding a conch shell over clear turquoise water"></image-slot></div></figure>
+<figure class="about-photo"><div class="about-photo__shot"><image-slot id="about-photo-small-1" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo"><div class="about-photo__shot"><image-slot id="about-photo-small-2" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo"><div class="about-photo__shot"><image-slot id="about-photo-small-3" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
+<figure class="about-photo"><div class="about-photo__shot"><image-slot id="about-photo-small-4" shape="rect" fit="cover" placeholder="Add a photo"></image-slot></div></figure>
 </div>
 </div>
 </section>
@@ -366,14 +361,14 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <div class="cv-panel" data-reveal="">
 <h2 class="cv-title">Experience</h2>
 <ul class="cv-list">
-<li class="cv-row"><span class="cv-org">Gostly AI Startup</span><span class="cv-role">Brand and Content</span><span class="cv-years">2026</span></li>
-<li class="cv-row"><span class="cv-org">Freelance Projects</span><span class="cv-role">Design and Consulting</span><span class="cv-years">2025-Present</span></li>
-<li class="cv-row"><span class="cv-org">Siebert Consulting Group</span><span class="cv-role">Designer</span><span class="cv-years">2024-2025</span></li>
+<li class="cv-row"><span class="cv-org">Gostly AI Startup</span><span class="cv-years">2025 - 2026</span></li>
+<li class="cv-row"><span class="cv-org">Siebert Consulting Group</span><span class="cv-years">2024 - 2025</span></li>
+<li class="cv-row"><span class="cv-org">Freelance UX/UI Designer</span><span class="cv-years">2023 - Present</span></li>
 </ul>
 <h2 class="cv-title">Education</h2>
 <ul class="cv-list">
-<li class="cv-row"><span class="cv-org">University of Utah</span><span class="cv-role">Bachelor's Degree</span><span class="cv-years">Completed 2023</span></li>
-<li class="cv-row"><span class="cv-org">Layton High School</span><span class="cv-role">High School Diploma</span><span class="cv-years">Completed 2019</span></li>
+<li class="cv-row"><span class="cv-org">University of Utah</span><span class="cv-years">Completed 2023</span></li>
+<li class="cv-row"><span class="cv-org">Layton High School</span><span class="cv-years">Completed 2019</span></li>
 </ul>
 </div>
 </section>
@@ -384,30 +379,54 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <div class="wrap">
 <p data-reveal="" class="section-eyebrow">In progress</p>
 <h2 data-reveal="" class="section-title">Skills I'm working on</h2>
-<p data-reveal="" class="section-lead">The list I'm actively chipping away at &mdash; some of it for client work, some of it because I got curious and couldn't leave it alone.</p>
+<p data-reveal="" class="section-lead">A closer look at the smaller projects and creative pursuits that keep me growing, experimenting, and expanding my skillset.</p>
 </div>
 <div class="skill-rail fullbleed" aria-label="Skills I am currently learning">
 <div class="skill-track">
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-motion" shape="rect" fit="cover" placeholder="Motion Design"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-spatial" shape="rect" fit="cover" placeholder="3D &amp; Spatial"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-illustration" shape="rect" fit="cover" placeholder="Illustration"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-writing" shape="rect" fit="cover" placeholder="Editorial Writing"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-photo" shape="rect" fit="cover" placeholder="Photography"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-systems" shape="rect" fit="cover" placeholder="Design Systems At Scale"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-code" shape="rect" fit="cover" placeholder="Prototyping In Code"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-a11y" shape="rect" fit="cover" placeholder="Accessibility"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-video" shape="rect" fit="cover" placeholder="Art Direction For Video"></image-slot></div></div>
-<div class="skill-card"><div class="skill-card__shot"><image-slot id="about-skill-service" shape="rect" fit="cover" placeholder="Service Design"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-motion-b" shape="rect" fit="cover" placeholder="Motion Design"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-spatial-b" shape="rect" fit="cover" placeholder="3D &amp; Spatial"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-illustration-b" shape="rect" fit="cover" placeholder="Illustration"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-writing-b" shape="rect" fit="cover" placeholder="Editorial Writing"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-photo-b" shape="rect" fit="cover" placeholder="Photography"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-systems-b" shape="rect" fit="cover" placeholder="Design Systems At Scale"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-code-b" shape="rect" fit="cover" placeholder="Prototyping In Code"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-a11y-b" shape="rect" fit="cover" placeholder="Accessibility"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-video-b" shape="rect" fit="cover" placeholder="Art Direction For Video"></image-slot></div></div>
-<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-service-b" shape="rect" fit="cover" placeholder="Service Design"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Helios Astrological Insights title with the app shown on two phones"><image-slot id="about-skill-helios-intro" shape="rect" fit="cover" src="assets/about-skill-helios-intro.webp" placeholder="Helios Astrological Insights title with the app shown on two phones"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Helios Astrological Insights ad with moon cards and a color palette"><image-slot id="about-skill-helios" shape="rect" fit="cover" src="assets/about-skill-helios.webp" placeholder="Helios Astrological Insights ad with moon cards and a color palette"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Helios app screens: log in, current sky, daily reading and planet detail"><image-slot id="about-skill-helios-screens" shape="rect" fit="cover" src="assets/about-skill-helios-screens.webp" placeholder="Helios app screens: log in, current sky, daily reading and planet detail"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Analyst Inside website shown on a desktop monitor"><image-slot id="about-skill-analyst-imac" shape="rect" fit="cover" src="assets/about-skill-analyst-imac.webp" placeholder="Analyst Inside website shown on a desktop monitor"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Analyst Inside two-page product flyer"><image-slot id="about-skill-analyst-flyer" shape="rect" fit="cover" src="assets/about-skill-analyst-flyer.webp" placeholder="Analyst Inside two-page product flyer"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Bright Buoy packaging box held in two hands"><image-slot id="about-skill-buoy-box" shape="rect" fit="cover" src="assets/about-skill-buoy-box.webp" placeholder="Bright Buoy packaging box held in two hands"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Bright Buoy postage-stamp style social graphic"><image-slot id="about-skill-buoy-stamp" shape="rect" fit="cover" src="assets/about-skill-buoy-stamp.webp" placeholder="Bright Buoy postage-stamp style social graphic"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Bright Buoy print ad: Made by divers for divers"><image-slot id="about-skill-buoy-ad" shape="rect" fit="cover" src="assets/about-skill-buoy-ad.webp" placeholder="Bright Buoy print ad: Made by divers for divers"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Bright Buoy checkerboard paper bag"><image-slot id="about-skill-buoy-bag" shape="rect" fit="cover" src="assets/about-skill-buoy-bag.webp" placeholder="Bright Buoy checkerboard paper bag"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Spill the Beans Coffee badge logo on a bean pattern"><image-slot id="about-skill-beans-logo" shape="rect" fit="cover" src="assets/about-skill-beans-logo.webp" placeholder="Spill the Beans Coffee badge logo on a bean pattern"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Spill the Beans Coffee color palette and typography"><image-slot id="about-skill-beans-brand" shape="rect" fit="cover" src="assets/about-skill-beans-brand.webp" placeholder="Spill the Beans Coffee color palette and typography"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Spill the Beans Coffee branded cups"><image-slot id="about-skill-beans-cups" shape="rect" fit="cover" src="assets/about-skill-beans-cups.webp" placeholder="Spill the Beans Coffee branded cups"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="The Caito Home website hero"><image-slot id="about-skill-caito-home" shape="rect" fit="cover" src="assets/about-skill-caito-home.webp" placeholder="The Caito Home website hero"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Caito’s Corner website contact section"><image-slot id="about-skill-caito-farm" shape="rect" fit="cover" src="assets/about-skill-caito-farm.webp" placeholder="Caito’s Corner website contact section"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Engagement party invitation, front and back"><image-slot id="about-skill-invite" shape="rect" fit="cover" src="assets/about-skill-invite.webp" placeholder="Engagement party invitation, front and back"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="AgriCap Group social posts: Growth in Agriculture and Farming Services"><image-slot id="about-skill-agricap-social" shape="rect" fit="cover" src="assets/about-skill-agricap-social.webp" placeholder="AgriCap Group social posts: Growth in Agriculture and Farming Services"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="AgriCap Group flyer and business cards"><image-slot id="about-skill-agricap-print" shape="rect" fit="cover" src="assets/about-skill-agricap-print.webp" placeholder="AgriCap Group flyer and business cards"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="The LAMA Review spring edition magazine cover"><image-slot id="about-skill-lama-review" shape="rect" fit="cover" src="assets/about-skill-lama-review.webp" placeholder="The LAMA Review spring edition magazine cover"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="LAMA membership brochure"><image-slot id="about-skill-lama-brochure" shape="rect" fit="cover" src="assets/about-skill-lama-brochure.webp" placeholder="LAMA membership brochure"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="Laboratory Animal Management Association website on a laptop"><image-slot id="about-skill-lama-site" shape="rect" fit="cover" src="assets/about-skill-lama-site.webp" placeholder="Laboratory Animal Management Association website on a laptop"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="CARE Club app screens: reset password, welcome, profile menu and vehicle information"><image-slot id="about-skill-care-club-1" shape="rect" fit="cover" src="assets/about-skill-care-club-1.webp" placeholder="CARE Club app screens: reset password, welcome, profile menu and vehicle information"></image-slot></div></div>
+<div class="skill-card"><div class="skill-card__shot" role="img" aria-label="CARE Club app screens: add vehicle, vehicle profile, CARE request and repair request"><image-slot id="about-skill-care-club-2" shape="rect" fit="cover" src="assets/about-skill-care-club-2.webp" placeholder="CARE Club app screens: add vehicle, vehicle profile, CARE request and repair request"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-helios-intro-b" shape="rect" fit="cover" src="assets/about-skill-helios-intro.webp" placeholder="Helios Astrological Insights title with the app shown on two phones"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-helios-b" shape="rect" fit="cover" src="assets/about-skill-helios.webp" placeholder="Helios Astrological Insights ad with moon cards and a color palette"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-helios-screens-b" shape="rect" fit="cover" src="assets/about-skill-helios-screens.webp" placeholder="Helios app screens: log in, current sky, daily reading and planet detail"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-analyst-imac-b" shape="rect" fit="cover" src="assets/about-skill-analyst-imac.webp" placeholder="Analyst Inside website shown on a desktop monitor"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-analyst-flyer-b" shape="rect" fit="cover" src="assets/about-skill-analyst-flyer.webp" placeholder="Analyst Inside two-page product flyer"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-buoy-box-b" shape="rect" fit="cover" src="assets/about-skill-buoy-box.webp" placeholder="Bright Buoy packaging box held in two hands"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-buoy-stamp-b" shape="rect" fit="cover" src="assets/about-skill-buoy-stamp.webp" placeholder="Bright Buoy postage-stamp style social graphic"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-buoy-ad-b" shape="rect" fit="cover" src="assets/about-skill-buoy-ad.webp" placeholder="Bright Buoy print ad: Made by divers for divers"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-buoy-bag-b" shape="rect" fit="cover" src="assets/about-skill-buoy-bag.webp" placeholder="Bright Buoy checkerboard paper bag"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-beans-logo-b" shape="rect" fit="cover" src="assets/about-skill-beans-logo.webp" placeholder="Spill the Beans Coffee badge logo on a bean pattern"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-beans-brand-b" shape="rect" fit="cover" src="assets/about-skill-beans-brand.webp" placeholder="Spill the Beans Coffee color palette and typography"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-beans-cups-b" shape="rect" fit="cover" src="assets/about-skill-beans-cups.webp" placeholder="Spill the Beans Coffee branded cups"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-caito-home-b" shape="rect" fit="cover" src="assets/about-skill-caito-home.webp" placeholder="The Caito Home website hero"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-caito-farm-b" shape="rect" fit="cover" src="assets/about-skill-caito-farm.webp" placeholder="Caito’s Corner website contact section"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-invite-b" shape="rect" fit="cover" src="assets/about-skill-invite.webp" placeholder="Engagement party invitation, front and back"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-agricap-social-b" shape="rect" fit="cover" src="assets/about-skill-agricap-social.webp" placeholder="AgriCap Group social posts: Growth in Agriculture and Farming Services"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-agricap-print-b" shape="rect" fit="cover" src="assets/about-skill-agricap-print.webp" placeholder="AgriCap Group flyer and business cards"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-lama-review-b" shape="rect" fit="cover" src="assets/about-skill-lama-review.webp" placeholder="The LAMA Review spring edition magazine cover"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-lama-brochure-b" shape="rect" fit="cover" src="assets/about-skill-lama-brochure.webp" placeholder="LAMA membership brochure"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-lama-site-b" shape="rect" fit="cover" src="assets/about-skill-lama-site.webp" placeholder="Laboratory Animal Management Association website on a laptop"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-care-club-1-b" shape="rect" fit="cover" src="assets/about-skill-care-club-1.webp" placeholder="CARE Club app screens: reset password, welcome, profile menu and vehicle information"></image-slot></div></div>
+<div class="skill-card" aria-hidden="true"><div class="skill-card__shot"><image-slot id="about-skill-care-club-2-b" shape="rect" fit="cover" src="assets/about-skill-care-club-2.webp" placeholder="CARE Club app screens: add vehicle, vehicle profile, CARE request and repair request"></image-slot></div></div>
 </div>
 </div>
 </section>
@@ -450,8 +469,8 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
     if (!r) return;
     if (!paused && !still) {
       // Sub-pixel writes to scrollLeft get rounded away, so the drift is
-      // carried and spent a whole pixel at a time. ~25px a second.
-      carry += 0.4;
+      // carried and spent a whole pixel at a time. ~34px a second.
+      carry += 0.55;
       var whole = carry | 0;
       if (whole) { r.scrollLeft += whole; carry -= whole; }
     }
