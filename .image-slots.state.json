@@ -38,5 +38,25 @@
     "s": 1,
     "x": 0,
     "y": -12
+  },
+  "about-photo-small-1": {
+    "s": 1,
+    "x": 2,
+    "y": 0
+  },
+  "about-photo-small-2": {
+    "s": 1,
+    "x": -5,
+    "y": 0
+  },
+  "about-photo-small-4": {
+    "s": 1,
+    "x": -5,
+    "y": 0
+  },
+  "about-photo-small-3": {
+    "s": 1,
+    "x": 3,
+    "y": 0
   }
 }
