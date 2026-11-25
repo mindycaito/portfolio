@@ -132,6 +132,12 @@ image-slot{display:block;width:100%;height:100%}
   .about-editorial__portrait image-slot{position:absolute;inset:0;min-height:0}
 }
 @media(min-width:1100px){.statement-break-2{display:none}}
+/* Tablet only (721-900px): the statement heading is two lines, like desktop, and its first line runs the full width of the two-column copy beneath it. It is sized from the section's own width (cqw), not the window's, so a scrollbar can't push the last word onto a third line. 6.1cqw is 100 / 16.4: the line "I CREATE DIGITAL EXPERIENCES" measures 16.31em in Archivo 800 at -.02em tracking. Phone and desktop keep their own treatment, which already matches the copy's width. */
+@media(min-width:721px) and (max-width:900px){
+  .statement-break-1,.statement-break-2{display:none}
+  .statement-section{container-type:inline-size}
+  .statement-heading{font-size:calc((100vw - 80px)/16.4)!important;font-size:6.1cqw!important}
+}
 @media(min-width:901px){footer{padding:40px 0 20px!important}.footer-heading{font-size:clamp(28px,3.6vw,42px)!important;margin-bottom:12px!important}.footer-tagline{margin-top:12px!important}.footer-nav-links{font-size:16px!important;gap:9px!important}}
 @media(min-width:901px){.about-editorial__link{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important;text-transform:uppercase!important;font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important}}
 @media(min-width:721px){.hero-blob-yellow{display:none!important}}
