@@ -34,10 +34,11 @@
 .cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 60px)*.22112)!important} /* four columns, 20px gaps */
 @media(max-width:900px){.cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 20px)*.44225)!important}} /* two columns, 20px gap */
 @media(max-width:720px){.cs-case-study .cs-gallery{grid-auto-rows:calc((100cqw - 12px)*.44225)!important}} /* two columns, 12px gap */
-#sd-pattern{background:#573C36 url('assets/sundrenched-media/sd-pattern-original.png') center/calc(var(--sd-pattern-width)*1.69) auto repeat} /* brand-grid pattern tile zoomed in 30%, then another 30% (1.3 x 1.3 = 1.69) */
+#sd-pattern{background:#573C36 center/calc(var(--sd-pattern-width)*1.69) auto repeat} /* brand-grid pattern tile zoomed in 30%, then another 30% (1.3 x 1.3 = 1.69) */
 </style>
 <script src="image-slot.js" defer></script><script src="assets/case-study-skeleton.js" defer></script>
-<script src="assets/sundrenched-media/hero-previews.js" defer></script>
+<link rel="stylesheet" href="assets/hero-previews.css">
+<script src="assets/hero-previews.js?v=paired-scroll-2" defer></script>
 <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 </head><body>
 <div class="cs-case-study" style="max-width:100%;margin:0 auto">
@@ -54,19 +55,19 @@
 </nav>
 <!-- HERO -->
 <header style="position:relative;padding:60px 56px 84px">
-<div class="cs-hero-grid" style="position:relative;z-index:2">
+<div class="cs-hero-grid" data-hero-preview-grid="" style="position:relative;z-index:2">
 <div class="cs-hero-top" style="max-width:calc(52.5% - 20px)">
 <h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Sun Drenched</h1>
 <div class="cs-hero-sub" style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Women’s Swimwear</div>
 <p class="cs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px;text-wrap:balance">Bringing a Little Sunshine to Swimwear</p>
 </div>
-<div class="cs-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
+<div class="cs-hero-mockup" data-hero-preview-pair="" style="position:absolute;right:0;width:calc(47.5% - 20px)">
 <div class="cs-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
-<div class="cs-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc"><video id="sd-hero-laptop" class="cs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/sundrenched-media/sd-desktop-4x3.jpg?v=a2cdc4e6a208" aria-label="Desktop scrolling preview of the Sun Drenched prototype"><source src="assets/sundrenched-media/sd-desktop-4x3.mp4?v=1284a7546b9b" type="video/mp4"></video></div>
+<div class="cs-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc url('assets/sundrenched-media/sd-desktop-4x3.jpg?v=paired-scroll-1') center/cover no-repeat"><video id="sd-hero-laptop" class="cs-clip" playsinline preload="none" poster="assets/sundrenched-media/sd-desktop-4x3.jpg?v=paired-scroll-1" data-preview-src="assets/sundrenched-media/sd-desktop-4x3.mp4?v=paired-scroll-1" aria-label="Desktop scrolling preview of the Sun Drenched prototype"></video></div>
 <div class="cs-lap-base" style="height:14px;background:linear-gradient(#c4cad1,#aab2bb);border-radius:0 0 10px 10px;margin-top:2px"></div>
 </div>
 <div class="cs-lap-foot" style="height:6px;width:70%;margin:0 auto;background:#a6aeb7;border-radius:0 0 8px 8px"></div>
-<div class="cs-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><video id="sd-hero-phone" class="cs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/sundrenched-media/sd-mobile.jpg?v=af3f7c20725e" aria-label="Mobile scrolling preview of the Sun Drenched prototype"><source src="assets/sundrenched-media/sd-mobile.mp4?v=0b6eb39947d1" type="video/mp4"></video></div></div>
+<div class="cs-hero-phone-frame" data-hero-preview-phone="" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc url('assets/sundrenched-media/sd-mobile.jpg?v=paired-scroll-1') center/cover no-repeat"><video id="sd-hero-phone" class="cs-clip" playsinline preload="none" poster="assets/sundrenched-media/sd-mobile.jpg?v=paired-scroll-1" data-preview-src="assets/sundrenched-media/sd-mobile.mp4?v=paired-scroll-1" aria-label="Mobile scrolling preview of the Sun Drenched prototype"></video></div></div>
 </div>
 <div class="cs-hero-bottom" style="max-width:calc(52.5% - 20px)">
 <p class="cs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:540px;margin:7px 0 32px">Inspired by long days in the sun and a love for everything ocean-related, Sun Drenched puts a fresh spin on women’s swimwear. The concept blends playful designs, coastal influences, and a more thoughtful approach to fashion and sustainability. From the brand identity to the digital storefront, this project explores how personality, purpose, and thoughtful design can come together to create a cohesive brand experience.</p>
@@ -88,11 +89,11 @@
 </section>
 <!-- ROLE GRADIENT CARD + 3 CARDS -->
 <section class="cs-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
-<div style="container-type:inline-size"><div class="cs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#533D37 url('assets/sundrenched-media/sd-trio-bg-v9.webp') center/cover no-repeat">
+<div style="container-type:inline-size"><div class="cs-trio" data-preview-deferred-background="assets/sundrenched-media/sd-trio-bg-v9.webp" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:#533D37 center/cover no-repeat">
 <div class="cs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
-<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-1" src="assets/sundrenched-media/sd-overview-mobile-shop.jpg?v=a6ba6f69fe7c" fit="cover" role="img" aria-label="Sun Drenched mobile shop page" placeholder="Sun Drenched mobile shop page" shape="rect"></image-slot></div></div>
-<div class="cs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 28px 56px rgba(55,28,7,.34),0 34px 70px rgba(243,235,220,.24);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-2" src="assets/sundrenched-media/sd-overview-mobile-home.jpg?v=ab50fe7238d9" fit="cover" role="img" aria-label="Sun Drenched mobile homepage" placeholder="Sun Drenched mobile homepage" shape="rect"></image-slot></div></div>
-<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-3" src="assets/sundrenched-media/sd-overview-mobile-about.jpg?v=58c2211c1eca" fit="cover" role="img" aria-label="Sun Drenched mobile About Us page" placeholder="Sun Drenched mobile About Us page" shape="rect"></image-slot></div></div>
+<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-1" data-preview-deferred-src="assets/sundrenched-media/sd-overview-mobile-shop.jpg?v=a6ba6f69fe7c" fit="cover" role="img" aria-label="Sun Drenched mobile shop page" placeholder="Sun Drenched mobile shop page" shape="rect"></image-slot></div></div>
+<div class="cs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 28px 56px rgba(55,28,7,.34),0 34px 70px rgba(243,235,220,.24);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-2" data-preview-deferred-src="assets/sundrenched-media/sd-overview-mobile-home.jpg?v=ab50fe7238d9" fit="cover" role="img" aria-label="Sun Drenched mobile homepage" placeholder="Sun Drenched mobile homepage" shape="rect"></image-slot></div></div>
+<div class="cs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 24px 48px rgba(55,28,7,.28),0 30px 60px rgba(243,235,220,.18);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sd-screen-3" data-preview-deferred-src="assets/sundrenched-media/sd-overview-mobile-about.jpg?v=58c2211c1eca" fit="cover" role="img" aria-label="Sun Drenched mobile About Us page" placeholder="Sun Drenched mobile About Us page" shape="rect"></image-slot></div></div>
 </div>
 </div></div>
 <div class="cs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
@@ -123,7 +124,7 @@
 <div class="cs-mobile-design-grid">
 <div class="cs-mobile-design-phone" data-reveal="">
 <div class="cs-mobile-design-screen">
-<div class="cs-mobile-webpage"><iframe class="cs-mobile-prototype" src="https://nicrios.github.io/sundrenched/" title="Sun Drenched interactive mobile prototype" width="348" height="754" loading="lazy"></iframe></div>
+<div class="cs-mobile-webpage"><iframe class="cs-mobile-prototype" data-preview-deferred-src="https://nicrios.github.io/sundrenched/" title="Sun Drenched interactive mobile prototype" width="348" height="754" loading="lazy"></iframe></div>
 </div>
 </div>
 <div class="cs-mobile-design-copy" data-reveal="" data-reveal-delay="120">
@@ -150,7 +151,7 @@
 </div>
 <div class="cs-brand-grid" id="brand-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
 <div data-reveal="" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-logo" src="assets/sundrenched-media/sd-wordmark-surf-v2.webp" placeholder="Sun Drenched wordmark over a black-and-white surf photo" shape="rect"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-logo" data-preview-deferred-src="assets/sundrenched-media/sd-wordmark-surf-v2.webp" placeholder="Sun Drenched wordmark over a black-and-white surf photo" shape="rect"></image-slot></div>
 <div class="cs-brand-label" style="position:absolute;left:22px;bottom:22px;background:#E27661;color:#F3EBDC;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3EBDC">THE WORDMARK</div>
 </div>
 <div class="cs-brand-text" data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#533D37;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
@@ -162,7 +163,7 @@
 <p style="font:400 16px/1.65 'Space Grotesk';color:#F3EBDC;margin:0">A custom pattern brings movement to the visual system, creating a cohesive graphic element that carries the joyful spirit of Sun Drenched across the entire collection.</p>
 </div>
 <div data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div id="sd-pattern" role="img" aria-label="Sun Drenched brand pattern" style="position:absolute;inset:0"></div>
+<div id="sd-pattern" data-preview-deferred-background="assets/sundrenched-media/sd-pattern-original.png" role="img" aria-label="Sun Drenched brand pattern" style="position:absolute;inset:0"></div>
 <div class="cs-brand-label cs-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#E27661;color:#F3EBDC;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3EBDC">THE PATTERN</div>
 </div>
 </div>
@@ -177,12 +178,12 @@
 <p class="cs-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">Sun Drenched isn’t just about what you wear; it’s about how it’s made. Recognizing the fashion industry’s environmental footprint, the brand prioritizes sustainable, ocean-friendly production to protect the waters we actually swim in. The digital experience was crafted to reflect this exact standard, balancing the brand’s energetic aesthetic with its deep commitment to the environment. The gallery below highlights how this mindful lifestyle takes shape across the website’s imagery and layout.</p>
 </div>
 <div class="cs-gallery" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
-<div class="cs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g1" src="assets/sundrenched-media/sd-gallery-reef.webp" fit="cover" role="img" aria-label="A woman in a coral-print swimsuit and dive mask tending pink coral on an underwater restoration line" placeholder="Lifestyle direction" shape="rect"></image-slot></div>
-<div class="cs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g2" src="assets/sundrenched-media/sd-gallery-diver.webp" fit="cover" role="img" aria-label="A snorkeler in a pink and yellow patterned swimsuit gliding above a purple coral reef in sunlit water" placeholder="Campaign moodboard" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g3" src="assets/sundrenched-media/sd-gallery-rack.webp" fit="cover" role="img" aria-label="A rack of Sun Drenched swimsuits and surf suits in sun, shark and shell prints hanging in the shade of palm trees" placeholder="Fabric &amp; color" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g4" src="assets/sundrenched-media/sd-gallery-necklace.webp" fit="cover" role="img" aria-label="A white cowrie shell necklace on black cord resting on a woman’s collarbone" placeholder="Product sketch" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g5" src="assets/sundrenched-media/sd-gallery-bw-longboard.webp" fit="cover" role="img" aria-label="Black and white aerial photo of a woman in a one-piece swimsuit sitting on a white longboard on sparkling open water" placeholder="Collection details" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g6" src="assets/sundrenched-media/sd-gallery-lei-bikini.webp" fit="cover" role="img" aria-label="A model in a pink and yellow lei-print string bikini with burgundy trim on a sunlit beach" placeholder="Brand in the real world" shape="rect"></image-slot></div>
+<div class="cs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g1" data-preview-deferred-src="assets/sundrenched-media/sd-gallery-reef.webp" fit="cover" role="img" aria-label="A woman in a coral-print swimsuit and dive mask tending pink coral on an underwater restoration line" placeholder="Lifestyle direction" shape="rect"></image-slot></div>
+<div class="cs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g2" data-preview-deferred-src="assets/sundrenched-media/sd-gallery-diver.webp" fit="cover" role="img" aria-label="A snorkeler in a pink and yellow patterned swimsuit gliding above a purple coral reef in sunlit water" placeholder="Campaign moodboard" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g3" data-preview-deferred-src="assets/sundrenched-media/sd-gallery-rack.webp" fit="cover" role="img" aria-label="A rack of Sun Drenched swimsuits and surf suits in sun, shark and shell prints hanging in the shade of palm trees" placeholder="Fabric &amp; color" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g4" data-preview-deferred-src="assets/sundrenched-media/sd-gallery-necklace.webp" fit="cover" role="img" aria-label="A white cowrie shell necklace on black cord resting on a woman’s collarbone" placeholder="Product sketch" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g5" data-preview-deferred-src="assets/sundrenched-media/sd-gallery-bw-longboard.webp" fit="cover" role="img" aria-label="Black and white aerial photo of a woman in a one-piece swimsuit sitting on a white longboard on sparkling open water" placeholder="Collection details" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sd-g6" data-preview-deferred-src="assets/sundrenched-media/sd-gallery-lei-bikini.webp" fit="cover" role="img" aria-label="A model in a pink and yellow lei-print string bikini with burgundy trim on a sunlit beach" placeholder="Brand in the real world" shape="rect"></image-slot></div>
 </div>
 </section>
 <!-- SIMPLE PATH -->
@@ -213,7 +214,7 @@
 </section>
 <!-- CTA -->
 <section class="cs-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
-<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-cta-bg" src="assets/sundrenched-media/sd-cta-bg-palm-beach.webp" role="img" aria-label="A leaning coconut palm over a white-sand beach and clear turquoise water, with a green island under a bright blue sky" placeholder="Background photo" shape="rect"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sd-cta-bg" data-preview-deferred-src="assets/sundrenched-media/sd-cta-bg-palm-beach.webp" role="img" aria-label="A leaning coconut palm over a white-sand beach and clear turquoise water, with a green island under a bright blue sky" placeholder="Background photo" shape="rect"></image-slot></div>
 <div class="cs-cta-scrim" style="position:absolute;inset:0;background:#F6EEDF;opacity:.55"></div>
 <div class="cs-cta-halo" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 54% 44% at 50% 56%,rgba(246,238,223,.88) 0%,rgba(246,238,223,.74) 58%,rgba(246,238,223,0) 100%)"></div>
 <div data-reveal="" style="position:relative;text-align:center;max-width:1120px;margin:0 auto;container-type:inline-size">
