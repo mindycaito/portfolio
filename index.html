@@ -50,6 +50,40 @@ image-slot{display:block;width:100%;height:100%}
 .project-card__media{position:relative;overflow:hidden;aspect-ratio:5/4;background:#DED8C9;border:1.5px solid #371C07}
 .project-card image-slot{transition:transform .45s cubic-bezier(.16,1,.3,1)}
 .project-card:hover image-slot{transform:scale(1.025)}
+.project-card__media--gostly {
+  --gostly-grid-line: oklch(85% 0.052 277 / 0.09);
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  background:
+    linear-gradient(to right, var(--gostly-grid-line) 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(to bottom, var(--gostly-grid-line) 1px, transparent 1px) center / 32px 32px,
+    radial-gradient(ellipse at center, #08090d 24%, oklch(16% 0.031 277) 72%, oklch(23% 0.076 277));
+}
+.gostly-cover__lockup {
+  display: grid;
+  justify-items: center;
+  gap: clamp(10px, 3cqw, 16px);
+  color: oklch(96% 0.008 260);
+  font: 700 clamp(25px, 9cqw, 48px)/1 "Space Grotesk", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.025em;
+}
+/* The luminance mask reveals the white mark and clears the PNG's black fill. */
+.gostly-cover__logo {
+  display: block;
+  width: 44cqw;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url("assets/gostly-logo-white.png") center / contain no-repeat;
+  mask-mode: luminance;
+  margin-block: -9.5cqw -8.6cqw;
+  translate: 1.25cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gostly-cover__lockup { transition: transform .45s cubic-bezier(.16,1,.3,1); }
+  .project-card:hover .gostly-cover__lockup { transform: scale(1.025); }
+}
 .project-card__meta{padding-top:18px}
 .project-card__title{margin:0;font:800 clamp(25px,2.6vw,34px)/1.05 'Archivo',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
 .project-card__subtitle{margin:8px 0 0;color:#6A6257;font:400 15px/1.5 'Space Grotesk',sans-serif}
@@ -301,7 +335,12 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <div class="project-card__meta"><h3 class="project-card__title">Salty Babe Shop</h3><p class="project-card__subtitle">An online store build for an underwater photographer, with a custom digital product line.</p></div>
 </a>
 <a href="Gostly AI Case Study.dc.html" class="project-card" data-reveal="" data-reveal-delay="70">
-<div class="project-card__media" style="background:#E9DFCA"><image-slot id="home-proj-4" shape="rect" placeholder="Gostly AI cover"></image-slot></div>
+<div class="project-card__media project-card__media--gostly" aria-hidden="true">
+  <div class="gostly-cover__lockup">
+    <span class="gostly-cover__logo"></span>
+    <span>Gostly AI</span>
+  </div>
+</div>
 <div class="project-card__meta"><h3 class="project-card__title">Gostly AI</h3><p class="project-card__subtitle">A website for a software tool that helps engineering teams anonymize and test quality data.</p></div>
 </a>
 </div>
