@@ -5,7 +5,11 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Salty Babe Shop — Mindy Caito</title>
+<script src="assets/vendor/react-18.3.1/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="assets/hero-previews.css">
+<script src="assets/hero-previews.js?v=paired-scroll-2" defer></script>
 </head>
 <body>
 <x-dc>
@@ -62,7 +66,7 @@ image-slot{display:block;width:100%;height:100%}
   .sbs-case-study .sbs-hero-body{order:5;margin-top:0!important}
   .sbs-case-study .sbs-hero-bottom>div{order:6}
   .sbs-case-study .sbs-hero-mockup{--sbs-phone-drop:28px}
-  .sbs-case-study .sbs-hero-phone-frame{width:26%!important;height:auto!important;aspect-ratio:132/270!important;right:-10px!important;bottom:calc(-1 * var(--sbs-phone-drop))!important}
+  .sbs-case-study .sbs-hero-phone-frame{right:-10px!important;bottom:calc(-1 * var(--sbs-phone-drop))!important}
   .sbs-case-study .sbs-lap-body{border-radius:clamp(10px,3.4vw,18px)!important;padding:clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px) 0!important}
   .sbs-case-study .sbs-lap-screen{border-radius:clamp(5px,1.9vw,10px)!important}
   .sbs-case-study .sbs-lap-base{height:clamp(8px,2.7vw,14px)!important;border-radius:0 0 clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px)!important}
@@ -109,7 +113,6 @@ image-slot{display:block;width:100%;height:100%}
   .sbs-case-study .sbs-compare-row>span:first-child,
   .sbs-case-study .sbs-footer-pages>div:first-child{font-size:11px!important}
   .sbs-case-study .sbs-hero-mockup{max-width:100%!important}
-  .sbs-case-study .sbs-hero-phone-frame{width:30%!important}
   .sbs-case-study header{padding:36px 20px 56px!important}
   .sbs-case-study section{padding-left:20px!important;padding-right:20px!important}
   .sbs-case-study footer{padding:56px 20px 48px!important}
@@ -201,7 +204,6 @@ image-slot{display:block;width:100%;height:100%}
   .sbs-case-study .sbs-hero-top h1{font-size:clamp(58px,7.4vw,86px)!important}
   .sbs-case-study .sbs-hero-top>div{font-size:clamp(40px,5.3vw,62px)!important}
 }
-.sbs-case-study video.sbs-clip{display:block;width:100%;height:100%;object-fit:cover}
 @media(min-width:901px){
   .sbs-case-study .sbs-hero-grid{display:flex;flex-direction:column;justify-content:center;min-height:clamp(340px,36vw,620px)}
   .sbs-case-study .sbs-hero-mockup{max-width:780px}
@@ -246,19 +248,19 @@ image-slot{display:block;width:100%;height:100%}
 </nav>
 <!-- HERO -->
 <header style="position:relative;padding:60px 56px 84px">
-<div class="sbs-hero-grid" style="position:relative;z-index:2">
+<div class="sbs-hero-grid" data-hero-preview-grid="" style="position:relative;z-index:2">
 <div class="sbs-hero-top" style="max-width:calc(52.5% - 20px)">
 <h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Salty Babe</h1>
 <div style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Shop &amp; Collection</div>
 <p class="sbs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">Let&rsquo;s capture something magical.</p>
 </div>
-<div class="sbs-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
+<div class="sbs-hero-mockup" data-hero-preview-pair="" style="position:absolute;right:0;width:calc(47.5% - 20px)">
 <div class="sbs-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
-<div class="sbs-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc"><video id="sbs-hero-laptop" class="sbs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/salty-babe-media/sbs-desktop-4x3.jpg?v=f40731ec7fc0" aria-label="Desktop scrolling preview of the Salty Babe Shop prototype" style="background:url('assets/salty-babe-media/sbs-desktop-4x3.jpg?v=f40731ec7fc0') center/cover no-repeat"><source src="assets/salty-babe-media/sbs-desktop-4x3.webm?v=7603f4fe3d83" type="video/webm"><source src="assets/salty-babe-media/sbs-desktop-4x3.mp4?v=c0a1a7b1c1cb" type="video/mp4"></video></div>
+<div class="sbs-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc url('assets/salty-babe-media/sbs-desktop-4x3.jpg?v=paired-scroll-1') center/cover no-repeat"><video id="sbs-hero-laptop" class="sbs-clip" playsinline preload="none" poster="assets/salty-babe-media/sbs-desktop-4x3.jpg?v=paired-scroll-1" data-preview-src="assets/salty-babe-media/sbs-desktop-4x3.mp4?v=paired-scroll-1" aria-label="Desktop scrolling preview of the Salty Babe Shop prototype"></video></div>
 <div class="sbs-lap-base" style="height:14px;background:linear-gradient(#c4cad1,#aab2bb);border-radius:0 0 10px 10px;margin-top:2px"></div>
 </div>
 <div class="sbs-lap-foot" style="height:6px;width:70%;margin:0 auto;background:#a6aeb7;border-radius:0 0 8px 8px"></div>
-<div class="sbs-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc"><video id="sbs-hero-phone" class="sbs-clip" autoplay muted loop playsinline preload="metadata" poster="assets/salty-babe-media/sbs-mobile.jpg?v=f9c2a3d2bff8" aria-label="Mobile scrolling preview of the Salty Babe Shop prototype" style="background:url('assets/salty-babe-media/sbs-mobile.jpg?v=f9c2a3d2bff8') center/cover no-repeat"><source src="assets/salty-babe-media/sbs-mobile.mp4?v=79e5c333185c" type="video/mp4"><source src="assets/salty-babe-media/sbs-mobile.webm?v=8cf282c238eb" type="video/webm"></video></div></div>
+<div class="sbs-hero-phone-frame" data-hero-preview-phone="" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc url('assets/salty-babe-media/sbs-mobile.jpg?v=paired-scroll-1') center/cover no-repeat"><video id="sbs-hero-phone" class="sbs-clip" playsinline preload="none" poster="assets/salty-babe-media/sbs-mobile.jpg?v=paired-scroll-1" data-preview-src="assets/salty-babe-media/sbs-mobile.mp4?v=paired-scroll-1" aria-label="Mobile scrolling preview of the Salty Babe Shop prototype"></video></div></div>
 </div>
 <div class="sbs-hero-bottom" style="max-width:calc(52.5% - 20px)">
 <p class="sbs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">Salty Babe captures the beauty of the ocean through vibrant underwater photography and coastal imagery. The website was designed to showcase her work and make it easy for visitors to explore her services, from booking personalized photo sessions to purchasing high-quality prints or photography preset packs to bring her signature editing style to their own photos.</p>
@@ -287,9 +289,9 @@ image-slot{display:block;width:100%;height:100%}
 <!-- Vignette: darkens the corners so the frames sit in a lit pocket. -->
 <div style="position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.28) 100%)"></div>
 <div class="sbs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
-<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-1" src="assets/salty-babe-media/sbs-overview-mobile-ocean-glow.jpg?v=a1caa5949cad" fit="cover" role="img" aria-label="Ocean Glow preset mobile product page" placeholder="Ocean Glow preset mobile product page" shape="rect"></image-slot></div></div>
-<div class="sbs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-2" src="assets/salty-babe-media/sbs-overview-mobile-hero.jpg?v=1bc88950e932" fit="cover" role="img" aria-label="Salty Babe mobile homepage hero" placeholder="Salty Babe mobile homepage hero" shape="rect"></image-slot></div></div>
-<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-3" src="assets/salty-babe-media/sbs-overview-mobile-gallery.jpg" fit="cover" role="img" aria-label="Salty Babe mobile print gallery" placeholder="Salty Babe mobile print gallery" shape="rect"></image-slot></div></div>
+<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-1" data-preview-deferred-src="assets/salty-babe-media/sbs-overview-mobile-ocean-glow.jpg?v=a1caa5949cad" fit="cover" role="img" aria-label="Ocean Glow preset mobile product page" placeholder="Ocean Glow preset mobile product page" shape="rect"></image-slot></div></div>
+<div class="sbs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-2" data-preview-deferred-src="assets/salty-babe-media/sbs-overview-mobile-hero.jpg?v=1bc88950e932" fit="cover" role="img" aria-label="Salty Babe mobile homepage hero" placeholder="Salty Babe mobile homepage hero" shape="rect"></image-slot></div></div>
+<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-3" data-preview-deferred-src="assets/salty-babe-media/sbs-overview-mobile-gallery.jpg" fit="cover" role="img" aria-label="Salty Babe mobile print gallery" placeholder="Salty Babe mobile print gallery" shape="rect"></image-slot></div></div>
 </div>
 </div></div>
 <div class="sbs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
@@ -320,7 +322,7 @@ image-slot{display:block;width:100%;height:100%}
 <div class="sbs-mobile-design-grid">
 <div class="sbs-mobile-design-phone" data-reveal="">
 <div class="sbs-mobile-design-screen">
-<div class="sbs-mobile-webpage"><iframe class="sbs-mobile-prototype" src="https://nicrios.github.io/salty-babe-shop/" title="Salty Babe Shop interactive mobile prototype" width="348" height="754" loading="lazy"></iframe></div>
+<div class="sbs-mobile-webpage"><iframe class="sbs-mobile-prototype" data-preview-deferred-src="https://nicrios.github.io/salty-babe-shop/" title="Salty Babe Shop interactive mobile prototype" width="348" height="754" loading="lazy"></iframe></div>
 </div>
 </div>
 <div class="sbs-mobile-design-copy" data-reveal="" data-reveal-delay="120">
@@ -347,8 +349,8 @@ image-slot{display:block;width:100%;height:100%}
 </div>
 <div class="sbs-brand-grid" id="brand-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
 <div data-reveal="" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-logo" src="assets/salty-babe-media/sbs-wordmark-background.webp" role="img" aria-label="Palm-lined ocean view" placeholder="Salty Babe wordmark background" shape="rect"></image-slot></div>
-<div class="sbs-brand-wordmark" style="width:80.5%;top:52%"><img src="assets/salty-babe-media/sbs-wordmark-logo.png" alt="Salty Babe Photo Co. wordmark" style="display:block;width:100%;height:auto"></div>
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-logo" data-preview-deferred-src="assets/salty-babe-media/sbs-wordmark-background.webp" role="img" aria-label="Palm-lined ocean view" placeholder="Salty Babe wordmark background" shape="rect"></image-slot></div>
+<div class="sbs-brand-wordmark" style="width:80.5%;top:52%"><img data-preview-deferred-src="assets/salty-babe-media/sbs-wordmark-logo.png" alt="Salty Babe Photo Co. wordmark" style="display:block;width:100%;height:auto"></div>
 <div class="sbs-brand-label" style="position:absolute;left:22px;bottom:22px;background:#F3CACB;color:#1C1E23;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3CACB">THE WORDMARK</div>
 </div>
 <div class="sbs-brand-text" data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#6F7563;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
@@ -360,7 +362,7 @@ image-slot{display:block;width:100%;height:100%}
 <p style="font:400 16px/1.65 'Space Grotesk';color:#FFFFFF;margin:0">A custom seashell pattern adds another layer to the brand, giving the website something a little more playful to work with. It's a fun way to bring in personality, add visual interest, and make the overall experience feel uniquely Salty Babe.</p>
 </div>
 <div data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot id="sbs-pattern" fit="cover" src="assets/salty-babe-media/sbs-shell-pattern.jpg" placeholder="Salty Babe shell pattern" shape="rect"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot id="sbs-pattern" fit="cover" data-preview-deferred-src="assets/salty-babe-media/sbs-shell-pattern.jpg" placeholder="Salty Babe shell pattern" shape="rect"></image-slot></div>
 <div class="sbs-brand-label sbs-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#F3CACB;color:#1C1E23;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3CACB">THE PATTERN</div>
 </div>
 </div>
@@ -375,12 +377,12 @@ image-slot{display:block;width:100%;height:100%}
 <p class="sbs-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">There was no need to overcomplicate what was already the best part of the brand. The design takes a more understated approach, allowing the photography to bring the color, emotion, and personality while the interface quietly ties everything together.</p>
 </div>
 <div class="sbs-gallery" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
-<div class="sbs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g1" src="assets/salty-babe-media/sbs-gallery-octopus.webp" fit="cover" role="img" aria-label="Octopus swimming below the surface of deep blue water" placeholder="Photo 1" shape="rect"></image-slot></div>
-<div class="sbs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g2" src="assets/salty-babe-media/sbs-gallery-rays.webp?v=2" fit="cover" role="img" aria-label="A school of rays seen from below in dark blue water" placeholder="Photo 2 (wide)" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g3" src="assets/salty-babe-media/sbs-gallery-wave.webp" fit="cover" role="img" aria-label="A turquoise wave breaking at sunrise" placeholder="Photo 3" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g4" src="assets/salty-babe-media/sbs-gallery-turtle.webp" fit="cover" role="img" aria-label="Sea turtle swimming over a rocky reef, seen from above" placeholder="Photo 4" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g5" src="assets/salty-babe-media/sbs-gallery-coast.webp" fit="cover" role="img" aria-label="Green coastal ridgelines above deep blue ocean, seen from above" placeholder="Photo 5" shape="rect"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g6" src="assets/salty-babe-media/sbs-gallery-sea-lions.webp" fit="cover" role="img" aria-label="Sea lions resting near the surface of deep blue water" placeholder="Photo 6" shape="rect"></image-slot></div>
+<div class="sbs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g1" data-preview-deferred-src="assets/salty-babe-media/sbs-gallery-octopus.webp" fit="cover" role="img" aria-label="Octopus swimming below the surface of deep blue water" placeholder="Photo 1" shape="rect"></image-slot></div>
+<div class="sbs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g2" data-preview-deferred-src="assets/salty-babe-media/sbs-gallery-rays.webp?v=2" fit="cover" role="img" aria-label="A school of rays seen from below in dark blue water" placeholder="Photo 2 (wide)" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g3" data-preview-deferred-src="assets/salty-babe-media/sbs-gallery-wave.webp" fit="cover" role="img" aria-label="A turquoise wave breaking at sunrise" placeholder="Photo 3" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g4" data-preview-deferred-src="assets/salty-babe-media/sbs-gallery-turtle.webp" fit="cover" role="img" aria-label="Sea turtle swimming over a rocky reef, seen from above" placeholder="Photo 4" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g5" data-preview-deferred-src="assets/salty-babe-media/sbs-gallery-coast.webp" fit="cover" role="img" aria-label="Green coastal ridgelines above deep blue ocean, seen from above" placeholder="Photo 5" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g6" data-preview-deferred-src="assets/salty-babe-media/sbs-gallery-sea-lions.webp" fit="cover" role="img" aria-label="Sea lions resting near the surface of deep blue water" placeholder="Photo 6" shape="rect"></image-slot></div>
 </div>
 </section>
 <!-- HOW WE CREATE VISIBILITY -->
@@ -414,7 +416,7 @@ image-slot{display:block;width:100%;height:100%}
 </section>
 <!-- CTA -->
 <section class="sbs-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
-<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-cta-bg" src="assets/salty-babe-media/sbs-cta-eagle-ray.webp?v=2" role="img" aria-label="A spotted eagle ray seen from below against turquoise water" placeholder="Background photo" shape="rect"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-cta-bg" data-preview-deferred-src="assets/salty-babe-media/sbs-cta-eagle-ray.webp?v=2" role="img" aria-label="A spotted eagle ray seen from below against turquoise water" placeholder="Background photo" shape="rect"></image-slot></div>
 <div class="sbs-cta-scrim" style="position:absolute;inset:0;background:#371C07;opacity:.10"></div>
 <div data-reveal="" style="position:relative;text-align:center;max-width:1120px;margin:0 auto;container-type:inline-size">
 <h2 class="sbs-cta-title" style="font:400 88px/1 'DM Serif Display';color:#FFFCF7;margin:0 0 22px">A Brand Beyond the Feed</h2>
@@ -555,102 +557,6 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 }
-</script>
-<script>
-/* Hero screen recordings. Both clips share one 51.5s schedule and are cut
-   frame-for-frame against the same progress curve, so they only need to start
-   together — but each decodes independently and drifts, hence the resync. */
-(function () {
-  // support.js re-renders this document through React, which drops the
-  // valueless `muted` and `loop` attributes (`autoplay` and `playsinline`
-  // survive). An unmuted video is never allowed to autoplay, so the clips
-  // load fully and then sit on their poster. Re-apply both as PROPERTIES,
-  // and keep re-applying: a React re-render replaces the nodes, so a
-  // one-shot fix at load would be undone. Re-query for the same reason.
-  var reduce = window.matchMedia &&
-    matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Watchdog state. Keyed weakly so a React re-render that swaps the nodes
-  // simply starts them over rather than leaking entries.
-  var lastT = new WeakMap(), stall = new WeakMap(),
-      tries = new WeakMap(), nextTry = new WeakMap();
-
-  function revive(v) {
-    var now = Date.now();
-    if ((nextTry.get(v) || 0) > now) return;      // respect the backoff
-    var n = (tries.get(v) || 0) + 1;
-    if (n > 12) return;                           // truly dead; stop thrashing
-    tries.set(v, n);
-    // Retry briskly. Each attempt calls load(), which resets the element --
-    // visually a no-op only because the poster is generated from the video's
-    // own first frame and is also painted as the CSS background, so every
-    // intermediate state is the same pixels. Regenerate the poster from the
-    // source instead and this reads as a flicker.
-    nextTry.set(v, now + Math.min(2000, 400 * n));
-    // Still failing after a few goes? Drop to H.264, which has much broader
-    // hardware-decoder support than VP9 and is already shipped as a source.
-    if (n >= 5 && !v.__sbsMp4) {
-      var mp4 = v.querySelector('source[type="video/mp4"]');
-      if (mp4) { v.__sbsMp4 = 1; v.src = mp4.src; }
-    }
-    try { v.load(); } catch (e) {}  // clears v.error and re-selects the source
-    v.muted = true; v.loop = true; v.playsInline = true;
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-  }
-
-  function tick() {
-    var clips = [].slice.call(document.querySelectorAll('video.sbs-clip'));
-    if (!clips.length) return;
-    clips.forEach(function (v) {
-      v.muted = true; v.loop = true; v.playsInline = true;
-      if (reduce) { v.pause(); return; }
-      // On RELOAD (not first load) a clip regularly comes back reporting
-      // paused=false while frozen -- sometimes with MEDIA_ERR_DECODE, some-
-      // times silently stuck at t=0 -- because two VP9 decoders are being
-      // claimed while the previous page still holds its own. The files
-      // themselves decode clean, so recover rather than re-encode: catch
-      // both the error case and "not paused but time is not advancing".
-      if (v.error) { revive(v); return; }
-      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
-      var prev = lastT.get(v);
-      if (prev !== undefined && v.currentTime === prev) {
-        var s = (stall.get(v) || 0) + 1;
-        stall.set(v, s);
-        if (s >= 3) { stall.set(v, 0); revive(v); }   // ~1.5s frozen
-      } else { stall.set(v, 0); tries.set(v, 0); }
-      lastT.set(v, v.currentTime);
-    });
-    if (reduce) return;
-    // Both clips are cut against one shared schedule, but they decode
-    // independently and can start fractionally apart. Correct with playback
-    // RATE, not by seeking: a seek re-buffers and can cost more time than it
-    // recovers, which loops into a visible stutter every tick. Only a gross
-    // desync is worth a hard seek.
-    var lead = clips[0];
-    if (lead.paused || !lead.duration) return;
-    clips.forEach(function (v) {
-      if (v === lead || v.paused || !v.duration) return;
-      var d = lead.currentTime - v.currentTime;
-      // One clip wrapping before the other shows a near-full-duration delta;
-      // that resolves itself within a tick, so leave it alone.
-      if (Math.abs(d) > lead.duration / 2) { v.playbackRate = 1; return; }
-      if (Math.abs(d) > 2) { v.currentTime = lead.currentTime; v.playbackRate = 1; }
-      else if (Math.abs(d) > 0.25) { v.playbackRate = d > 0 ? 1.04 : 0.96; }
-      else v.playbackRate = 1;
-    });
-  }
-
-  tick();
-  window.addEventListener('load', tick);
-  setInterval(tick, 500);
-
-  // Autoplay refused for any other reason (iOS Low Power Mode) clears on the
-  // first user gesture.
-  var evts = ['pointerdown', 'keydown', 'touchstart'];
-  evts.forEach(function (e) {
-    document.addEventListener(e, tick, { passive: true, once: true });
-  });
-})();
 </script>
 </body>
 </html>

@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wild Hawaii Ocean Adventures — Mindy Caito</title>
+<script src="assets/vendor/react-18.3.1/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="assets/vendor/react-18.3.1/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="assets/hero-previews.css">
+<script src="assets/hero-previews.js?v=paired-scroll-2" defer></script>
 </head>
 <body>
 <x-dc>
@@ -147,7 +151,7 @@ image-slot{display:block;width:100%;height:100%}
      overhang is shared with the spacing rule below, so the gap under the art
      stays what it says it is if this ever changes. */
   .dv-opts>.dv-opt:last-child .wh-hero-mockup{--wh-phone-drop:28px}
-  .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{width:26%!important;height:auto!important;aspect-ratio:132/270!important;right:-10px!important;bottom:calc(-1 * var(--wh-phone-drop))!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{right:-10px!important;bottom:calc(-1 * var(--wh-phone-drop))!important}
   /* The device CHROME was authored in fixed px for a ~520px laptop and a 132px
      phone. Both frames shrink fluidly on mobile but the bezel and the corner
      radii did not follow, so at 390px the phone screen is 78px wide behind a
@@ -316,7 +320,6 @@ image-slot{display:block;width:100%;height:100%}
   .dv-opts>.dv-opt:last-child .wh-hero-top h1{font-size:clamp(61.6px,12.6vw,91px)!important}
   .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(39.2px,8.96vw,64.4px)!important}
   .dv-opts>.dv-opt:last-child .wh-hero-mockup{max-width:100%!important}
-  .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{width:30%!important}
   .dv-opts>.dv-opt:last-child header{padding:36px 20px 56px!important}
   .dv-opts>.dv-opt:last-child section{padding-left:20px!important;padding-right:20px!important}
   .dv-opts>.dv-opt:last-child footer{padding:56px 20px 48px!important}
@@ -786,19 +789,19 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 
 <!-- HERO -->
 <header style="position:relative;padding:60px 56px 84px">
-<div class="wh-hero-grid" style="position:relative;z-index:2">
+<div class="wh-hero-grid" data-hero-preview-grid="" style="position:relative;z-index:2">
 <div class="wh-hero-top" style="max-width:calc(52.5% - 20px)">
 <h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Wild <span style="color:#371C07">Hawaii</span></h1>
 <div style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Ocean Adventures</div>
 <p class="wh-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">Experience the Wild Side of Hawaii</p>
 </div>
-<div class="wh-hero-mockup" style="position:absolute;top:50%;right:0;transform:translateY(-50%);width:calc(47.5% - 20px)">
+<div class="wh-hero-mockup" data-hero-preview-pair="" style="position:absolute;right:0;width:calc(47.5% - 20px)">
 <div class="wh-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
-<div class="wh-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#0b0b0d"><video class="wh-clip" autoplay muted loop playsinline preload="metadata" poster="assets/wild-hawaii-media/wh-desktop-4x3.jpg" style="display:block;width:100%;height:100%;object-fit:cover;background:url(assets/wild-hawaii-media/wh-desktop-4x3.jpg) center/cover no-repeat"><source src="assets/wild-hawaii-media/wh-desktop-4x3.webm" type="video/webm"><source src="assets/wild-hawaii-media/wh-desktop-4x3.mp4" type="video/mp4"></video></div>
+<div class="wh-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#0b0b0d url('assets/wild-hawaii-media/wh-desktop-4x3.jpg?v=paired-scroll-1') center/cover no-repeat"><video class="wh-clip" playsinline preload="none" poster="assets/wild-hawaii-media/wh-desktop-4x3.jpg?v=paired-scroll-1" data-preview-src="assets/wild-hawaii-media/wh-desktop-4x3.mp4?v=paired-scroll-1" aria-label="Desktop scrolling preview of the Wild Hawaii prototype"></video></div>
 <div class="wh-lap-base" style="height:14px;background:linear-gradient(#c4cad1,#aab2bb);border-radius:0 0 10px 10px;margin-top:2px"></div>
 </div>
 <div class="wh-lap-foot" style="height:6px;width:70%;margin:0 auto;background:#a6aeb7;border-radius:0 0 8px 8px"></div>
-<div class="wh-hero-phone-frame" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#0b0b0d"><video class="wh-clip" autoplay muted loop playsinline preload="metadata" poster="assets/wild-hawaii-media/wh-mobile.jpg" style="display:block;width:100%;height:100%;object-fit:cover;background:url(assets/wild-hawaii-media/wh-mobile.jpg) center/cover no-repeat"><source src="assets/wild-hawaii-media/wh-mobile.mp4" type="video/mp4"><source src="assets/wild-hawaii-media/wh-mobile.webm" type="video/webm"></video></div></div>
+<div class="wh-hero-phone-frame" data-hero-preview-phone="" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#0b0b0d url('assets/wild-hawaii-media/wh-mobile.jpg?v=paired-scroll-1') center/cover no-repeat"><video class="wh-clip" playsinline preload="none" poster="assets/wild-hawaii-media/wh-mobile.jpg?v=paired-scroll-1" data-preview-src="assets/wild-hawaii-media/wh-mobile.mp4?v=paired-scroll-1" aria-label="Mobile scrolling preview of the Wild Hawaii prototype"></video></div></div>
 </div>
 <div class="wh-hero-bottom" style="max-width:calc(52.5% - 20px)">
 <p class="wh-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">Wild Hawaii creates unforgettable moments on the water through guided snorkeling tours, private charters, and unique marine wildlife encounters. This concept explores how a stronger digital presence can inspire more travelers to discover these experiences, build trust before they book, and ultimately drive more charter reservations.</p>
@@ -832,9 +835,9 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <!-- Vignette: darkens the corners so the frames sit in a lit pocket. -->
 <div style="position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%)"></div>
 <div class="wh-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
-<div style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-side"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-1" shape="rect" fit="cover" src="assets/wild-hawaii-screen-gallery.jpg" placeholder="Gallery"></image-slot></div></div>
-<div style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-ctr"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-2" shape="rect" fit="cover" src="assets/wild-hawaii-screen-home.jpg" placeholder="Home"></image-slot></div></div>
-<div style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-side"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-3" shape="rect" fit="cover" src="assets/wild-hawaii-screen-tours.jpg" placeholder="Tours"></image-slot></div></div>
+<div style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-side"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-1" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-screen-gallery.jpg" placeholder="Gallery"></image-slot></div></div>
+<div style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-ctr"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-2" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-screen-home.jpg" placeholder="Home"></image-slot></div></div>
+<div style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-side"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-3" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-screen-tours.jpg" placeholder="Tours"></image-slot></div></div>
 </div>
 </div>
 </div>
@@ -867,7 +870,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <div class="wh-ba-grid" style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
 <div data-reveal>
 <div style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#9c9384;text-align:center;margin-bottom:20px">Before</div>
-<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-before-car" style="position:relative;width:100%;height:100%"><img class="wh-before-slide" src="assets/wild-hawaii-before-mobile.png" alt="The Wild Hawaii site as it was, on a phone" style="display:block;width:100%;height:100%;object-fit:cover"><button class="wh-before-nav" data-wh-before="-1" aria-label="Previous hero slide" style="position:absolute;left:0;top:32.4%;width:22%;height:16.6%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent"></button><button class="wh-before-nav" data-wh-before="1" aria-label="Next hero slide" style="position:absolute;right:0;top:32.4%;width:22%;height:16.6%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent"></button></div></div></div>
+<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-before-car" style="position:relative;width:100%;height:100%"><img loading="lazy" class="wh-before-slide" src="assets/wild-hawaii-before-mobile.png" alt="The Wild Hawaii site as it was, on a phone" style="display:block;width:100%;height:100%;object-fit:cover"><button class="wh-before-nav" data-wh-before="-1" aria-label="Previous hero slide" style="position:absolute;left:0;top:32.4%;width:22%;height:16.6%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent"></button><button class="wh-before-nav" data-wh-before="1" aria-label="Next hero slide" style="position:absolute;right:0;top:32.4%;width:22%;height:16.6%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent"></button></div></div></div>
 <div class="wh-ba-chips" style="display:flex;flex-direction:column;gap:11px;max-width:290px;margin:0 auto">
 <span style="font:600 13px/1 'Space Grotesk';color:#371C07;background:#F6EEDF;border:1.5px solid #371C07;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Cluttered content</span>
 <span style="font:600 13px/1 'Space Grotesk';color:#371C07;background:#F6EEDF;border:1.5px solid #371C07;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Poor functionality</span>
@@ -877,7 +880,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <div class="wh-ba-spacer"></div>
 <div data-reveal data-reveal-delay="120">
 <div style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;text-align:center;margin-bottom:20px">After</div>
-<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-live-phone" style="position:relative;width:100%;height:100%;overflow:hidden"><iframe src="https://nicrios.github.io/wild-hawaii-ocean-adventures/index.html" title="The redesigned Wild Hawaii site, live" loading="lazy" style="border:0;display:block;width:390px;transform-origin:0 0"></iframe></div></div></div>
+<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-live-phone" style="position:relative;width:100%;height:100%;overflow:hidden"><iframe data-preview-deferred-src="https://nicrios.github.io/wild-hawaii-ocean-adventures/index.html" title="The redesigned Wild Hawaii site, live" loading="lazy" style="border:0;display:block;width:390px;transform-origin:0 0"></iframe></div></div></div>
 <div class="wh-ba-chips" style="display:flex;flex-direction:column;gap:11px;max-width:290px;margin:0 auto">
 <span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#004E72;border:1.5px solid #004E72;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Consistent visual language</span>
 <span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#004E72;border:1.5px solid #004E72;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Clear call to action</span>
@@ -895,8 +898,8 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 </div>
 <div id="brand-cards" class="wh-brand-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto">
 <div data-reveal style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot id="sb-logo" shape="rect" fit="cover" src="assets/wild-hawaii-ocean-water-texture.jpg" placeholder="Logo redesign"></image-slot></div>
-<img class="wh-brand-wordmark" src="assets/wild-hawaii-wordmark-cutout.png" alt="Wild Hawaii wordmark" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82%;pointer-events:none">
+<div style="position:absolute;inset:0"><image-slot id="sb-logo" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-ocean-water-texture.jpg" placeholder="Logo redesign"></image-slot></div>
+<img class="wh-brand-wordmark" data-preview-deferred-src="assets/wild-hawaii-wordmark-cutout.png" alt="Wild Hawaii wordmark" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82%;pointer-events:none">
 <div class="wh-brand-label" style="position:absolute;left:22px;bottom:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;WORDMARK</div>
 </div>
 <div data-reveal data-reveal-delay="110" class="wh-brand-text" style="border-radius:20px;overflow:hidden;background:#004E72;container-type:inline-size;padding:clamp(24px,7cqi,40px);display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
@@ -908,7 +911,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <p style="font:400 16px/1.65 'Space Grotesk';font-size:clamp(14px,5.4cqi,31px);color:rgba(255,252,247,.85);margin:0">A custom pattern adds depth to the brand system, creating a recognizable element that carries the heart of the Wild Hawaii experience across every platform.</p>
 </div>
 <div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
-<div style="position:absolute;inset:0"><image-slot id="sb-pattern" shape="rect" fit="cover" src="assets/wild-hawaii-brand-pattern.jpg" placeholder="Brand pattern"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot id="sb-pattern" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-brand-pattern.jpg" placeholder="Brand pattern"></image-slot></div>
 <div class="wh-brand-label wh-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;PATTERN</div>
 </div>
 </div>
@@ -928,10 +931,10 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 </div>
 </div>
 <div data-reveal data-reveal-delay="120" data-ba class="wh-ig-phone" style="position:relative;width:320px;height:657px;margin:0 auto;border-radius:30px;overflow:hidden;user-select:none;box-shadow:0 30px 60px rgba(55,28,7,.25);cursor:ew-resize;background:#000;border:1px solid #371C07">
-<div style="position:absolute;inset:0"><image-slot id="sb-ig-before" shape="rect" fit="cover" src="assets/wild-hawaii-ig-before.png" placeholder="Old IG profile"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot id="sb-ig-before" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-ig-before.png" placeholder="Old IG profile"></image-slot></div>
 <div style="position:absolute;inset:0;background:rgba(237,227,208,.15);pointer-events:none"></div>
 <div data-ba-after style="position:absolute;inset:0;width:90%;overflow:hidden;border-right:3px solid #95ABD9">
-<div class="wh-ig-after-inner" style="position:absolute;inset:0;width:320px;height:657px"><image-slot id="sb-ig-after" shape="rect" fit="cover" src="assets/wild-hawaii-ig-after.png" placeholder="New IG profile"></image-slot></div>
+<div class="wh-ig-after-inner" style="position:absolute;inset:0;width:320px;height:657px"><image-slot id="sb-ig-after" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-ig-after.png" placeholder="New IG profile"></image-slot></div>
 </div>
 <div data-ba-handle style="position:absolute;top:50%;left:90%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,0,0,.3)">&#8596;</div>
 </div>
@@ -948,12 +951,12 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <p class="wh-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;padding-right:60px">Wild Hawaii's greatest asset is the experience itself. By placing captivating ocean photography and real guest moments at the center of the design, the new website creates a more immersive way for travelers to understand the adventure before they ever step on the boat. The brand becomes less about describing the experience and more about letting users see, feel, and imagine themselves there.</p>
 </div>
 <div data-reveal class="wh-gallery" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
-<div class="wh-g-tall" style="grid-row:span 2;margin-left:-24px;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g1" shape="rect" fit="cover" src="assets/wild-hawaii-gallery-dolphins-sunbeam.jpg" placeholder="Manta"></image-slot></div>
-<div class="wh-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g2" shape="rect" fit="cover" src="assets/wild-hawaii-gallery-whale-shark.jpg" placeholder="Reef wide"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g3" shape="rect" fit="cover" src="assets/wild-hawaii-gallery-turtle.jpg" placeholder="Turtle"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g4" shape="rect" fit="cover" src="assets/wild-hawaii-gallery-oceanic-shark.jpg" placeholder="Guests"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g5" shape="rect" fit="cover" src="assets/wild-hawaii-gallery-whales.jpg" placeholder="Sunset boat"></image-slot></div>
-<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g6" shape="rect" fit="cover" src="assets/wild-hawaii-gallery-hammerhead-solo.jpg" placeholder="Coral"></image-slot></div>
+<div class="wh-g-tall" style="grid-row:span 2;margin-left:-24px;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g1" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-gallery-dolphins-sunbeam.jpg" placeholder="Manta"></image-slot></div>
+<div class="wh-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g2" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-gallery-whale-shark.jpg" placeholder="Reef wide"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g3" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-gallery-turtle.jpg" placeholder="Turtle"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g4" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-gallery-oceanic-shark.jpg" placeholder="Guests"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g5" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-gallery-whales.jpg" placeholder="Sunset boat"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g6" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-gallery-hammerhead-solo.jpg" placeholder="Coral"></image-slot></div>
 </div>
 </section>
 
@@ -968,15 +971,15 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 </div>
 <div data-reveal data-reveal-delay="100" class="wh-guests" style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
 <div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
-<image-slot id="sb-guest1" shape="rect" fit="cover" src="assets/wild-hawaii-guest-immersiafreediving.jpg" placeholder="Guest photo"></image-slot>
+<image-slot id="sb-guest1" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-guest-immersiafreediving.jpg" placeholder="Guest photo"></image-slot>
 <div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@thesaltyskipper</div>
 </div>
 <div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
-<image-slot id="sb-guest2" shape="rect" fit="cover" src="assets/wild-hawaii-guest-thesaltyskipper.jpg" placeholder="Guest photo"></image-slot>
+<image-slot id="sb-guest2" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-guest-thesaltyskipper.jpg" placeholder="Guest photo"></image-slot>
 <div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@immersiafreediving</div>
 </div>
 <div class="wh-guest-wide" style="grid-column:span 2;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:21/9;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
-<image-slot id="sb-guest3" shape="rect" fit="cover" src="assets/wild-hawaii-guest-jkowitz.jpg" placeholder="Guest photo"></image-slot>
+<image-slot id="sb-guest3" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-guest-jkowitz.jpg" placeholder="Guest photo"></image-slot>
 <div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@j.kowitz</div>
 </div>
 </div>
@@ -1015,7 +1018,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 
 <!-- CTA -->
 <section class="wh-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
-<div style="position:absolute;inset:0"><image-slot id="sb-cta-bg" shape="rect" fit="cover" src="assets/wild-hawaii-cta-sharks.jpg" placeholder="Background photo"></image-slot></div>
+<div style="position:absolute;inset:0"><image-slot id="sb-cta-bg" shape="rect" fit="cover" data-preview-deferred-src="assets/wild-hawaii-cta-sharks.jpg" placeholder="Background photo"></image-slot></div>
 <div class="wh-cta-scrim" style="position:absolute;inset:0;background:#371C07;opacity:.10"></div>
 <div data-reveal style="position:relative;text-align:center;max-width:1120px;margin:0 auto">
 <h2 class="wh-cta-title" style="font:400 88px/1 'DM Serif Display';color:#FFFCF7;margin:0 0 22px">Ready to Dive In?</h2>
@@ -1147,102 +1150,6 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 }
-</script>
-<script>
-/* Hero screen recordings. Both clips share one 15s schedule and are cut
-   frame-for-frame against the same progress curve, so they only need to start
-   together — but each decodes independently and drifts, hence the resync. */
-(function () {
-  // support.js re-renders this document through React, which drops the
-  // valueless `muted` and `loop` attributes (`autoplay` and `playsinline`
-  // survive). An unmuted video is never allowed to autoplay, so the clips
-  // load fully and then sit on their poster. Re-apply both as PROPERTIES,
-  // and keep re-applying: a React re-render replaces the nodes, so a
-  // one-shot fix at load would be undone. Re-query for the same reason.
-  var reduce = window.matchMedia &&
-    matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Watchdog state. Keyed weakly so a React re-render that swaps the nodes
-  // simply starts them over rather than leaking entries.
-  var lastT = new WeakMap(), stall = new WeakMap(),
-      tries = new WeakMap(), nextTry = new WeakMap();
-
-  function revive(v) {
-    var now = Date.now();
-    if ((nextTry.get(v) || 0) > now) return;      // respect the backoff
-    var n = (tries.get(v) || 0) + 1;
-    if (n > 12) return;                           // truly dead; stop thrashing
-    tries.set(v, n);
-    // Retry briskly. Each attempt calls load(), which resets the element --
-    // visually a no-op only because the poster is generated from the video's
-    // own first frame and is also painted as the CSS background, so every
-    // intermediate state is the same pixels. Regenerate the poster from the
-    // source instead and this reads as a flicker.
-    nextTry.set(v, now + Math.min(2000, 400 * n));
-    // Still failing after a few goes? Drop to H.264, which has much broader
-    // hardware-decoder support than VP9 and is already shipped as a source.
-    if (n >= 5 && !v.__whMp4) {
-      var mp4 = v.querySelector('source[type="video/mp4"]');
-      if (mp4) { v.__whMp4 = 1; v.src = mp4.src; }
-    }
-    try { v.load(); } catch (e) {}  // clears v.error and re-selects the source
-    v.muted = true; v.loop = true; v.playsInline = true;
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-  }
-
-  function tick() {
-    var clips = [].slice.call(document.querySelectorAll('video.wh-clip'));
-    if (!clips.length) return;
-    clips.forEach(function (v) {
-      v.muted = true; v.loop = true; v.playsInline = true;
-      if (reduce) { v.pause(); return; }
-      // On RELOAD (not first load) a clip regularly comes back reporting
-      // paused=false while frozen -- sometimes with MEDIA_ERR_DECODE, some-
-      // times silently stuck at t=0 -- because two VP9 decoders are being
-      // claimed while the previous page still holds its own. The files
-      // themselves decode clean, so recover rather than re-encode: catch
-      // both the error case and "not paused but time is not advancing".
-      if (v.error) { revive(v); return; }
-      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
-      var prev = lastT.get(v);
-      if (prev !== undefined && v.currentTime === prev) {
-        var s = (stall.get(v) || 0) + 1;
-        stall.set(v, s);
-        if (s >= 3) { stall.set(v, 0); revive(v); }   // ~1.5s frozen
-      } else { stall.set(v, 0); tries.set(v, 0); }
-      lastT.set(v, v.currentTime);
-    });
-    if (reduce) return;
-    // Both clips are cut against one shared schedule, but they decode
-    // independently and can start fractionally apart. Correct with playback
-    // RATE, not by seeking: a seek re-buffers and can cost more time than it
-    // recovers, which loops into a visible stutter every tick. Only a gross
-    // desync is worth a hard seek.
-    var lead = clips[0];
-    if (lead.paused || !lead.duration) return;
-    clips.forEach(function (v) {
-      if (v === lead || v.paused || !v.duration) return;
-      var d = lead.currentTime - v.currentTime;
-      // One clip wrapping before the other shows a near-full-duration delta;
-      // that resolves itself within a tick, so leave it alone.
-      if (Math.abs(d) > lead.duration / 2) { v.playbackRate = 1; return; }
-      if (Math.abs(d) > 2) { v.currentTime = lead.currentTime; v.playbackRate = 1; }
-      else if (Math.abs(d) > 0.25) { v.playbackRate = d > 0 ? 1.04 : 0.96; }
-      else v.playbackRate = 1;
-    });
-  }
-
-  tick();
-  window.addEventListener('load', tick);
-  setInterval(tick, 500);
-
-  // Autoplay refused for any other reason (iOS Low Power Mode) clears on the
-  // first user gesture.
-  var evts = ['pointerdown', 'keydown', 'touchstart'];
-  evts.forEach(function (e) {
-    document.addEventListener(e, tick, { passive: true, once: true });
-  });
-})();
 </script>
 <script>
 /* The After frame embeds the live site so it can actually be scrolled and
