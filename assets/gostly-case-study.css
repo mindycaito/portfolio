@@ -292,7 +292,7 @@
 }
 
 .ga-wordmark-visual {
-  background: #24242a;
+  background: #000;
 }
 
 .ga-wordmark {
@@ -321,7 +321,7 @@
 }
 
 .ga-brand .cs-brand-text:nth-child(3) {
-  background: #000;
+  background: #24242a;
 }
 
 .ga-brand .cs-brand-text h3 {
