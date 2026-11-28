@@ -252,8 +252,10 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
   .about-photos{grid-template-columns:repeat(4,minmax(0,1fr))}
   .about-photo{grid-column:auto}
 }
-/* Mobile: the four photos make two rows of two. */
+/* Mobile: the four photos make two rows of two, and the bottom pair swaps sides (the sea-cave photo sits bottom left, the hikers bottom right). Mobile only: tablet and desktop keep the source order. */
 @media(max-width:720px){
+  .about-photo:nth-child(3){order:4}
+  .about-photo:nth-child(4){order:3}
   .about-top{padding-top:22px}
   .about-id{font-size:clamp(11px,3.6vw,16px);letter-spacing:.07em}
   .about-bio{row-gap:36px;margin-top:26px}
@@ -461,15 +463,24 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
    trackpad gesture can take over. Past the duplicate set the scroll resets by
    half the track width, invisible because the second set is identical to the
    first. Elements are re-queried each tick, since the runtime re-renders the
-   template on mount and cached nodes would be detached. */
+   template on mount and cached nodes would be detached.
+   Mobile only (720px and down): the drift waits until the rail is actually on
+   screen, so it starts when the visitor scrolls to it and holds its place while
+   it is off screen. Tablet and desktop drift from page load, as before. */
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia('(max-width: 720px)');
   var paused = false, carry = 0;
   function rail() { return document.querySelector('.skill-rail'); }
+  // "On screen" = at least 40% of the rail's height is inside the window.
+  function onScreen(r) {
+    var b = r.getBoundingClientRect();
+    return b.height > 0 && Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0) >= b.height * 0.4;
+  }
   function tick() {
     var r = rail();
     if (!r) return;
-    if (!paused && !still) {
+    if (!paused && !still && (!phone.matches || onScreen(r))) {
       // Sub-pixel writes to scrollLeft get rounded away, so the drift is
       // carried and spent a whole pixel at a time. ~34px a second.
       carry += 0.55;
