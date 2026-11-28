@@ -98,6 +98,12 @@ image-slot{display:block;width:100%;height:100%}
   /* the chips belong to the phone above them, so they track the SAME width --
      capped at their original 290 so nothing widens versus desktop */
   .dv-opts>.dv-opt:last-child .wh-ba-chips{max-width:min(290px,var(--phw))!important}
+  /* AFTER phone: a screenshot of the redesigned site is the frame's own background,
+     and the live iframe sits on top of it, invisible and untappable, until the script
+     below has seen the live site actually load and answer. If it never does (offline,
+     blocked, renamed, slow), the screenshot simply stays. */
+  .wh-live-phone iframe{opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .wh-live-phone.is-live iframe{opacity:1;pointer-events:auto}
   /* The BEFORE/AFTER labels size from `0.55vw + 8px`, which bottoms out on its
      11px floor for every viewport under ~545px -- so they end up the smallest
      type on the page exactly where they are doing the most work. Raise only the
@@ -883,7 +889,7 @@ nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,
 <div class="wh-ba-spacer"></div>
 <div data-reveal data-reveal-delay="120">
 <div style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;text-align:center;margin-bottom:20px">After</div>
-<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-live-phone" style="position:relative;width:100%;height:100%;overflow:hidden"><iframe data-preview-deferred-src="https://nicrios.github.io/wild-hawaii-ocean-adventures/index.html" title="The redesigned Wild Hawaii site, live" loading="lazy" style="border:0;display:block;width:390px;transform-origin:0 0"></iframe></div></div></div>
+<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-live-phone" style="position:relative;width:100%;height:100%;overflow:hidden;background:#0b0b0d url('../assets/wild-hawaii-after-mobile.jpg') top center/cover no-repeat"><iframe data-preview-deferred-src="https://nicrios.github.io/wild-hawaii-ocean-adventures/index.html" title="The redesigned Wild Hawaii site, live" loading="lazy" style="border:0;display:block;width:390px;transform-origin:0 0"></iframe></div></div></div>
 <div class="wh-ba-chips" style="display:flex;flex-direction:column;gap:11px;max-width:290px;margin:0 auto">
 <span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#004E72;border:1.5px solid #004E72;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Consistent visual language</span>
 <span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#004E72;border:1.5px solid #004E72;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Clear call to action</span>
@@ -1168,6 +1174,45 @@ class Component extends DCLogic {
 })();
 </script>
 <script>
+/* AFTER frame fallback. The live iframe stays hidden behind the screenshot (see the
+   .wh-live-phone rules) until two things are true: it has fired its load event AND a
+   direct request to the same address came back OK. The second check matters because an
+   iframe that fails to load (offline, a 404, a blocked or renamed site) still fires
+   "load" in most browsers and would otherwise show its error page. If either never
+   happens, the screenshot simply stays. */
+(function () {
+  var answered = {};                                  // src -> true / false once checked, null while waiting
+  function apply() {
+    document.querySelectorAll('.wh-live-phone').forEach(function (box) {
+      var f = box.querySelector('iframe');
+      var src = f && f.getAttribute('src');
+      box.classList.toggle('is-live', !!(src && f.__whLoaded && answered[src] === true));
+    });
+  }
+  function check(src) {
+    if (src in answered) return;
+    answered[src] = null;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
+    fetch(src, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { answered[src] = r.ok; })
+      .catch(function () { answered[src] = false; })
+      .then(function () { clearTimeout(timer); apply(); });
+  }
+  // `load` does not bubble, but it can be caught on the way down. Delegated because the
+  // canvas runtime re-renders this document and would drop anything bound to the iframe.
+  document.addEventListener('load', function (e) {
+    var f = e.target, src = f && f.tagName === 'IFRAME' && f.closest && f.closest('.wh-live-phone') && f.getAttribute('src');
+    if (!src) return;                                 // not our iframe, or its empty initial load
+    f.__whLoaded = true;
+    check(src);
+    apply();
+  }, true);
+  // a late re-render can reset the class; keep re-applying for a while, as the scaler does
+  var n = 0, t = setInterval(function () { apply(); if (++n > 20) clearInterval(t); }, 400);
+})();
+</script>
+<script>
 /* BEFORE frame: the old site's hero was a Nivo carousel, so its prev/next
    arrows are part of the screenshot. Make them real -- the five frames are
    captures of the five actual hero slides, taken at a 390px phone width with
@@ -1180,28 +1225,46 @@ class Component extends DCLogic {
    about 44px even on the smallest frame, which is the minimum comfortable
    tap size, and there is nothing else clickable in an image to hit by mistake. */
 (function () {
-  var SLIDES = [
-    'assets/wild-hawaii-before-hero-1.jpg',
-    'assets/wild-hawaii-before-mobile.png',
-    'assets/wild-hawaii-before-hero-3.jpg',
-    'assets/wild-hawaii-before-hero-4.jpg',
-    'assets/wild-hawaii-before-hero-5.jpg'
+  var NAMES = [
+    'wild-hawaii-before-hero-1.jpg',
+    'wild-hawaii-before-mobile.png',
+    'wild-hawaii-before-hero-3.jpg',
+    'wild-hawaii-before-hero-4.jpg',
+    'wild-hawaii-before-hero-5.jpg'
   ];
-  var i = 1, warmed = false;
+  var i = 1, warmed = false, dir = null, home = null;
+  // The image folder and the first frame come from the markup's own <img src>, not
+  // from this script, so the slides follow the page wherever it lives. They used to be
+  // hard-coded as "assets/..." here, which broke the moment the page moved from the
+  // site root to /wild-hawaii/ and left a broken-image icon in the frame.
+  function learn(img) {
+    if (dir !== null) return;
+    home = img.getAttribute('src');
+    dir = home.replace(/[^\/]*$/, '');
+  }
+  function url(k) { return dir + NAMES[k]; }
   function sync() {
     document.querySelectorAll('.wh-before-slide').forEach(function (img) {
-      if (img.getAttribute('src') !== SLIDES[i]) img.setAttribute('src', SLIDES[i]);
+      learn(img);
+      if (img.getAttribute('src') !== url(i)) img.setAttribute('src', url(i));
     });
   }
+  // Self-heal: if a frame ever fails to load, put the first frame back instead of
+  // leaving a broken-image icon.
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || !img.classList || !img.classList.contains('wh-before-slide')) return;
+    if (home && img.getAttribute('src') !== home) { i = 1; img.setAttribute('src', home); }
+  }, true);
   // Delegated: the canvas runtime re-renders this document through React, which
   // would discard a handler bound to the button itself.
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-wh-before]');
     if (!b) return;
     e.preventDefault();
-    i = (i + parseInt(b.getAttribute('data-wh-before'), 10) + SLIDES.length) % SLIDES.length;
+    i = (i + parseInt(b.getAttribute('data-wh-before'), 10) + NAMES.length) % NAMES.length;
     sync();
-    if (!warmed) { warmed = true; SLIDES.forEach(function (s) { new Image().src = s; }); }
+    if (!warmed && dir !== null) { warmed = true; NAMES.forEach(function (n, k) { new Image().src = url(k); }); }
   });
   // Same re-render caveat as the scaler above: re-assert the CURRENT slide for a
   // while after load, so a late React pass cannot snap the frame back to slide 2.
