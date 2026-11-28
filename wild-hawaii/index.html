@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Hawaii Ocean Adventures — Mindy Caito</title>
+<script src="../assets/vendor/react-18.3.1/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="../assets/vendor/react-18.3.1/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+<script src="../support.js"></script>
+<script src="../assets/case-study-motion-init.js"></script>
+<link rel="stylesheet" href="../assets/hero-previews.css">
+<link rel="stylesheet" href="../assets/case-study-motion.css?v=focus-1">
+<script src="../assets/hero-previews.js?v=paired-scroll-2" defer></script>
+<script src="../assets/case-study-motion.js?v=focus-1" defer></script>
+<link rel="canonical" href="https://mindycaito.com/wild-hawaii/">
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Barlow+Condensed:ital,wght@0,500;0,600;1,500&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="../image-slot.js?v=clean-routes"></script>
+<style>
+*{box-sizing:border-box}
+/* Clip sideways overflow at the ROOT. Full-bleed art and offset panels are
+   meant to run past the page edge; they should be cut off at the viewport,
+   not make the page scroll sideways. `clip` is preferred over `hidden`
+   because it clips WITHOUT creating a scroll container; `hidden` is listed
+   first as a fallback for browsers without `clip`. */
+html{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:#F6EEDF;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+image-slot{display:block;width:100%;height:100%}
+.dv-turn{padding:52px 56px 64px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 26px}
+.dv-tid{font:700 10px "Space Mono",monospace;padding:4px 8px;background:#111;color:#fff;border-radius:5px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#e7e4dd}
+.dv-opts{display:flex;flex-wrap:wrap;gap:44px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.dv-oid{font:700 10.5px "Space Mono",monospace;padding:4px 8px;background:rgba(255,255,255,.1);color:#e7e4dd;border-radius:6px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:9px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(231,228,221,.6)}
+.dv-opt:target .dv-oid{background:#6A5AE0;color:#fff}
+.dv-card{width:1280px;max-width:100%;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dv-next{margin:30px 0 0;font:12px/1.6 system-ui,sans-serif;color:rgba(231,228,221,.55)}
+.dv-next a{color:#c9b8ff}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(8%,-6%) scale(1.15)}66%{transform:translate(-6%,7%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+@keyframes drift2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-10%,8%) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-9px) rotate(var(--r,0deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dv-turn{padding:0;background:#F6EEDF}
+.dv-thd,.dv-next,.dv-opts>.dv-opt:first-child,.dv-opts>.dv-opt:last-child>.dv-olabel{display:none!important}
+.dv-opts{display:block}
+.dv-opts>.dv-opt:last-child{display:block;width:100%;scroll-margin-top:0}
+.dv-opts>.dv-opt:last-child>.dv-card{width:100%;max-width:none;border-radius:0;overflow:visible;box-shadow:none}
+.dv-opts>.dv-opt:last-child h1,.dv-opts>.dv-opt:last-child h2,.dv-opts>.dv-opt:last-child h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important;text-transform:uppercase}
+.dv-opts>.dv-opt:last-child h1{font-size:clamp(74px,9vw,118px)!important;line-height:.84!important}
+.dv-opts>.dv-opt:last-child h2{font-size:clamp(42px,5.5vw,68px)!important;line-height:.96!important}
+.dv-opts>.dv-opt:last-child h2.wh-cta-title{font-size:clamp(52px,12vw,168px)!important;font-weight:400!important;line-height:.84!important}
+/* image-slot draws a dashed placeholder outline on empty slots; the ring is
+   exposed as a CSS part, so hide it here rather than editing the component */
+.dv-opts>.dv-opt:last-child image-slot::part(ring){display:none!important}
+/* ===================== RESPONSIVE =====================
+   NEVER target layout with `[style*="…"]` attribute selectors here. The canvas
+   runtime (support.js) re-renders this document through React, which RE-WRITES
+   every inline style attribute with spaces after the colons and commas:
+       authored  ->  grid-template-columns:repeat(3,1fr)
+       live DOM  ->  grid-template-columns: repeat(3, 1fr)
+   The unspaced selector then matches nothing and the rule dies SILENTLY -- the
+   layout simply stays at its desktop columns. An entire mobile layer was lost
+   this way. Always hook layout onto a real class (the `wh-` prefixed ones).
+
+   Desktop >=1025px is the reference rendering and is deliberately untouched:
+   every rule below lives inside a max-width query of 1024px or less. */
+
+/* LAPTOP -- ease the hero crowding before the tablet stack kicks in */
+@media(max-width:1024px){
+  .dv-opts>.dv-opt:last-child section{padding-left:40px!important;padding-right:40px!important}
+  .dv-opts>.dv-opt:last-child header{padding-left:40px!important;padding-right:40px!important}
+  .dv-opts>.dv-opt:last-child footer{padding-left:40px!important;padding-right:40px!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top h1{font-size:clamp(58px,7.4vw,86px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(40px,5.3vw,62px)!important}
+  /* Before/After phones. At a fixed 320 they wedge against their column from
+     ~800px down (and overflow it under ~740), so they have to start giving way
+     well before the layout actually breaks. One continuous ramp across the whole
+     range -- it still resolves to exactly 320 at 1024, so desktop is untouched,
+     and it leaves real air on either side at every width below that. */
+  .dv-opts>.dv-opt:last-child .wh-ba-grid{--phw:min(320px,calc(28vw + 48px))}
+  .dv-opts>.dv-opt:last-child .wh-phone{width:var(--phw)!important;max-width:100%!important;height:auto!important;aspect-ratio:320/657}
+  /* Bezel and corners as a FRACTION of the frame, taken from the authored
+     320px phone (34/9/26 -> .106/.028/.081). Driving them off --phw means one
+     number governs the frame and its chrome together, so they resolve to
+     exactly 34/9/26 wherever --phw is 320 and stay in proportion below it. */
+  .dv-opts>.dv-opt:last-child .wh-phone{border-radius:calc(var(--phw)*.106)!important;padding:calc(var(--phw)*.028)!important;overflow:hidden}
+  .dv-opts>.dv-opt:last-child .wh-phone>div{border-radius:calc(var(--phw)*.081)!important;height:100%!important}
+  /* the chips belong to the phone above them, so they track the SAME width --
+     capped at their original 290 so nothing widens versus desktop */
+  .dv-opts>.dv-opt:last-child .wh-ba-chips{max-width:min(290px,var(--phw))!important}
+  /* The BEFORE/AFTER labels size from `0.55vw + 8px`, which bottoms out on its
+     11px floor for every viewport under ~545px -- so they end up the smallest
+     type on the page exactly where they are doing the most work. Raise only the
+     FLOOR and keep the authored formula, so at 1024 this still resolves to the
+     same 13.6px it always did and nothing steps at the breakpoint. */
+  .dv-opts>.dv-opt:last-child .wh-ba-grid>div>div:first-child{font-size:clamp(14px,calc(0.55vw + 8px),16px)!important}
+  /* The IG text block is capped at 67% of its grid column, and that column is
+     itself shrinking against a fixed 320px phone -- so the cap compounds and the
+     paragraph collapses from 460px at 1280 to 293px at 901 before the layout ever
+     stacks. Releasing the percentage lets the paragraph's own 460px cap govern,
+     which holds a steady measure all the way down to the 900 stack point.
+     Deliberately scoped to <=1024: at 1025+ the 67% still resolves to the
+     reference 508px text column, so desktop does not move. */
+  .dv-opts>.dv-opt:last-child .wh-ig-text{max-width:100%!important}
+}
+/* TABLET */
+@media(max-width:900px){
+  .dv-opts>.dv-opt:last-child header{padding:48px 32px 64px!important}
+  .dv-opts>.dv-opt:last-child footer{padding-left:32px!important;padding-right:32px!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top,.dv-opts>.dv-opt:last-child .wh-hero-bottom{max-width:100%!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top{margin-bottom:28px}
+  .dv-opts>.dv-opt:last-child .wh-hero-top h1{font-size:clamp(72.8px,12.6vw,128.8px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(47.6px,8.96vw,84px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-lead,.dv-opts>.dv-opt:last-child .wh-hero-body{max-width:100%!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-mockup{position:relative!important;top:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:100%;margin:0 0 68px}
+  /* Stacked, the mock-up should sit directly under the title lockup rather than
+     after the subtitle -- the device shot is the thing worth seeing first on a
+     phone, and pushing it below a line of copy buries it under the fold.
+     The pieces live in two wrappers (.wh-hero-top holds the title + subtitle,
+     .wh-hero-bottom the body copy + CTA) with the mock-up between them, so
+     `display:contents` dissolves both wrappers into the same column and `order`
+     can then interleave their children:
+        title -> OCEAN ADVENTURES -> mock-up -> subtitle -> body -> CTA
+     The wrappers' own margins go with their boxes, so the 28px that used to sit
+     under .wh-hero-top moves onto the title line itself. */
+  .dv-opts>.dv-opt:last-child .wh-hero-grid{display:flex;flex-direction:column}
+  .dv-opts>.dv-opt:last-child .wh-hero-top,
+  .dv-opts>.dv-opt:last-child .wh-hero-bottom{display:contents}
+  .dv-opts>.dv-opt:last-child .wh-hero-top h1{order:1}
+  .dv-opts>.dv-opt:last-child .wh-hero-top>div{order:2;margin-bottom:28px!important}
+  /* Measured, the 40px that used to sit here bought only 12px of visible air:
+     the phone overhangs the mock-up's box by --wh-phone-drop, which ate most of
+     it. The subtitle therefore sat closer to the art (12px) than to the body
+     copy it introduces (14px), so it read as a caption on the mock-up rather
+     than as the opening of the text block. Add the overhang back on top of the
+     gap so the number here is the gap you actually SEE, and use the same
+     rhythm the page puts between sections -- the device shot is the focus, and
+     it should be separated from the copy as firmly as any other block. */
+  .dv-opts>.dv-opt:last-child .wh-hero-mockup{order:3;margin-bottom:calc(clamp(56px,8vw,72px) + var(--wh-phone-drop))!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-lead{order:4;margin-bottom:14px!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-body{order:5;margin-top:0!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-bottom>div{order:6}
+  /* The phone deliberately hangs past the bottom of the mock-up's box. That
+     overhang is shared with the spacing rule below, so the gap under the art
+     stays what it says it is if this ever changes. */
+  .dv-opts>.dv-opt:last-child .wh-hero-mockup{--wh-phone-drop:28px}
+  .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{right:-10px!important;bottom:calc(-1 * var(--wh-phone-drop))!important}
+  /* The device CHROME was authored in fixed px for a ~520px laptop and a 132px
+     phone. Both frames shrink fluidly on mobile but the bezel and the corner
+     radii did not follow, so at 390px the phone screen is 78px wide behind a
+     20px inner radius -- the corners eat the video and it reads as a toy. Scale
+     every piece of chrome from the same viewport ramp instead, using the
+     DESKTOP proportion as the ceiling: each clamp still resolves to its exact
+     authored value at 900px, so nothing steps at the breakpoint. */
+  .dv-opts>.dv-opt:last-child .wh-lap-body{border-radius:clamp(10px,3.4vw,18px)!important;padding:clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px) 0!important}
+  .dv-opts>.dv-opt:last-child .wh-lap-screen{border-radius:clamp(5px,1.9vw,10px)!important}
+  .dv-opts>.dv-opt:last-child .wh-lap-base{height:clamp(8px,2.7vw,14px)!important;border-radius:0 0 clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px)!important}
+  .dv-opts>.dv-opt:last-child .wh-lap-foot{height:clamp(3px,1.2vw,6px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-phone-frame{padding:clamp(3px,1.35vw,8px)!important;border-radius:clamp(9px,3.1vw,26px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-phone-frame>div{border-radius:clamp(6px,2.3vw,20px)!important}
+  /* The lower hero glow is a 420px disc sitting at `bottom:-180px`, so 180px of
+     it hangs below its wrapper -- and the wrapper is `overflow:hidden`. Its
+     blur is therefore sliced off mid-gradient, which paints a hard horizontal
+     edge right where the hero meets the first section: measured at 390px the
+     background steps from 234,229,222 to 246,238,223 in a single row at y=919,
+     straight across the page. It reads as two different section colours.
+     The ticker used to sit over that join and hide it; taking the ticker off
+     mobile is what exposed it. Lift the disc clear of the cut instead, so its
+     falloff finishes inside the wrapper and the wash fades out on its own. */
+  .dv-opts>.dv-opt:last-child .wh-hero-glow-low{bottom:140px!important}
+  /* The rotated ticker only works as a full-bleed band under a wide hero; on a
+     stacked layout it lands between the CTA and the first section as another
+     horizontal rule and interrupts the read. Dropping it also removes two of
+     the three decorative elements that bleed past the viewport here. */
+  .dv-opts>.dv-opt:last-child .wh-marquee{display:none!important}
+  .dv-opts>.dv-opt:last-child section{padding-left:32px!important;padding-right:32px!important}
+  /* Only the HORIZONTAL padding was ever overridden for mobile, so every section
+     kept its desktop vertical padding -- and those were authored per-section
+     (110/120/100/80/0). Stacked, adjacent sections add up: a 120 bottom against
+     a 120 top is 240px of dead space on a 390px screen, and because the values
+     differ the gaps are also uneven from one seam to the next. Give the whole
+     page ONE vertical rhythm on mobile. The two structural exceptions keep
+     their meaning: `flush` sections are continuations of the block above them
+     and must stay joined, `tight` sections are deliberately paired with the one
+     that follows. */
+  .dv-opts>.dv-opt:last-child section{padding-top:clamp(48px,8vw,72px)!important;padding-bottom:clamp(48px,8vw,72px)!important}
+  .dv-opts>.dv-opt:last-child .wh-sec-flush{padding-top:0!important}
+  .dv-opts>.dv-opt:last-child .wh-sec-tight{padding-bottom:clamp(24px,4vw,36px)!important}
+  /* Third exception, and the one the blanket rule hurt most. This section is a
+     full-bleed photograph, not a block of copy -- its padding IS the
+     composition, which is why it was authored large and asymmetric (234/150 at
+     1200, roughly 1.55:1). Flattening it to 48/48 pushed the content from 44%
+     of the band to 73% and the photo stopped reading as a scene. Restoring the
+     authored clamp verbatim also means there is no step at 900: the same
+     expression governs on both sides of the breakpoint. */
+  .dv-opts>.dv-opt:last-child .wh-cta-band{padding-top:clamp(158px,19.5vw,280px)!important;padding-bottom:clamp(102px,12.5vw,180px)!important}
+  /* The photo carried only a flat #371C07 at 10%, so the white headline landed
+     wherever the sharks happened to be -- on a pale flank it had almost no
+     separation. Replace it with a tonal gradient in the section's own deep-ocean
+     blue: weighted at the top and bottom where the headline and button sit, and
+     lifted through the middle so the water still reads as a photograph rather
+     than a wash. Desktop keeps the authored 10% overlay. */
+  .dv-opts>.dv-opt:last-child .wh-cta-scrim{opacity:1!important;background:linear-gradient(180deg,rgba(0,38,58,.76) 0%,rgba(0,46,68,.54) 42%,rgba(0,38,58,.60) 70%,rgba(0,28,45,.78) 100%)!important}
+  /* 4-up grids halve; the 3-up overview cards still read fine at 3 across here */
+  /* The gallery is a COLLAGE -- one tall tile, one wide tile, the rest square.
+     Halving it to 2 columns is right, but flattening every tile to the same
+     cell (which the old grid-row/grid-column resets did) turns it into a
+     contact sheet and throws away the whole point of the section. Keep the
+     inline spans and let `dense` backfill the single-cell gap the tall tile
+     leaves beside it, so 4 columns become 2 without losing the rhythm:
+        [ tall ][ sq ]      col 1 spans two rows,
+        [ tall ][ sq ]      the wide tile runs edge to edge,
+        [   wide     ]      and the last pair closes it out.
+        [ sq  ][ sq  ]                                           */
+  .dv-opts>.dv-opt:last-child .wh-gallery{grid-template-columns:repeat(2,1fr)!important;grid-auto-flow:dense}
+  .dv-opts>.dv-opt:last-child .wh-plan{grid-template-columns:repeat(2,1fr)!important}
+  /* the -24px bleed only composes against the 4-up desktop grid; past that it
+     just reads as a misaligned first tile */
+  .dv-opts>.dv-opt:last-child .wh-g-tall{margin-left:0!important}
+  /* vertical rules between plan cells stop making sense once they wrap */
+  .dv-opts>.dv-opt:last-child .wh-plan-cell{padding:30px 24px!important;border-right:0!important;border-bottom:1.5px solid #d3c8b4}
+  .dv-opts>.dv-opt:last-child .wh-plan-cell:nth-child(odd){padding-left:0!important}
+  /* Stacked, the phone belongs directly under the intro paragraph rather than
+     after the whole text block. The comparison rows live INSIDE .wh-ig-text
+     while the phone is its sibling, so `display:contents` flattens the text
+     block into the same stack and `order` can then interleave them:
+     eyebrow / heading / paragraph -> phone -> comparison rows.
+     Grid gap goes to 0 because each child already carries its own margin. */
+  .dv-opts>.dv-opt:last-child .wh-ig-grid{grid-template-columns:1fr!important;gap:0!important}
+  .dv-opts>.dv-opt:last-child .wh-ig-text{max-width:100%!important;display:contents}
+  /* Stacked, the heading and the comparison rows both run the full content
+     width, so the paragraph's desktop-tuned 460px cap reads as a chopped-off
+     column rather than a measure. Release it, the same way .wh-hero-body is
+     released at this breakpoint, so the whole block shares one left and right
+     edge. */
+  .dv-opts>.dv-opt:last-child .wh-ig-text>p{max-width:100%!important}
+  /* The slider's inner layer must match the PHONE width, not its own clipped
+     parent (JS resizes that between 4% and 96%), so both read one length. */
+  .dv-opts>.dv-opt:last-child .wh-ig-phone{order:1;margin:12px auto 0!important;justify-self:center;--ph:min(240px,calc(100vw - 130px));width:var(--ph)!important;height:auto!important;aspect-ratio:320/657}
+  .dv-opts>.dv-opt:last-child .wh-ig-after-inner{width:var(--ph)!important;height:100%!important}
+  .dv-opts>.dv-opt:last-child .wh-ig-rows{order:2;margin-top:42px}
+  /* One body-copy ramp shared by the section leads and the community card, so
+     they stay the same size as each other all the way down. Each keeps its own
+     desktop maximum, and 2.1vw exceeds every max at 900px, so nothing changes
+     at the breakpoint itself. */
+  .dv-opts>.dv-opt:last-child .wh-ba-lead,
+  .dv-opts>.dv-opt:last-child .wh-community p{font-size:clamp(13px,2.1vw,18px)!important}
+  .dv-opts>.dv-opt:last-child .wh-gallery-lead{font-size:clamp(13px,2.1vw,17px)!important}
+  .dv-opts>.dv-opt:last-child .wh-community{padding:clamp(26px,6.7vw,60px)!important}
+}
+/* MOBILE */
+@media(max-width:720px){
+  /* ONE device size for the whole page on a phone. Every mock-up -- the IG
+     frame and both before/after frames -- is the same handset, so they should
+     measure the same; defining it once is what stops them drifting apart the
+     next time one of them is adjusted. ~83% of the content box, which puts the
+     edge just inside the body text, capped at 300 so it never outgrows the
+     721-900 tier above it. */
+  .dv-opts>.dv-opt:last-child{--wh-mock:min(300px,calc(100vw - 100px))}
+  .dv-opts>.dv-opt:last-child .wh-ig-phone{--ph:var(--wh-mock)!important}
+
+  /* ================= ONE TYPE SCALE FOR THE PHONE =================
+     Every section was typeset for the width it occupied on DESKTOP -- a third
+     of a row, half a row, a full row -- so once they all stack into the same
+     350px column their sizes no longer relate to each other. Measured at 390px
+     before this block: body copy came in at 12.5 / 13 / 14 / 15 / 16 (five
+     sizes, six line-heights), sub-headings at 18 / 21 / 22 / 38, and the
+     footer heading (38) outranked every section heading (32). Nothing is
+     wrong individually; together they read as unconsidered.
+
+     Two tokens replace the per-section values. Both are linear ramps pinned to
+     the authored desktop value at 720 and the mobile target at 390, so the
+     scale grows smoothly across the whole phone range instead of stepping.
+        --wh-body  14px @390  ->  16px @720
+        --wh-h3    20px @390  ->  24px @720
+     Sizes below 720 are therefore uniform BY CONSTRUCTION: a section cannot
+     drift unless someone gives it its own font-size again. */
+  .dv-opts>.dv-opt:last-child{--wh-body:clamp(14px,calc(0.606vw + 11.64px),16px);
+                              --wh-h3:clamp(20px,calc(1.21vw + 15.28px),24px)}
+
+  /* Body copy: one size, one measure, one leading, everywhere. */
+  .dv-opts>.dv-opt:last-child section p,
+  .dv-opts>.dv-opt:last-child .wh-hero-body{font-size:var(--wh-body)!important;line-height:1.6!important}
+  /* the old/new values in the comparison rows are body copy too */
+  .dv-opts>.dv-opt:last-child .wh-compare-row>span:nth-child(2),
+  .dv-opts>.dv-opt:last-child .wh-compare-row>span:nth-child(4){font-size:var(--wh-body)!important;line-height:1.6!important}
+
+  /* Sub-headings: card titles, plan-cell titles and brand-card titles all land
+     on one size. The brand cards keep their cqi ramp -- they are the only block
+     that stays two-up, so their type has to track the cell rather than the
+     viewport -- but the FLOOR is raised to --wh-h3 so it agrees with the rest
+     at phone widths. */
+  .dv-opts>.dv-opt:last-child .wh-plan-cell h3{font-size:var(--wh-h3)!important;line-height:1.1!important}
+
+  /* Section headings. The flat 32px below dropped 10px at the 720 boundary
+     against the authored clamp; ramp it instead so it resolves to exactly 42
+     there. The footer heading rides the same ramp to its own authored 38 --
+     previously it sat at 38 while every h2 was 32, which inverted the
+     hierarchy on the one screen where they are read one after another. */
+  .dv-opts>.dv-opt:last-child h2{font-size:clamp(32px,calc(3.03vw + 20.18px),42px)!important}
+  .dv-opts>.dv-opt:last-child footer h3{font-size:clamp(32px,calc(1.82vw + 24.91px),38px)!important}
+
+  /* Labels. The numbered section eyebrows were already one size but sat on
+     three different margins (18 / 20 / 22), and the small caption labels came
+     in at 9 and 10. Collapse both to a single label style, so the page carries
+     exactly one label size -- plus BEFORE/AFTER, which is deliberately larger
+     because it labels a graphic rather than a section. */
+  .dv-opts>.dv-opt:last-child .wh-eyebrow{margin-bottom:18px!important}
+  .dv-opts>.dv-opt:last-child .wh-compare-row>span:first-child,
+  .dv-opts>.dv-opt:last-child .wh-footer-pages>div:first-child{font-size:11px!important}
+  /* the third label of this size, the brand-card corner pill, is set with the
+     rest of that card's rules further down */
+  .dv-opts>.dv-opt:last-child .wh-hero-top h1{font-size:clamp(61.6px,12.6vw,91px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-top>div{font-size:clamp(39.2px,8.96vw,64.4px)!important}
+  .dv-opts>.dv-opt:last-child .wh-hero-mockup{max-width:100%!important}
+  .dv-opts>.dv-opt:last-child header{padding:36px 20px 56px!important}
+  .dv-opts>.dv-opt:last-child section{padding-left:20px!important;padding-right:20px!important}
+  .dv-opts>.dv-opt:last-child footer{padding:56px 20px 48px!important}
+
+  /* Three-phone showcase: hold the desktop composition instead of distorting it.
+     Every part of it is authored as clamp(floor, Ncqi, ceiling); the ceilings all
+     hit together at the top, but the FLOORS bind at different container widths --
+     the card's height floors at 500 while its width keeps shrinking, so the frame
+     goes from 1.92:1 to 1.23:1, and the phones floor at ~460 and stop shrinking at
+     all. Measured result at 360: the phones fill 105.6% of the card and the rotated
+     corners are clipped, versus a steady 74.7% at every width from 600 up.
+     Dropping the floors -- min(ceiling, Ncqi) -- makes the whole group one rigid
+     unit that scales as a piece, so mobile shows the same margin of background as
+     desktop. Each value below equals its authored clamp at 720, so nothing steps
+     at the breakpoint; above 720 the original clamps are untouched. */
+  .dv-opts>.dv-opt:last-child .wh-trio{height:min(620px,52cqi)!important;border-radius:min(24px,3.53cqi)!important}
+  .dv-opts>.dv-opt:last-child .wh-trio-row{gap:min(20px,1.71cqi)!important}
+  .dv-opts>.dv-opt:last-child .wh-trio-side{width:min(245px,21cqi)!important;height:min(492px,42cqi)!important}
+  .dv-opts>.dv-opt:last-child .wh-trio-ctr{width:min(270px,23cqi)!important;height:min(545px,46.5cqi)!important}
+  .dv-opts>.dv-opt:last-child .wh-trio-side,
+  .dv-opts>.dv-opt:last-child .wh-trio-ctr{border-radius:min(24px,2.05cqi)!important;padding:min(9px,0.77cqi)!important}
+  .dv-opts>.dv-opt:last-child .wh-trio-side>div,
+  .dv-opts>.dv-opt:last-child .wh-trio-ctr>div{border-radius:min(16px,1.37cqi)!important}
+
+  /* One card per row now, so the padding and the icon block -- both sized for a
+     third-width desktop card -- are the two things making these tall. Trim the
+     inset, shrink the tile, and put the body copy on the same ramp as every
+     other section (15 -> 13px at 390), which also costs it a line. */
+  .dv-opts>.dv-opt:last-child .wh-cards-3>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:22px!important;border-radius:16px!important}
+  .dv-opts>.dv-opt:last-child .wh-cards-3>div>div:first-child{width:38px!important;height:38px!important;border-radius:10px!important;margin-bottom:0!important}
+  .dv-opts>.dv-opt:last-child .wh-cards-3>div>div:first-child svg{width:19px!important;height:19px!important}
+  .dv-opts>.dv-opt:last-child .wh-cards-3 h3{font-size:var(--wh-h3)!important;line-height:1.1!important;margin:0!important}
+  .dv-opts>.dv-opt:last-child .wh-cards-3 p{grid-column:1/-1;margin-top:10px!important;font-size:var(--wh-body)!important;line-height:1.6!important}
+
+  /* --- single-column stacks --- */
+  .dv-opts>.dv-opt:last-child .wh-cards-3,
+  .dv-opts>.dv-opt:last-child .wh-plan{grid-template-columns:1fr!important}
+  /* The footer keeps its two columns on a phone, matching index.html -- the
+     markup here is already the same `1fr auto` grid, so only the mobile
+     overrides had to go. Index buys the room by shrinking the nav links rather
+     than stacking, so do the same: 20px would wrap CONTACT against the
+     heading at 360. */
+  .dv-opts>.dv-opt:last-child .wh-footer-grid{gap:20px!important}
+  .dv-opts>.dv-opt:last-child .wh-footer-pages>div:last-child{font-size:15px!important;gap:13px!important}
+  /* guest photos keep the desktop composition: two up, then one across the
+     full width (the third cell's inline `grid-column:span 2` still applies) */
+  .dv-opts>.dv-opt:last-child .wh-guests{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
+  .dv-opts>.dv-opt:last-child .wh-guests>div>div:last-child{left:8px!important;bottom:8px!important;font-size:9px!important;padding:6px 9px!important;gap:5px!important}
+  .dv-opts>.dv-opt:last-child .wh-guests>div>div:last-child svg{width:11px!important;height:11px!important}
+
+  /* --- gallery: two up, shorter rows, and drop the desktop-only bleeds --- */
+  .dv-opts>.dv-opt:last-child .wh-gallery{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:190px!important;gap:12px!important}
+  .dv-opts>.dv-opt:last-child .wh-g-tall{margin-left:0!important}
+  .dv-opts>.dv-opt:last-child .wh-gallery-lead{padding-right:0!important}
+
+  /* --- Before & After: stay side by side, sized as large as the width allows --- */
+  /* minmax(0,…) not 1fr: the After frame embeds a 390px-wide live iframe, and a
+     bare 1fr floors at min-content, so that iframe would inflate its own column
+     and shove the Before column off the screen. */
+  /* Side by side, each phone only gets ~28vw and the screenshots inside stop
+     being legible at all. Stacked, one phone can take nearly the full content
+     width -- roughly double -- which is the only size at which the old-vs-new
+     comparison actually reads on a handset. Both frames and both chip lists
+     centre on the same axis, and the chips take --phw so a list can never be
+     wider or narrower than the phone it belongs to. */
+  .dv-opts>.dv-opt:last-child .wh-ba-grid{grid-template-columns:1fr!important;gap:40px!important;--phw:var(--wh-mock)}
+  .dv-opts>.dv-opt:last-child .wh-ba-spacer{display:none!important}
+  .dv-opts>.dv-opt:last-child .wh-ba-chips{max-width:var(--phw)!important}
+
+  /* Chrome now scales from --phw in the 1024 tier, so the flat 22/5/18 shrink
+     that these needed while they were ~157px wide is gone. */
+  .dv-opts>.dv-opt:last-child .wh-phone{margin-bottom:18px!important}
+  /* The IG slider's inner layer must match the PHONE width, not its own clipped
+     parent (which JS resizes between 4% and 96%) -- so drive both from one
+     viewport-derived length rather than a percentage. */
+
+  /* --- copy blocks that were sized for a wide column --- */
+  .dv-opts>.dv-opt:last-child .wh-plan-cell{padding:26px 0!important;border-right:0!important;border-bottom:1.5px solid #d3c8b4}
+  .dv-opts>.dv-opt:last-child .wh-plan-cell-last{border-bottom:0}
+  .dv-opts>.dv-opt:last-child .wh-plan-cell h3{min-height:0!important}
+  /* --- comparison rows: 4 columns of ~110px is unreadable; stack them --- */
+  .dv-opts>.dv-opt:last-child .wh-compare-row{grid-template-columns:1fr!important;gap:4px!important;padding:14px 0!important}
+  /* Stacked, the old and new values read as two unrelated lines -- the whole
+     point of the row is the transition. Turn the arrow to point down the stack
+     so it still says "this became that". */
+  .dv-opts>.dv-opt:last-child .wh-compare-row>span:nth-child(3){display:block!important;width:1em;line-height:1;transform:rotate(90deg);margin:3px 0}
+
+  /* These three carry a class, which outranks the `section p` rule above no
+     matter where it sits, so they have to be named to join the scale. They are
+     set LAST on purpose: their tablet ramps live in the 900 block and would
+     otherwise win here on specificity. */
+  .dv-opts>.dv-opt:last-child .wh-ba-lead,
+  .dv-opts>.dv-opt:last-child .wh-gallery-lead,
+  .dv-opts>.dv-opt:last-child .wh-community p{font-size:var(--wh-body)!important;line-height:1.6!important}
+}
+/* SMALL PHONE */
+@media(max-width:480px){
+  .dv-opts>.dv-opt:last-child .wh-gallery{grid-auto-rows:150px!important}
+}
+nav>div:last-child a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
+nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,clamp(319px,calc(442.7px - 10.31vw),400px))}
+@media(max-width:720px){nav{justify-content:center}nav>div:last-child{gap:0!important;width:min(97%,400px)}}
+/* Edge-to-edge brand cards use their container width, never screen height.
+   Minimum type sizes let narrow rows grow only when the copy needs the room. */
+.dv-opts>.dv-opt:last-child .wh-brand-section{position:relative;max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+/* Match the next section across the existing bottom padding at every width. */
+.dv-opts>.dv-opt:last-child .wh-brand-section::after{content:"";position:absolute;inset:auto 0 0;height:0;padding-bottom:inherit;background:#EDE3D0;pointer-events:none}
+.dv-opts>.dv-opt:last-child .wh-brand-section>.wh-brand-heading{padding-left:20px;padding-right:20px}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-grid{container-type:inline-size;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;width:100%;max-width:none!important;gap:0!important;margin:0!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-grid>div{container-type:inline-size;min-width:0;border:0!important;border-radius:0!important;aspect-ratio:auto!important;min-height:min(50cqi,640px)!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text{padding:min(4.55cqi,58px)!important;justify-content:center!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text>h3,.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text>p{width:100%;max-width:525px;margin-left:auto!important;margin-right:auto!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text h3{font-size:clamp(18px,10.5cqi,55px)!important;line-height:1.05!important;margin-bottom:clamp(7px,3.2cqi,17px)!important;text-wrap:balance}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-text p{font-size:clamp(12px,5.2cqi,27.25px)!important;line-height:1.6!important;text-wrap:pretty}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-wordmark{width:min(82%,525px)!important}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-label{left:min(9.1cqi,58px)!important;bottom:min(9.1cqi,58px)!important;right:auto!important;top:auto!important;font-size:clamp(9px,3.4cqi,22px)!important;line-height:1!important;padding:.65em .9em!important;border-radius:2em!important;letter-spacing:.05em!important;width:fit-content;white-space:nowrap}
+.dv-opts>.dv-opt:last-child .wh-brand-section .wh-brand-label--pattern{left:auto!important;bottom:auto!important;right:min(9.1cqi,58px)!important;top:min(9.1cqi,58px)!important}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Wild Hawaii case study &mdash; two bold, playful directions</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Deep Reef &mdash; dark, immersive, aurora gradient</div>
+<div class="dv-card" style="background:#0b0b10;color:#F6EFE1;font-family:'Archivo',sans-serif">
+
+<!-- NAV -->
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px);position:relative;z-index:5">
+<div style="font:800 17px/1 'Archivo';letter-spacing:-.01em">MINDY<span style="color:#6A5AE0">.</span>CAITO</div>
+<div style="display:flex;gap:34px;font:700 11px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#A29DB2">
+<a href="#1a" style="text-decoration:none">Home</a><a href="#1a" style="text-decoration:none;color:#F6EFE1">Works</a><a href="#1a" style="text-decoration:none">About</a><a href="#1a" style="text-decoration:none">Contact</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<header style="position:relative;overflow:hidden;padding:70px 56px 90px">
+<div style="position:absolute;inset:0;z-index:0;background:radial-gradient(120% 120% at 15% 10%,#1a1430 0%,#0b0b10 60%)"></div>
+<div style="position:absolute;width:640px;height:640px;left:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,#6A5AE0,transparent 62%);filter:blur(60px);opacity:.75;animation:drift 16s ease-in-out infinite;z-index:0"></div>
+<div style="position:absolute;width:560px;height:560px;right:-80px;top:40px;border-radius:50%;background:radial-gradient(circle,#CEFF32,transparent 62%);filter:blur(70px);opacity:.5;animation:drift2 20s ease-in-out infinite;z-index:0"></div>
+<div style="position:absolute;width:420px;height:420px;left:40%;bottom:-160px;border-radius:50%;background:radial-gradient(circle,#9E9EFF,transparent 62%);filter:blur(70px);opacity:.5;animation:drift 22s ease-in-out infinite;z-index:0"></div>
+<div style="position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center">
+<div>
+<div style="display:inline-flex;align-items:center;gap:10px;font:700 11px/1 'Space Mono';letter-spacing:.18em;text-transform:uppercase;color:#CEFF32;margin-bottom:26px"><span style="width:22px;height:1px;background:#CEFF32"></span>Case Study &mdash; 2025</div>
+<h1 style="font:800 96px/.92 'Archivo';letter-spacing:-.03em;margin:0 0 8px">Wild<br>Hawaii</h1>
+<p style="font:400 italic 30px/1.15 'Instrument Serif';color:#c9b8ff;margin:0 0 24px">A booking-first redesign for a Kona snorkel &amp; dive charter.</p>
+<p style="font:400 16px/1.6 'Archivo';color:#A29DB2;max-width:440px;margin:0 0 34px">Turning a cluttered, hard-to-navigate site into a focused, photo-forward experience &mdash; built to turn casual scrollers into booked guests.</p>
+<div style="display:flex;gap:14px;align-items:center">
+<a href="#1a" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#F6EFE1;color:#0b0b10;font:800 14px/1 'Archivo';padding:16px 24px;border-radius:40px">View Live <span style="font-size:15px">&#8599;</span></a>
+<a href="#1a" style="text-decoration:none;display:inline-flex;align-items:center;background:transparent;color:#F6EFE1;font:800 14px/1 'Archivo';padding:16px 24px;border-radius:40px;border:1.5px solid rgba(244,241,234,.28)">Case Study</a>
+</div>
+</div>
+<div style="position:relative">
+<!-- laptop -->
+<div style="background:#c9c5d6;border-radius:18px;padding:10px 10px 0;box-shadow:0 40px 80px rgba(0,0,0,.5)">
+<div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#111"><image-slot id="ra-hero-laptop" shape="rect" placeholder="Desktop hero shot"></image-slot></div>
+<div style="height:14px;background:#b3aec4;border-radius:0 0 10px 10px;margin-top:2px"></div>
+</div>
+<div style="height:6px;width:70%;margin:0 auto;background:#9a94ad;border-radius:0 0 8px 8px"></div>
+<!-- phone overlap -->
+<div style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:#c9c5d6;border-radius:26px;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.55)">
+<div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#12101d"><image-slot id="ra-hero-phone" shape="rect" placeholder="Mobile"></image-slot></div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- PROJECT OVERVIEW -->
+<section style="padding:70px 56px 120px;max-width:1280px;margin:0 auto">
+<div data-reveal style="text-align:center;max-width:760px;margin:0 auto 26px">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:18px">01 &mdash; The Overview</div>
+<h2 style="font:400 60px/1.02 'Instrument Serif';margin:0">Project Overview</h2>
+</div>
+<p data-reveal style="text-align:center;max-width:760px;margin:0 auto;font:400 20px/1.65 'Archivo';color:#B7B2C4">Wild Hawaii runs world-class snorkel, manta, and dive trips off the Kona coast &mdash; but the old site buried the experience. The goal: a mobile-first site that turns real ocean photography into bookings, and casual scrollers into guests.</p>
+</section>
+
+<!-- ROLE GRADIENT CARD + 3 CARDS -->
+<section style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
+<div data-reveal style="position:relative;border-radius:24px;overflow:hidden;height:360px;margin-bottom:40px;background:linear-gradient(135deg,#3a1d7a,#6A5AE0 55%,#9E9EFF)">
+<div style="position:absolute;width:420px;height:420px;right:-60px;top:-120px;border-radius:50%;background:radial-gradient(circle,#CEFF32,transparent 60%);filter:blur(50px);opacity:.55;animation:drift 18s ease-in-out infinite"></div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px">
+<div style="width:150px;height:300px;background:#141024;border-radius:24px;transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden"><image-slot id="ra-screen-1" shape="rect" placeholder="Screen"></image-slot></div>
+<div style="width:158px;height:320px;background:#141024;border-radius:24px;z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.5);overflow:hidden"><image-slot id="ra-screen-2" shape="rect" placeholder="Screen"></image-slot></div>
+<div style="width:150px;height:300px;background:#141024;border-radius:24px;transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden"><image-slot id="ra-screen-3" shape="rect" placeholder="Screen"></image-slot></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal data-reveal-delay="0" style="background:#15121f;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:30px">
+<div style="width:46px;height:46px;border-radius:12px;background:rgba(106,90,224,.16);color:#9E9EFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+<h3 style="font:700 20px/1.1 'Archivo';margin:0 0 12px">UI Design</h3>
+<p style="font:400 15px/1.6 'Archivo';color:#9A96A8;margin:0">A user-centric, photo-forward interface. This section covers the project's unique visual challenges and the solutions that made the experience sing.</p>
+</div>
+<div data-reveal data-reveal-delay="90" style="background:#15121f;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:30px">
+<div style="width:46px;height:46px;border-radius:12px;background:rgba(206,255,50,.14);color:#CEFF32;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-8 0v1"/><circle cx="12" cy="8" r="3.2"/></svg></div>
+<h3 style="font:700 20px/1.1 'Archivo';margin:0 0 12px">UX Research</h3>
+<p style="font:400 15px/1.6 'Archivo';color:#9A96A8;margin:0">A closer look at the pivotal role of user insight &mdash; the objective process of gathering and applying research to build a truly guest-centric flow.</p>
+</div>
+<div data-reveal data-reveal-delay="180" style="background:#15121f;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:30px">
+<div style="width:46px;height:46px;border-radius:12px;background:rgba(158,158,255,.14);color:#9E9EFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M4 5v14"/></svg></div>
+<h3 style="font:700 20px/1.1 'Archivo';margin:0 0 12px">Brand &amp; Style Guide</h3>
+<p style="font:400 15px/1.6 'Archivo';color:#9A96A8;margin:0">How the project earns a cohesive visual identity &mdash; the systematic approach that keeps the brand consistent from the dock to the checkout.</p>
+</div>
+</div>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section style="padding:110px 56px 120px;max-width:1280px;margin:0 auto;background:radial-gradient(90% 60% at 50% 0%,rgba(106,90,224,.10),transparent 70%)">
+<div data-reveal style="text-align:center;max-width:760px;margin:0 auto 56px">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:18px">02 &mdash; The Shift</div>
+<h2 style="font:400 60px/1 'Instrument Serif';margin:0 0 16px">Before &amp; After</h2>
+<p style="font:400 18px/1.6 'Archivo';color:#B7B2C4;margin:0">A mobile-first redesign that replaced a cluttered interface with a focused experience built around clarity and intent.</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+<div data-reveal>
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#8f8a9c;text-align:center;margin-bottom:20px">Before</div>
+<div style="width:210px;height:430px;margin:0 auto 26px;background:#2a2833;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.4) brightness(.8)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#3a3846"><image-slot id="ra-before-phone" shape="rect" placeholder="Old mobile"></image-slot></div></div>
+<div style="display:flex;flex-direction:column;gap:11px;max-width:290px;margin:0 auto">
+<span style="align-self:flex-start;font:600 13px/1 'Archivo';color:#b8b3c4;background:#191622;border:1px solid rgba(255,255,255,.08);padding:11px 16px;border-radius:30px;transform:rotate(-2deg)">&#8226;&nbsp; Cluttered navigation</span>
+<span style="align-self:flex-end;font:600 13px/1 'Archivo';color:#b8b3c4;background:#191622;border:1px solid rgba(255,255,255,.08);padding:11px 16px;border-radius:30px;transform:rotate(1.5deg)">&#8226;&nbsp; No visual hierarchy</span>
+<span style="align-self:flex-start;font:600 13px/1 'Archivo';color:#b8b3c4;background:#191622;border:1px solid rgba(255,255,255,.08);padding:11px 16px;border-radius:30px;transform:rotate(2deg)">&#8226;&nbsp; Small tap targets</span>
+<span style="align-self:flex-end;font:600 13px/1 'Archivo';color:#b8b3c4;background:#191622;border:1px solid rgba(255,255,255,.08);padding:11px 16px;border-radius:30px;transform:rotate(-1.5deg)">&#8226;&nbsp; Poor spacing rhythm</span>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;height:100%"><div style="width:52px;height:52px;border-radius:50%;background:#6A5AE0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 0 10px rgba(106,90,224,.16)">&#8594;</div></div>
+<div data-reveal data-reveal-delay="120">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#CEFF32;text-align:center;margin-bottom:20px">After</div>
+<div style="width:210px;height:430px;margin:0 auto 26px;background:#c9c5d6;border-radius:34px;padding:9px;box-shadow:0 30px 70px rgba(106,90,224,.4)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#6A5AE0,#9E9EFF)"><image-slot id="ra-after-phone" shape="rect" placeholder="New mobile"></image-slot></div></div>
+<div style="display:flex;flex-direction:column;gap:11px;max-width:290px;margin:0 auto">
+<span style="align-self:flex-start;font:700 13px/1 'Archivo';color:#0b0b10;background:#CEFF32;padding:11px 16px;border-radius:30px;transform:rotate(-2deg)">&#10003;&nbsp; Clear focal point</span>
+<span style="align-self:flex-end;font:700 13px/1 'Archivo';color:#fff;background:#6A5AE0;padding:11px 16px;border-radius:30px;transform:rotate(1.5deg)">&#10003;&nbsp; Generous whitespace</span>
+<span style="align-self:flex-start;font:700 13px/1 'Archivo';color:#1a1200;background:#CEFF32;padding:11px 16px;border-radius:30px;transform:rotate(2deg)">&#10003;&nbsp; Strong CTA placement</span>
+<span style="align-self:flex-end;font:700 13px/1 'Archivo';color:#fff;background:#9E9EFF;padding:11px 16px;border-radius:30px;transform:rotate(-1.5deg)">&#10003;&nbsp; Consistent visual language</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECT STATEMENT (bridge) -->
+<section style="position:relative;overflow:hidden;padding:100px 56px;background:linear-gradient(120deg,#6A5AE0,#9E9EFF 50%,#9E9EFF)">
+<div style="position:absolute;inset:0;background:radial-gradient(60% 100% at 80% 50%,rgba(206,255,50,.35),transparent 60%);mix-blend-mode:screen"></div>
+<div data-reveal style="position:relative;max-width:1000px;margin:0 auto;text-align:center">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:24px">The Bridge</div>
+<h2 style="font:800 52px/1.05 'Archivo';letter-spacing:-.02em;color:#fff;margin:0">World-class photos. A site that hid them.<br><span style="font:400 italic 52px/1.05 'Instrument Serif'">So we rebuilt the whole thing to sell the water.</span></h2>
+</div>
+</section>
+
+<!-- CHECKERBOARD: two things improving -->
+<section style="padding:120px 56px;max-width:1280px;margin:0 auto">
+<div data-reveal style="max-width:760px;margin:0 auto 50px;text-align:center">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:18px">03 &mdash; Two Things I'm Improving</div>
+<h2 style="font:400 54px/1.02 'Instrument Serif';margin:0">The logo, and the pattern.</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div data-reveal style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;background:conic-gradient(#15121f 90deg,#1c1830 0 180deg,#15121f 0 270deg,#1c1830 0);background-size:56px 56px">
+<div style="position:absolute;inset:0"><image-slot id="ra-logo" shape="rect" fit="contain" placeholder="Logo redesign"></image-slot></div>
+<div style="position:absolute;left:22px;bottom:22px;background:#CEFF32;color:#1a1200;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;transform:rotate(-4deg)">THE&nbsp;WORDMARK</div>
+</div>
+<div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#6A5AE0;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1">
+<h3 style="font:800 30px/1.05 'Archivo';color:#fff;margin:0 0 16px">A wordmark that reads from the dock.</h3>
+<p style="font:400 16px/1.65 'Archivo';color:rgba(255,255,255,.85);margin:0">The old cartoon sail became a clean WILD HAWAII wordmark &mdash; legible on a boat wrap, a hat, and a 44px app icon alike.</p>
+</div>
+<div data-reveal style="border-radius:20px;overflow:hidden;background:#CEFF32;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1">
+<h3 style="font:800 30px/1.05 'Archivo';color:#08201c;margin:0 0 16px">A pattern pulled from the reef.</h3>
+<p style="font:400 16px/1.65 'Archivo';color:rgba(8,32,28,.8);margin:0">A repeatable motif drawn from real trip photography &mdash; used as texture across the site, socials, and print so the brand feels like one ocean.</p>
+</div>
+<div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;background:conic-gradient(#15121f 90deg,#1c1830 0 180deg,#15121f 0 270deg,#1c1830 0);background-size:56px 56px">
+<div style="position:absolute;inset:0"><image-slot id="ra-pattern" shape="rect" placeholder="Brand pattern"></image-slot></div>
+<div style="position:absolute;right:22px;top:22px;background:#9E9EFF;color:#fff;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;transform:rotate(4deg)">THE&nbsp;PATTERN</div>
+</div>
+</div>
+</section>
+
+<!-- INSTAGRAM / AUDIENCE -->
+<section style="padding:110px 56px 120px;background:#0f0d17">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+<div data-reveal>
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:22px">04 &mdash; The Feed Is A Funnel</div>
+<h2 style="font:400 52px/1.02 'Instrument Serif';margin:0 0 26px">The audience is real. Let's give it a brand to match.</h2>
+<div style="display:flex;gap:26px;margin:0 0 26px">
+<div><div style="font:800 40px/1 'Archivo';color:#CEFF32" data-count="1774" data-suffix="">0</div><div style="font:700 10px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#8f8a9c;margin-top:8px">Real followers</div></div>
+<div><div style="font:800 40px/1 'Archivo';color:#CEFF32" data-count="106" data-suffix="">0</div><div style="font:700 10px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#8f8a9c;margin-top:8px">Posts &amp; counting</div></div>
+</div>
+<p style="font:400 17px/1.7 'Archivo';color:#B7B2C4;margin:0 0 30px;max-width:460px">A foundation, not a finish line. Modernized alongside the site, the feed stops being a scrapbook and starts being a booking funnel.</p>
+<div style="display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.1)">
+<div style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#6A5AE0">LOGO</span><span style="font:400 15px 'Archivo';color:#8f8a9c">Old cartoon sail</span><span style="color:#6A5AE0">&#8594;</span><span style="font:700 15px 'Archivo';color:#F6EFE1">Clean WILD HAWAII wordmark</span></div>
+<div style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#CEFF32">GRID</span><span style="font:400 15px 'Archivo';color:#8f8a9c">Random, inconsistent</span><span style="color:#CEFF32">&#8594;</span><span style="font:700 15px 'Archivo';color:#F6EFE1">Curated reef-blue rhythm</span></div>
+<div class="wh-compare-row" style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#9E9EFF">BIO</span><span style="font:400 15px 'Archivo';color:#8f8a9c">Typo, unpolished</span><span style="color:#9E9EFF">&#8594;</span><span style="font:700 15px 'Archivo';color:#F6EFE1">Clear, on-brand, one CTA</span></div>
+</div>
+</div>
+<div data-reveal data-reveal-delay="120" data-ba style="position:relative;width:320px;height:520px;margin:0 auto;border-radius:30px;overflow:hidden;user-select:none;box-shadow:0 40px 90px rgba(0,0,0,.5);cursor:ew-resize;background:#15121f">
+<div style="position:absolute;inset:0"><image-slot id="ra-ig-before" shape="rect" placeholder="Old IG profile"></image-slot></div>
+<div data-ba-after style="position:absolute;inset:0;width:52%;overflow:hidden;border-right:3px solid #fff">
+<div style="position:absolute;inset:0;width:320px;height:520px"><image-slot id="ra-ig-after" shape="rect" placeholder="New IG profile"></image-slot></div>
+</div>
+<div style="position:absolute;left:16px;top:16px;font:700 10px/1 'Space Mono';letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.5);padding:7px 10px;border-radius:14px">AFTER</div>
+<div style="position:absolute;right:16px;top:16px;font:700 10px/1 'Space Mono';letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.5);padding:7px 10px;border-radius:14px">BEFORE</div>
+<div data-ba-handle style="position:absolute;top:50%;left:52%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#6A5AE0;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,0,0,.4)">&#8596;</div>
+</div>
+</div>
+</section>
+
+<!-- A SITE THAT DOES THREE JOBS -->
+<section style="padding:120px 56px;max-width:1280px;margin:0 auto">
+<div data-reveal style="margin-bottom:50px">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:18px">05 &mdash; What We're Going For</div>
+<h2 style="font:400 60px/1 'Instrument Serif';margin:0">A site that does three jobs.</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal style="background:#15121f;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:34px">
+<div style="width:48px;height:48px;border-radius:14px;background:rgba(106,90,224,.16);color:#9E9EFF;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
+<h3 style="font:700 22px/1.1 'Archivo';margin:0 0 12px">Build trust instantly</h3>
+<p style="font:400 15px/1.65 'Archivo';color:#9A96A8;margin:0">Licensed, insured, top-rated, reef-safe &mdash; proof up front so first-time visitors feel safe booking.</p>
+</div>
+<div data-reveal data-reveal-delay="90" style="background:#15121f;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:34px">
+<div style="width:48px;height:48px;border-radius:14px;background:rgba(206,255,50,.14);color:#CEFF32;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>
+<h3 style="font:700 22px/1.1 'Archivo';margin:0 0 12px">Make booking effortless</h3>
+<p style="font:400 15px/1.65 'Archivo';color:#9A96A8;margin:0">Clear tours, clear pricing, one obvious next step on every screen &mdash; the calendar built right into the flow.</p>
+</div>
+<div data-reveal data-reveal-delay="180" style="background:#15121f;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:34px">
+<div style="width:48px;height:48px;border-radius:14px;background:rgba(158,158,255,.14);color:#9E9EFF;display:flex;align-items:center;justify-content:center;margin-bottom:24px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></div>
+<h3 style="font:700 22px/1.1 'Archivo';margin:0 0 12px">Show what no one else can</h3>
+<p style="font:400 15px/1.65 'Archivo';color:#9A96A8;margin:0">World-class photography from real trips &mdash; experiences uniquely available because of the vessel, crew, and water.</p>
+</div>
+</div>
+</section>
+
+<!-- PHOTOGRAPHY / GALLERY -->
+<section style="padding:0 56px 40px;max-width:1280px;margin:0 auto">
+<div data-reveal style="margin-bottom:44px">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:18px">The Edge No One Can Copy</div>
+<div style="position:relative">
+<div aria-hidden="true" style="position:absolute;right:-30px;top:-78px;font:800 148px/.8 'Archivo';letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(143,108,255,.24);white-space:nowrap;pointer-events:none;z-index:0">WILD HAWAII</div>
+<h2 style="position:relative;z-index:1;font:400 60px/1 'Instrument Serif';margin:0 0 18px">The photography is the brand.</h2>
+</div>
+<p style="font:400 17px/1.7 'Archivo';color:#B7B2C4;margin:0;max-width:640px">Wild Hawaii owns a deep library of real marine-life shots from crew and guests' actual trips. The new site is built gallery-first &mdash; no new photoshoots, just showing off what's already there.</p>
+</div>
+<div data-reveal style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:16px">
+<div style="grid-row:span 2;border-radius:16px;overflow:hidden;background:#15121f"><image-slot id="ra-g1" shape="rect" placeholder="Manta"></image-slot></div>
+<div style="grid-column:span 2;border-radius:16px;overflow:hidden;background:#15121f"><image-slot id="ra-g2" shape="rect" placeholder="Reef wide"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;background:#15121f"><image-slot id="ra-g3" shape="rect" placeholder="Turtle"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;background:#15121f"><image-slot id="ra-g4" shape="rect" placeholder="Guests"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;background:#15121f"><image-slot id="ra-g5" shape="rect" placeholder="Sunset boat"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;background:#15121f"><image-slot id="ra-g6" shape="rect" placeholder="Coral"></image-slot></div>
+</div>
+</section>
+
+<!-- EVERY GUEST IS A CONTENT CREATOR -->
+<section style="padding:80px 56px 120px;max-width:1280px;margin:0 auto">
+<div data-reveal style="position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(120deg,#1c1830,#241b3d);border:1px solid rgba(106,90,224,.3);padding:60px">
+<div style="position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#9E9EFF,transparent 62%);filter:blur(40px);opacity:.5"></div>
+<div style="position:relative">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#CEFF32;margin-bottom:20px">It Grows Itself</div>
+<h2 style="font:400 48px/1.05 'Instrument Serif';margin:0 0 20px">Every guest is a content creator.</h2>
+<p style="font:400 18px/1.7 'Archivo';color:#C3BFCE;margin:0">Divers already tag Wild Hawaii in their own jaw-dropping shots. We turn that into a feature that highlights guest photos on the site and feed &mdash; every trip becomes free, authentic marketing that fills the gallery and builds the brand on autopilot.</p>
+</div>
+</div>
+</section>
+
+<!-- HOW WE CREATE VISIBILITY -->
+<section style="padding:110px 56px;max-width:1280px;margin:0 auto">
+<div data-reveal style="margin-bottom:50px">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:18px">06 &mdash; The Growth Plan</div>
+<h2 style="font:400 60px/1 'Instrument Serif';margin:0">How we create visibility.</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.1)">
+<div data-reveal style="padding:34px 26px 34px 0;border-right:1px solid rgba(255,255,255,.1)">
+<div style="width:44px;height:44px;border-radius:12px;background:rgba(106,90,224,.16);color:#9E9EFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+<h3 style="font:700 18px/1.15 'Archivo';margin:0 0 12px">Search (SEO)</h3>
+<p style="font:400 14px/1.6 'Archivo';color:#9A96A8;margin:0">Rank for 'Kona snorkel tours,' 'manta night dive,' and more &mdash; the searches travelers already make.</p>
+</div>
+<div data-reveal data-reveal-delay="80" style="padding:34px 26px;border-right:1px solid rgba(255,255,255,.1)">
+<div style="width:44px;height:44px;border-radius:12px;background:rgba(206,255,50,.14);color:#CEFF32;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 11l8-4M8 13l8 4"/></svg></div>
+<h3 style="font:700 18px/1.15 'Archivo';margin:0 0 12px">Social</h3>
+<p style="font:400 14px/1.6 'Archivo';color:#9A96A8;margin:0">Turn the photo library into a steady Instagram presence that feeds the site and builds a community.</p>
+</div>
+<div data-reveal data-reveal-delay="160" style="padding:34px 26px;border-right:1px solid rgba(255,255,255,.1)">
+<div style="width:44px;height:44px;border-radius:12px;background:rgba(255,194,75,.16);color:#CEFF32;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+<h3 style="font:700 18px/1.15 'Archivo';margin:0 0 12px">Google Presence</h3>
+<p style="font:400 14px/1.6 'Archivo';color:#9A96A8;margin:0">Dialed-in Google Business profile, maps, and reviews so they show up the moment someone looks.</p>
+</div>
+<div data-reveal data-reveal-delay="240" style="padding:34px 0 34px 26px">
+<div style="width:44px;height:44px;border-radius:12px;background:rgba(158,158,255,.14);color:#9E9EFF;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7h-5M21 7v5"/></svg></div>
+<h3 style="font:700 18px/1.15 'Archivo';margin:0 0 12px">Ads (when ready)</h3>
+<p style="font:400 14px/1.6 'Archivo';color:#9A96A8;margin:0">Once organic is working, paid ads pour fuel on it &mdash; optional, and only when it pays off.</p>
+</div>
+</div>
+</section>
+
+<!-- SIMPLE PATH (dark steps) -->
+<section style="background:#08080d;padding:110px 56px">
+<div style="max-width:1280px;margin:0 auto">
+<h2 data-reveal style="font:400 60px/1 'Instrument Serif';color:#fff;margin:0 0 56px">A simple path, one step at a time.</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal style="border-radius:20px;border:1px solid rgba(255,255,255,.09);background:#111019;padding:40px">
+<div style="font:900 64px/1 'Archivo';color:#6A5AE0;margin-bottom:24px">01</div>
+<h3 style="font:700 22px/1.1 'Archivo';color:#fff;margin:0 0 12px">Launch the new site</h3>
+<p style="font:400 15px/1.6 'Archivo';color:#9A96A8;margin:0">Get the polished, photo-forward site live and booking-ready.</p>
+</div>
+<div data-reveal data-reveal-delay="100" style="border-radius:20px;border:1px solid rgba(255,255,255,.09);background:#111019;padding:40px">
+<div style="font:900 64px/1 'Archivo';color:#CEFF32;margin-bottom:24px">02</div>
+<h3 style="font:700 22px/1.1 'Archivo';color:#fff;margin:0 0 12px">Build visibility</h3>
+<p style="font:400 15px/1.6 'Archivo';color:#9A96A8;margin:0">SEO, Google presence, and social to grow organic traffic.</p>
+</div>
+<div data-reveal data-reveal-delay="200" style="border-radius:20px;border:1px solid rgba(255,255,255,.09);background:#111019;padding:40px">
+<div style="font:900 64px/1 'Archivo';color:#9E9EFF;margin-bottom:24px">03</div>
+<h3 style="font:700 22px/1.1 'Archivo';color:#fff;margin:0 0 12px">Scale what works</h3>
+<p style="font:400 15px/1.6 'Archivo';color:#9A96A8;margin:0">Add paid ads only once the foundation is proven &mdash; optional.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA TO LIVE PROTOTYPE -->
+<section style="position:relative;overflow:hidden;padding:130px 56px;background:radial-gradient(120% 120% at 50% 120%,#6A5AE0,#0b0b10 70%)">
+<div style="position:absolute;width:500px;height:500px;left:50%;top:-160px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#CEFF32,transparent 62%);filter:blur(80px);opacity:.4;animation:drift 20s ease-in-out infinite"></div>
+<div data-reveal style="position:relative;text-align:center;max-width:820px;margin:0 auto">
+<div style="font:700 11px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#CEFF32;margin-bottom:24px">See It In Motion</div>
+<h2 style="font:800 66px/1 'Archivo';letter-spacing:-.02em;color:#fff;margin:0 0 22px">Ready to dive in?</h2>
+<p style="font:400 19px/1.6 'Archivo';color:#C3BFCE;margin:0 0 38px">Walk the whole Wild Hawaii experience &mdash; hero to checkout &mdash; in the live, clickable prototype.</p>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+<a href="#1a" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:#F6EFE1;color:#0b0b10;font:800 15px/1 'Archivo';padding:19px 30px;border-radius:44px">Open the live prototype <span style="font-size:16px">&#8599;</span></a>
+<a href="#1a" style="text-decoration:none;display:inline-flex;align-items:center;background:transparent;color:#fff;font:800 15px/1 'Archivo';padding:19px 30px;border-radius:44px;border:1.5px solid rgba(255,255,255,.3)">Read the full case study</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#08080d;border-top:2px solid #6A5AE0;padding:70px 56px 60px">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+<div>
+<h3 style="font:400 40px/1 'Instrument Serif';color:#fff;margin:0 0 26px">Let's connect</h3>
+<div style="display:flex;gap:12px">
+<a href="#1a" style="width:46px;height:46px;border:1px solid rgba(255,255,255,.16);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#F6EFE1;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+<a href="#1a" style="width:46px;height:46px;border:1px solid rgba(255,255,255,.16);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#F6EFE1;text-decoration:none;font:700 14px 'Archivo'">in</a>
+<a href="#1a" style="width:46px;height:46px;border:1px solid rgba(255,255,255,.16);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#F6EFE1;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+<a href="#1a" style="width:46px;height:46px;border:1px solid rgba(255,255,255,.16);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#F6EFE1;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.300-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.6-4.6 4.9.3.3.6.9.6 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+</div>
+<div style="font:400 14px 'Archivo';color:#8f8a9c;margin-top:26px">mindycaito.com</div>
+</div>
+<div style="text-align:right">
+<div style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#6A5AE0;margin-bottom:20px">Pages</div>
+<div style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo'"><a href="#1a" style="text-decoration:none;color:#F6EFE1">Home</a><a href="#1a" style="text-decoration:none;color:#F6EFE1">Works</a><a href="#1a" style="text-decoration:none;color:#F6EFE1">Contact</a></div>
+</div>
+</div>
+</footer>
+
+</div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Sun &amp; Salt &mdash; bright editorial, sticker-heavy</div>
+<div class="dv-card" style="background:#F6EEDF;color:#371C07;font-family:'Space Grotesk',sans-serif">
+
+<!-- NAV + HERO (shared background so the gradient runs behind both, seamlessly) -->
+<div style="position:relative;overflow:hidden">
+<div style="position:absolute;width:480px;height:480px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.34;animation:drift2 21s ease-in-out infinite;z-index:0"></div>
+<div class="wh-hero-glow-low" style="position:absolute;width:420px;height:420px;left:38%;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.28;animation:drift 24s ease-in-out infinite;z-index:0"></div>
+
+<!-- NAV -->
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px);position:relative;z-index:5">
+<div></div>
+<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#371C07">
+<a href="../" style="text-decoration:none">Home</a><a href="../#work" style="text-decoration:none;color:#371C07">Work</a><a href="../#about" style="text-decoration:none">About</a><a href="../#contact" style="text-decoration:none">Contact</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<header style="position:relative;padding:60px 56px 84px">
+<div class="wh-hero-grid" data-hero-preview-grid="" style="position:relative;z-index:2">
+<div class="wh-hero-top" style="max-width:calc(52.5% - 20px)">
+<h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Wild <span style="color:#371C07">Hawaii</span></h1>
+<div style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Ocean Adventures</div>
+<p class="wh-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">Experience the Wild Side of Hawaii</p>
+</div>
+<div class="wh-hero-mockup" data-hero-preview-pair="" style="position:absolute;right:0;width:calc(47.5% - 20px)">
+<div class="wh-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
+<div class="wh-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#0b0b0d url('../assets/wild-hawaii-media/wh-desktop-4x3.jpg?v=paired-scroll-1') center/cover no-repeat"><video class="wh-clip" playsinline preload="none" poster="../assets/wild-hawaii-media/wh-desktop-4x3.jpg?v=paired-scroll-1" data-preview-src="../assets/wild-hawaii-media/wh-desktop-4x3.mp4?v=original-01dc984" aria-label="Desktop scrolling preview of the Wild Hawaii prototype"></video></div>
+<div class="wh-lap-base" style="height:14px;background:linear-gradient(#c4cad1,#aab2bb);border-radius:0 0 10px 10px;margin-top:2px"></div>
+</div>
+<div class="wh-lap-foot" style="height:6px;width:70%;margin:0 auto;background:#a6aeb7;border-radius:0 0 8px 8px"></div>
+<div class="wh-hero-phone-frame" data-hero-preview-phone="" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#0b0b0d url('../assets/wild-hawaii-media/wh-mobile.jpg?v=original-01dc984') center/cover no-repeat"><video class="wh-clip" playsinline preload="none" poster="../assets/wild-hawaii-media/wh-mobile.jpg?v=original-01dc984" data-preview-src="../assets/wild-hawaii-media/wh-mobile.mp4?v=original-01dc984" aria-label="Mobile scrolling preview of the Wild Hawaii prototype"></video></div></div>
+</div>
+<div class="wh-hero-bottom" style="max-width:calc(52.5% - 20px)">
+<p class="wh-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">Wild Hawaii creates unforgettable moments on the water through guided snorkeling tours, private charters, and unique marine wildlife encounters. This concept explores how a stronger digital presence can inspire more travelers to discover these experiences, build trust before they book, and ultimately drive more charter reservations.</p>
+<div style="display:flex;gap:14px;align-items:center">
+<a href="#overview" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#95ABD9;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">&#8594;</span></a>
+</div>
+</div>
+</div>
+</header>
+</div>
+
+<!-- PROJECT OVERVIEW -->
+<section id="overview" style="padding:110px 56px 60px;max-width:1280px;margin:0 auto;scroll-margin-top:24px">
+<div data-reveal style="text-align:center;max-width:760px;margin:0 auto 26px">
+<div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">01 &mdash; The Overview</div>
+<h2 style="font:400 64px/1.02 'DM Serif Display';margin:0">Project Overview</h2>
+</div>
+<p data-reveal style="text-align:center;max-width:760px;margin:0 auto;font:400 16px/1.6 'Space Grotesk';color:#4d463a">While Wild Hawaii offers exceptional ocean adventures, its digital presence wasn't telling the same story. The previous website created barriers throughout the customer journey, with a difficult booking flow, limited mobile functionality, and low online visibility.</p>
+<p data-reveal style="text-align:center;max-width:760px;margin:24px auto 0;font:400 16px/1.6 'Space Grotesk';color:#4d463a">This project focused on creating a mobile-first experience that brings the adventure to life through immersive photography, intuitive navigation, and a seamless path from discovery to booking. Alongside the redesign, I explored strategies to improve visibility, strengthen the brand&rsquo;s digital presence, and connect more travelers with Wild Hawaii&rsquo;s charters.</p>
+</section>
+
+<!-- ROLE GRADIENT CARD + 3 CARDS -->
+<section class="wh-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
+<div style="container-type:inline-size">
+<div data-reveal class="wh-trio" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:linear-gradient(155deg,#333333 0%,#20262b 42%,#111417 100%)">
+<!-- Dark aura from the Wild Hawaii palette. Deep ocean carries the mass, with
+     tight saturated sky-blue glows as the accents. Stops fade to a
+     transparent version of their OWN hue rather than `transparent`, which
+     interpolates through transparent-black and dirties the blend. -->
+<div style="position:absolute;inset:0;background:radial-gradient(42% 54% at 14% 20%,rgba(0,78,114,.95),rgba(0,78,114,0) 70%),radial-gradient(32% 42% at 86% 18%,rgba(142,202,230,.44),rgba(142,202,230,0) 70%),radial-gradient(29% 38% at 92% 99%,rgba(142,202,230,.5),rgba(142,202,230,0) 72%),radial-gradient(38% 50% at 26% 92%,rgba(0,78,114,.8),rgba(0,78,114,0) 72%),radial-gradient(22% 30% at 58% 8%,rgba(142,202,230,.3),rgba(142,202,230,0) 72%)"></div>
+<!-- Vignette: darkens the corners so the frames sit in a lit pocket. -->
+<div style="position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 100%)"></div>
+<div class="wh-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
+<div style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-side"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-1" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-screen-gallery.jpg" placeholder="Gallery"></image-slot></div></div>
+<div style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-ctr"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-2" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-screen-home.jpg" placeholder="Home"></image-slot></div></div>
+<div style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden" class="wh-trio-side"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#0b0b0d"><image-slot id="sb-screen-3" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-screen-tours.jpg" placeholder="Tours"></image-slot></div></div>
+</div>
+</div>
+</div>
+<div class="wh-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#FF6F43;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8.5 15.5l2 2 4.5-4.5"/></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Booking was buried</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">The booking process was easy to overlook and difficult to navigate, causing potential guests to lose momentum before completing a reservation.</p>
+</div>
+<div data-reveal data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#FF6F43;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Not built for mobile</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">The desktop-first design created a frustrating mobile experience, making it harder for travelers to explore tours and book on the go.</p>
+</div>
+<div data-reveal data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#FF6F43;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5"/></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Hard to discover</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Limited SEO and outdated content reduced search visibility, making it difficult for new guests to find Wild Hawaii online.</p>
+</div>
+</div>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section style="padding:110px 56px 120px;max-width:1280px;margin:0 auto">
+<div data-reveal style="text-align:center;max-width:760px;margin:0 auto 56px">
+<div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">02 &mdash; The Shift</div>
+<h2 style="font:400 64px/1 'DM Serif Display';margin:0 0 16px">Before &amp; After</h2>
+<p class="wh-ba-lead" style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">The redesign shifts Wild Hawaii from a desktop-first website to a mobile-first experience built around how travelers actually browse and book. A simplified structure, captivating ocean photography, and a clearer booking flow create a more engaging journey from discovery to reservation.</p>
+</div>
+<div class="wh-ba-grid" style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+<div data-reveal>
+<div style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#9c9384;text-align:center;margin-bottom:20px">Before</div>
+<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-before-car" style="position:relative;width:100%;height:100%"><img loading="lazy" class="wh-before-slide" src="../assets/wild-hawaii-before-mobile.png" alt="The Wild Hawaii site as it was, on a phone" style="display:block;width:100%;height:100%;object-fit:cover"><button class="wh-before-nav" data-wh-before="-1" aria-label="Previous hero slide" style="position:absolute;left:0;top:32.4%;width:22%;height:16.6%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent"></button><button class="wh-before-nav" data-wh-before="1" aria-label="Next hero slide" style="position:absolute;right:0;top:32.4%;width:22%;height:16.6%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent"></button></div></div></div>
+<div class="wh-ba-chips" style="display:flex;flex-direction:column;gap:11px;max-width:290px;margin:0 auto">
+<span style="font:600 13px/1 'Space Grotesk';color:#371C07;background:#F6EEDF;border:1.5px solid #371C07;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Cluttered content</span>
+<span style="font:600 13px/1 'Space Grotesk';color:#371C07;background:#F6EEDF;border:1.5px solid #371C07;padding:11px 16px;border-radius:12px">&#8226;&nbsp; Poor functionality</span>
+<span style="font:600 13px/1 'Space Grotesk';color:#371C07;background:#F6EEDF;border:1.5px solid #371C07;padding:11px 16px;border-radius:12px">&#8226;&nbsp; No visual hierarchy</span>
+</div>
+</div>
+<div class="wh-ba-spacer"></div>
+<div data-reveal data-reveal-delay="120">
+<div style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;text-align:center;margin-bottom:20px">After</div>
+<div class="wh-phone" style="width:320px;height:657px;margin:0 auto 26px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(55,28,7,.25)"><div style="width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0b0b0d"><div class="wh-live-phone" style="position:relative;width:100%;height:100%;overflow:hidden"><iframe data-preview-deferred-src="https://nicrios.github.io/wild-hawaii-ocean-adventures/index.html" title="The redesigned Wild Hawaii site, live" loading="lazy" style="border:0;display:block;width:390px;transform-origin:0 0"></iframe></div></div></div>
+<div class="wh-ba-chips" style="display:flex;flex-direction:column;gap:11px;max-width:290px;margin:0 auto">
+<span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#004E72;border:1.5px solid #004E72;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Consistent visual language</span>
+<span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#004E72;border:1.5px solid #004E72;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Clear call to action</span>
+<span style="font:700 13px/1 'Space Grotesk';color:#FFFCF7;background:#004E72;border:1.5px solid #004E72;padding:11px 16px;border-radius:12px">&#10003;&nbsp; Competitive branding &amp; design</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CHECKERBOARD -->
+<section class="wh-brand-section" style="padding:120px 56px;max-width:1280px;margin:0 auto">
+<div class="wh-brand-heading" data-reveal style="max-width:760px;margin:0 auto 50px;text-align:center">
+<div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">03 &mdash; Defining the Brand</div>
+<h2 style="font:400 58px/1.02 'DM Serif Display';margin:0">The logo, and the pattern.</h2>
+</div>
+<div id="brand-cards" class="wh-brand-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto">
+<div data-reveal style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
+<div style="position:absolute;inset:0"><image-slot id="sb-logo" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-ocean-water-texture.jpg" placeholder="Logo redesign"></image-slot></div>
+<img class="wh-brand-wordmark" data-preview-deferred-src="../assets/wild-hawaii-wordmark-cutout.png" alt="Wild Hawaii wordmark" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82%;pointer-events:none">
+<div class="wh-brand-label" style="position:absolute;left:22px;bottom:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;WORDMARK</div>
+</div>
+<div data-reveal data-reveal-delay="110" class="wh-brand-text" style="border-radius:20px;overflow:hidden;background:#004E72;container-type:inline-size;padding:clamp(24px,7cqi,40px);display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';font-size:clamp(26px,11.2cqi,66px);color:#FFFCF7;margin:0 0 clamp(10px,3.2cqi,22px)">A Better First Impression.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';font-size:clamp(14px,5.4cqi,31px);color:rgba(255,252,247,.85);margin:0">Simple, bold, and built to scale, the new logo creates a more recognizable foundation for the Wild Hawaii brand and directly connects to its most iconic ocean experiences.</p>
+</div>
+<div data-reveal class="wh-brand-text" style="border-radius:20px;overflow:hidden;background:#333333;container-type:inline-size;padding:clamp(24px,7cqi,40px);display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';font-size:clamp(26px,11.2cqi,66px);color:#FFFCF7;margin:0 0 clamp(10px,3.2cqi,22px)">The Details Beneath<br>the Surface.</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';font-size:clamp(14px,5.4cqi,31px);color:rgba(255,252,247,.85);margin:0">A custom pattern adds depth to the brand system, creating a recognizable element that carries the heart of the Wild Hawaii experience across every platform.</p>
+</div>
+<div data-reveal data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
+<div style="position:absolute;inset:0"><image-slot id="sb-pattern" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-brand-pattern.jpg" placeholder="Brand pattern"></image-slot></div>
+<div class="wh-brand-label wh-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#FF6F43;color:#FFFCF7;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #371C07">THE&nbsp;PATTERN</div>
+</div>
+</div>
+</section>
+
+<!-- INSTAGRAM / AUDIENCE -->
+<section style="padding:110px 56px 120px;background:#EDE3D0">
+<div class="wh-ig-grid" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:56px 7vw;align-items:center">
+<div data-reveal class="wh-ig-text" style="max-width:67%">
+<div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:22px">04 &mdash; Social Experience</div>
+<h2 style="font:400 54px/1.02 'DM Serif Display';margin:0 0 26px">Finding New Audiences Through Social Connection</h2>
+<p style="font:400 15px/1.7 'Space Grotesk';color:#4d463a;margin:0 0 30px;max-width:460px">Social media is often the first touchpoint between travelers and a brand. By creating a stronger social presence and connecting that experience to the website, Wild Hawaii can increase visibility, build community, and guide more users from initial interest toward booking.</p>
+<div class="wh-ig-rows" style="display:flex;flex-direction:column;border-top:1.5px solid #d3c8b4">
+<div class="wh-compare-row" style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1.5px solid #d3c8b4"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#95ABD9">LOGO</span><span style="font:400 15px 'Space Grotesk';color:#4d463a">Old cartoon navy seal</span><span style="color:#95ABD9">&#8594;</span><span style="font:700 15px 'Space Grotesk';color:#371C07">Clean WILD HAWAII wordmark</span></div>
+<div class="wh-compare-row" style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1.5px solid #d3c8b4"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#95ABD9">GRID</span><span style="font:400 15px 'Space Grotesk';color:#4d463a">Inconsistent styling, buried gems</span><span style="color:#95ABD9">&#8594;</span><span style="font:700 15px 'Space Grotesk';color:#371C07">Curated ocean-blue rhythm</span></div>
+<div class="wh-compare-row" style="display:grid;grid-template-columns:70px 1fr auto 1fr;gap:14px;align-items:center;padding:16px 0"><span style="font:700 10px/1 'Space Mono';letter-spacing:.12em;color:#95ABD9">BIO</span><span style="font:400 15px 'Space Grotesk';color:#4d463a">Typo, unpolished</span><span style="color:#95ABD9">&#8594;</span><span style="font:700 15px 'Space Grotesk';color:#371C07">Clear, on-brand, one CTA</span></div>
+</div>
+</div>
+<div data-reveal data-reveal-delay="120" data-ba class="wh-ig-phone" style="position:relative;width:320px;height:657px;margin:0 auto;border-radius:30px;overflow:hidden;user-select:none;box-shadow:0 30px 60px rgba(55,28,7,.25);cursor:ew-resize;background:#000;border:1px solid #371C07">
+<div style="position:absolute;inset:0"><image-slot id="sb-ig-before" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-ig-before.png" placeholder="Old IG profile"></image-slot></div>
+<div style="position:absolute;inset:0;background:rgba(237,227,208,.15);pointer-events:none"></div>
+<div data-ba-after style="position:absolute;inset:0;width:90%;overflow:hidden;border-right:3px solid #95ABD9">
+<div class="wh-ig-after-inner" style="position:absolute;inset:0;width:320px;height:657px"><image-slot id="sb-ig-after" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-ig-after.png" placeholder="New IG profile"></image-slot></div>
+</div>
+<div data-ba-handle style="position:absolute;top:50%;left:90%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#95ABD9;color:#371C07;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(0,0,0,.3)">&#8596;</div>
+</div>
+</div>
+</section>
+
+<!-- PHOTOGRAPHY / GALLERY -->
+<section class="wh-sec-tight" style="padding:100px 56px 40px;max-width:1280px;margin:0 auto">
+<div data-reveal style="margin-bottom:44px">
+<div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">05 &mdash; Experience-Driven Design</div>
+<div style="position:relative">
+<h2 style="position:relative;z-index:1;font:400 64px/1 'DM Serif Display';margin:0 0 18px;max-width:740px">Let the Ocean Tell the Story</h2>
+</div>
+<p class="wh-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;padding-right:60px">Wild Hawaii's greatest asset is the experience itself. By placing captivating ocean photography and real guest moments at the center of the design, the new website creates a more immersive way for travelers to understand the adventure before they ever step on the boat. The brand becomes less about describing the experience and more about letting users see, feel, and imagine themselves there.</p>
+</div>
+<div data-reveal class="wh-gallery" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
+<div class="wh-g-tall" style="grid-row:span 2;margin-left:-24px;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g1" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-gallery-dolphins-sunbeam.jpg" placeholder="Manta"></image-slot></div>
+<div class="wh-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g2" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-gallery-whale-shark.jpg" placeholder="Reef wide"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g3" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-gallery-turtle.jpg" placeholder="Turtle"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g4" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-gallery-oceanic-shark.jpg" placeholder="Guests"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g5" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-gallery-whales.jpg" placeholder="Sunset boat"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sb-g6" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-gallery-hammerhead-solo.jpg" placeholder="Coral"></image-slot></div>
+</div>
+</section>
+
+<!-- EVERY GUEST IS A CONTENT CREATOR -->
+<section style="padding:80px 56px 120px;max-width:1280px;margin:0 auto">
+<div data-reveal class="wh-community" style="position:relative;overflow:hidden;border-radius:24px;background:#004E72;padding:60px;box-shadow:0 24px 60px rgba(0,78,114,.22)">
+<div style="position:relative">
+<div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:rgba(255,252,247,.75);margin-bottom:20px">06 &mdash; Community Growth</div>
+<h2 style="font:400 50px/1.05 'DM Serif Display';color:#FFFCF7;margin:0 0 20px">Turning Guests Into Brand Advocates</h2>
+<p style="font:400 18px/1.7 'Space Grotesk';color:rgba(255,252,247,.85);margin:0">The best marketing often comes from the people who experience the adventure firsthand. By creating more opportunities to showcase guest stories, photos, and experiences, Wild Hawaii can strengthen community connections, increase engagement, and continue growing through authentic content.</p>
+</div>
+</div>
+<div data-reveal data-reveal-delay="100" class="wh-guests" style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
+<image-slot id="sb-guest1" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-guest-immersiafreediving.jpg" placeholder="Guest photo"></image-slot>
+<div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@thesaltyskipper</div>
+</div>
+<div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
+<image-slot id="sb-guest2" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-guest-thesaltyskipper.jpg" placeholder="Guest photo"></image-slot>
+<div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@immersiafreediving</div>
+</div>
+<div class="wh-guest-wide" style="grid-column:span 2;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:21/9;background:#EDE3D0;box-shadow:0 12px 30px rgba(55,28,7,.12)">
+<image-slot id="sb-guest3" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-guest-jkowitz.jpg" placeholder="Guest photo"></image-slot>
+<div style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:rgba(55,28,7,.6);color:#FFFCF7;font:700 13px/1 'Space Grotesk';padding:9px 14px;border-radius:20px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@j.kowitz</div>
+</div>
+</div>
+</section>
+
+<!-- HOW WE CREATE VISIBILITY -->
+<section style="padding:110px 56px;max-width:1280px;margin:0 auto">
+<div data-reveal style="margin-bottom:50px">
+<div class="wh-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">06 &mdash; The Growth Plan</div>
+<h2 style="font:400 64px/1 'DM Serif Display';margin:0">Creating Visibility Beyond the Website</h2>
+</div>
+<div class="wh-plan" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
+<div data-reveal class="wh-plan-cell" style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#FF6F43;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Search (SEO)</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Improve rankings for searches like &ldquo;Kona snorkel tours&rdquo; and &ldquo;manta night dive&rdquo; so travelers can discover Wild Hawaii when they're ready to explore.</p>
+</div>
+<div data-reveal data-reveal-delay="80" class="wh-plan-cell" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#FF6F43;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8 11l8-4M8 13l8 4"/></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Social Media</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Transform existing content into a stronger social presence that builds community, increases engagement, and drives visitors back to the website.</p>
+</div>
+<div data-reveal data-reveal-delay="160" class="wh-plan-cell" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#FF6F43;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Google Presence</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Optimize Google Business, maps, and reviews to help Wild Hawaii appear when travelers are searching for ocean adventures.</p>
+</div>
+<div data-reveal data-reveal-delay="240" class="wh-plan-cell wh-plan-cell-last" style="padding:34px 0 34px 26px">
+<div style="width:44px;height:44px;border-radius:12px;background:#FF6F43;color:#FFFCF7;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7h-5M21 7v5"/></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Paid Growth</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Once organic channels are established, paid campaigns can amplify reach and bring more qualified visitors to the experience.</p>
+</div>
+</div>
+</section>
+
+
+<!-- CTA -->
+<section class="wh-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
+<div style="position:absolute;inset:0"><image-slot id="sb-cta-bg" shape="rect" fit="cover" data-preview-deferred-src="../assets/wild-hawaii-cta-sharks.jpg" placeholder="Background photo"></image-slot></div>
+<div class="wh-cta-scrim" style="position:absolute;inset:0;background:#371C07;opacity:.10"></div>
+<div data-reveal style="position:relative;text-align:center;max-width:1120px;margin:0 auto">
+<h2 class="wh-cta-title" style="font:400 88px/1 'DM Serif Display';color:#FFFCF7;margin:0 0 22px">Ready to Dive In?</h2>
+<p style="font:500 16px/1.6 'Space Grotesk';color:rgba(255,252,247,.85);max-width:620px;margin:0 auto 38px">Experience the redesigned Wild Hawaii website and see how a stronger visual story, streamlined user journey, and thoughtful design decisions work together to guide travelers from discovery to booking.</p>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+<a href="#overview" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#95ABD9;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">&#8594;</span></a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#F6EEDF;padding:70px 56px 60px">
+<div class="wh-footer-grid" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+<div>
+<h3 style="font:400 clamp(38px,5vw,64px)/1 'DM Serif Display',serif;margin:0 0 26px">Let's connect</h3>
+<div style="display:flex;gap:12px">
+<a href="../#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+<a href="../#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none;font:700 14px 'Space Grotesk'">in</a>
+<a href="../#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+</div>
+<div style="font:400 14px 'Space Grotesk';color:#9c9384;margin-top:26px">mindycaito.com</div>
+</div>
+<div class="wh-footer-pages" style="text-align:right">
+<div style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:20px">Pages</div>
+<div style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="../" style="text-decoration:none">Home</a><a href="../#work" style="text-decoration:none">Work</a><a href="../#about" style="text-decoration:none">About</a><a href="../#contact" style="text-decoration:none">Contact</a></div>
+</div>
+</div>
+</footer>
+
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "push <a class="dv-oid" href="#1a">1a</a> even more playful" &middot; "make the hero gradient calmer" &middot; "I'll drop in real photos &mdash; which slots first?"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    setTimeout(() => { this._reveals(); this._counters(); this._sliders(); }, 60);
+  }
+  _reveals() {
+    // Scroll reveals are handled by assets/case-study-motion.js, shared by all four case studies.
+  }
+  _counters() {
+    const nodes = document.querySelectorAll('[data-count]');
+    const run = (el) => {
+      const target = parseFloat(el.getAttribute('data-count')) || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      const dur = 1400; const start = performance.now();
+      const fmt = (n) => Math.round(n).toLocaleString('en-US');
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(target * e) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if (!('IntersectionObserver' in window)) { nodes.forEach(run); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    nodes.forEach(n => io.observe(n));
+  }
+  _sliders() {
+    document.querySelectorAll('[data-ba]').forEach(box => {
+      const after = box.querySelector('[data-ba-after]');
+      const handle = box.querySelector('[data-ba-handle]');
+      if (!after || !handle) return;
+      let dragging = false;
+      // Touch needs an axis decision before it can claim the gesture. The box is
+      // ~650px tall and fills most of a phone screen, so swallowing every
+      // touchstart (as an unconditional preventDefault does) makes the page
+      // impossible to scroll past. Wait until the movement is clearly sideways.
+      let sx = 0, sy = 0, axis = null;
+      const set = (clientX) => {
+        const r = box.getBoundingClientRect();
+        let pct = ((clientX - r.left) / r.width) * 100;
+        pct = Math.max(4, Math.min(96, pct));
+        after.style.width = pct + '%';
+        handle.style.left = pct + '%';
+      };
+      const down = (e) => {
+        dragging = true;
+        if (e.touches) {
+          axis = null; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          return;                       // don't steal the gesture yet
+        }
+        axis = 'x'; set(e.clientX); e.preventDefault();
+      };
+      const move = (e) => {
+        if (!dragging) return;
+        if (e.touches) {
+          const t = e.touches[0];
+          if (axis === null) {
+            const dx = Math.abs(t.clientX - sx), dy = Math.abs(t.clientY - sy);
+            if (dx < 8 && dy < 8) return;         // not enough to tell yet
+            axis = dx > dy ? 'x' : 'y';
+            if (axis === 'y') { dragging = false; return; }  // let the page scroll
+          }
+          e.preventDefault();                      // horizontal: it's ours
+          set(t.clientX);
+          return;
+        }
+        set(e.clientX);
+      };
+      const up = () => { dragging = false; axis = null; };
+      box.addEventListener('mousedown', down);
+      box.addEventListener('touchstart', down, { passive: false });
+      window.addEventListener('mousemove', move);
+      window.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('mouseup', up);
+      window.addEventListener('touchend', up);
+    });
+  }
+  renderVals() { return {}; }
+}
+</script>
+<script>
+/* The After frame embeds the live site so it can actually be scrolled and
+   clicked. The iframe is laid out at a real 390px phone width -- so the site
+   renders its true mobile layout -- then scaled down to whatever the frame
+   happens to be. CSS cannot derive a unitless scale from two lengths, so the
+   ratio is set here and refreshed on resize. */
+(function () {
+  var PHONE_W = 390;
+  function fit() {
+    document.querySelectorAll('.wh-live-phone').forEach(function (box) {
+      var f = box.querySelector('iframe');
+      if (!f || !box.clientWidth) return;
+      var s = box.clientWidth / PHONE_W;
+      f.style.width = PHONE_W + 'px';
+      f.style.height = (box.clientHeight / s) + 'px';
+      f.style.transform = 'scale(' + s + ')';
+    });
+  }
+  fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  // the design-canvas runtime re-renders through React, which drops the inline
+  // transform; re-apply for a while after load rather than assuming one pass
+  var n = 0, t = setInterval(function () { fit(); if (++n > 20) clearInterval(t); }, 400);
+})();
+</script>
+<script>
+/* BEFORE frame: the old site's hero was a Nivo carousel, so its prev/next
+   arrows are part of the screenshot. Make them real -- the five frames are
+   captures of the five actual hero slides, taken at a 390px phone width with
+   the slider pinned to each index, so only the hero changes between them and
+   the swap reads as the carousel advancing.
+
+   Hit areas are percentages of the frame, not pixels, because the phone is a
+   different width at every breakpoint (--wh-mock on a phone, 320 on desktop).
+   They are deliberately larger than the arrow graphics: a 22%-wide target is
+   about 44px even on the smallest frame, which is the minimum comfortable
+   tap size, and there is nothing else clickable in an image to hit by mistake. */
+(function () {
+  var SLIDES = [
+    'assets/wild-hawaii-before-hero-1.jpg',
+    'assets/wild-hawaii-before-mobile.png',
+    'assets/wild-hawaii-before-hero-3.jpg',
+    'assets/wild-hawaii-before-hero-4.jpg',
+    'assets/wild-hawaii-before-hero-5.jpg'
+  ];
+  var i = 1, warmed = false;
+  function sync() {
+    document.querySelectorAll('.wh-before-slide').forEach(function (img) {
+      if (img.getAttribute('src') !== SLIDES[i]) img.setAttribute('src', SLIDES[i]);
+    });
+  }
+  // Delegated: the canvas runtime re-renders this document through React, which
+  // would discard a handler bound to the button itself.
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-wh-before]');
+    if (!b) return;
+    e.preventDefault();
+    i = (i + parseInt(b.getAttribute('data-wh-before'), 10) + SLIDES.length) % SLIDES.length;
+    sync();
+    if (!warmed) { warmed = true; SLIDES.forEach(function (s) { new Image().src = s; }); }
+  });
+  // Same re-render caveat as the scaler above: re-assert the CURRENT slide for a
+  // while after load, so a late React pass cannot snap the frame back to slide 2.
+  var n = 0, t = setInterval(function () { sync(); if (++n > 20) clearInterval(t); }, 400);
+})();
+</script>
+</body>
+</html>

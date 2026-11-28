@@ -7,6 +7,7 @@
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/home-motion.css?v=arch-1">
 <script src="assets/home-motion.js?v=arch-1" defer></script>
+<link rel="canonical" href="https://mindycaito.com/">
 </head>
 <body>
 <x-dc>
@@ -14,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;family=Bagel+Fat+One&amp;family=Barlow+Condensed:wght@500;600&amp;family=Bebas+Neue&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-<script src="./image-slot.js?v=20261003-crop"></script>
+<script src="image-slot.js?v=clean-routes"></script>
 <style>
 *{box-sizing:border-box}
 :root{--content-edge:max(40px,calc((100vw - 1200px)/2))}
@@ -280,7 +281,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <nav style="position:relative;z-index:3;display:flex;align-items:center">
 <div></div>
 <div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#FFFCF7">
-<a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="about.html" style="text-decoration:none">About</a><a href="contact.html" style="text-decoration:none">Contact</a>
+<a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="about/" style="text-decoration:none">About</a><a href="contact/" style="text-decoration:none">Contact</a>
 </div>
 </nav>
 
@@ -316,8 +317,8 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <!-- COLORED BAR LINKS (full-bleed) -->
 <section class="fullbleed" style="margin-bottom:72px;border-top:2px solid #371C07;border-bottom:2px solid #371C07">
 <a href="#work" class="bar-link" data-mx="bar" style="background:#E8BEF8;color:#371C07;border-bottom:2px solid #371C07"><span class="bar-link__label">View my work <span class="bar-link__arrow">→</span></span></a>
-<a href="about.html" class="bar-link" data-mx="bar" style="background:#95ABD9;color:#371C07;border-bottom:2px solid #371C07"><span class="bar-link__label">About me <span class="bar-link__arrow">→</span></span></a>
-<a href="contact.html" class="bar-link" data-mx="bar" style="background:#371C07;color:#FFFCF7"><span class="bar-link__label">Let's talk <span class="bar-link__arrow">→</span></span></a>
+<a href="about/" class="bar-link" data-mx="bar" style="background:#95ABD9;color:#371C07;border-bottom:2px solid #371C07"><span class="bar-link__label">About me <span class="bar-link__arrow">→</span></span></a>
+<a href="contact/" class="bar-link" data-mx="bar" style="background:#371C07;color:#FFFCF7"><span class="bar-link__label">Let's talk <span class="bar-link__arrow">→</span></span></a>
 </section>
 
 <!-- FEATURED PROJECTS -->
@@ -330,19 +331,19 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 </div>
 </div>
 <div class="project-grid">
-<a href="Wild Hawaii Case Study.dc.html" class="project-card">
+<a href="wild-hawaii/" class="project-card">
 <div class="project-card__media"><image-slot id="home-proj-wh" shape="rect" src="assets/wild-hawaii-thumbnail.png" placeholder="Wild Hawaii cover"></image-slot></div>
 <div class="project-card__meta"><h3 class="project-card__title">Wild Hawaii</h3><p class="project-card__subtitle">A booking-first website and brand redesign, with an SEO strategy built for visibility.</p></div>
 </a>
-<a href="Sun Drenched Case Study.dc.html" class="project-card">
+<a href="sun-drenched/" class="project-card">
 <div class="project-card__media"><image-slot id="home-proj-3" shape="rect" src="assets/sundrenched-media/sd-thumbnail.png" placeholder="Sun Drenched cover"></image-slot></div>
 <div class="project-card__meta"><h3 class="project-card__title">Sun Drenched</h3><p class="project-card__subtitle">A concept brand and website build for a swimwear label, complete with original product designs.</p></div>
 </a>
-<a href="Salty Babe Shop Case Study.dc.html" class="project-card">
+<a href="salty-babe-shop/" class="project-card">
 <div class="project-card__media"><image-slot id="home-proj-2" shape="rect" src="assets/salty-babe-media/sbs-thumbnail-ocean.png" placeholder="Salty Babe Photo Co. over an ocean and palm tree photograph"></image-slot></div>
 <div class="project-card__meta"><h3 class="project-card__title">Salty Babe Shop</h3><p class="project-card__subtitle">An online store build for an underwater photographer, with a custom digital product line.</p></div>
 </a>
-<a href="Gostly AI Case Study.dc.html" class="project-card">
+<a href="gostly-ai/" class="project-card">
 <div class="project-card__media project-card__media--gostly" aria-hidden="true">
   <div class="gostly-cover__lockup">
     <span class="gostly-cover__logo"></span>
@@ -367,7 +368,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <h2 class="about-editorial__title">Good Design Is an Investment. Bad Design Is an Expense.</h2>
 <p class="about-editorial__lead">Good design doesn't just look better—it works harder.</p>
 <p class="about-editorial__body">Whether you're building a new product, refreshing a brand, or improving an existing experience, thoughtful design helps people move with confidence and businesses grow with intention. If you're curious about the person behind the process, here's a little more about me.</p>
-<a class="about-editorial__link" href="about.html">More about me <span>→</span></a>
+<a class="about-editorial__link" href="about/">More about me <span>→</span></a>
 </div>
 </div>
   <div class="about-editorial__portrait"><image-slot id="home-about-portrait" shape="rect" fit="cover" src="assets/mindy-portrait.jpg" placeholder="Portrait"></image-slot></div>
@@ -387,7 +388,7 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 </div>
 <div class="footer-pages">
 <div class="footer-pages-label" style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:20px">Pages</div>
-<div class="footer-nav-links" style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="about.html" style="text-decoration:none">About</a><a href="contact.html" style="text-decoration:none">Contact</a></div>
+<div class="footer-nav-links" style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="#" style="text-decoration:none">Home</a><a href="#work" style="text-decoration:none">Work</a><a href="about/" style="text-decoration:none">About</a><a href="contact/" style="text-decoration:none">Contact</a></div>
 </div>
 </div>
 <div class="footer-photo fullbleed"><image-slot id="home-footer-portrait" shape="rect" fit="cover" src="assets/mindy-portrait-landscape.jpg" placeholder="Portrait"></image-slot><div class="footer-photo__gradient hero-tone-gradient"></div></div>

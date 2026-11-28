@@ -92,6 +92,7 @@
 
 (() => {
   const STATE_FILE = '.image-slots.state.json';
+  const STATE_URL = new URL(STATE_FILE, document.currentScript?.src || document.baseURI);
 
   // Unsplash terms require visible attribution wherever their photos
   // display, and every link back to unsplash.com must carry utm referral
@@ -157,8 +158,8 @@
 
   // ── Shared sidecar store ────────────────────────────────────────────────
   // One fetch + immediate write-on-change for every <image-slot> on the
-  // page. Reads via fetch() so viewing works anywhere the HTML and sidecar
-  // are served together; writes go through window.omelette.writeFile, which
+  // page. Read the shared sidecar beside this script even from a nested page.
+  // Writes go through window.omelette.writeFile, which
   // the host allowlists to *.state.json basenames only.
   const subs = new Set();
   let slots = {};
@@ -171,7 +172,7 @@
 
   function load() {
     if (loadP) return loadP;
-    loadP = fetch(STATE_FILE, { cache: 'no-cache' })
+    loadP = fetch(STATE_URL, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         // Merge: sidecar loses to any in-memory change that raced ahead of
