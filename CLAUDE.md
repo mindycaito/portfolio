@@ -19,8 +19,8 @@ Mindy is a designer refining her own portfolio; the site is itself a work sample
 **Scope every change to the breakpoint band she named.** This is the single most repeated instruction in this project's history — "mobile only", "for desktop only", "tablet breakpoint ONLY", almost always with "don't change anything else" attached. Desktop has been signed off and is treated as frozen: *"Don't mess up the desktop experience when making these changes."* Put the change inside the media query for the named band; editing a shared base rule to fix mobile leaks into desktop and will be caught.
 
 Breakpoint bands (they differ per file — match the file you are in):
-- `index.html` / `about.html` — mobile `max-width:720px`, tablet `max-width:900px`, desktop `min-width:901px` (with `min-width:721px` rules for tablet-and-up).
-- `Wild Hawaii Case Study.dc.html` — 1024 / 900 / 720 / 480; desktop means ≥1025px, and ~1200px is the reference width.
+- `index.html` / `about/index.html` — mobile `max-width:720px`, tablet `max-width:900px`, desktop `min-width:901px` (with `min-width:721px` rules for tablet-and-up).
+- `wild-hawaii/index.html` — 1024 / 900 / 720 / 480; desktop means ≥1025px, and ~1200px is the reference width.
 
 **Match effort to the size of the ask.** A color, a single value, a swap to an existing asset: make the edit and confirm in a line — no screenshots, no harness. Save verification rigor for layout and responsive work. Requests are frequently analysis-only ("don't make any changes, just share options", "without making any changes to code or css, review and make recommendations") — honor that literally. If you notice a *separate* problem while in a file (dead rule, unused asset, blocked font), mention it and stop; don't fix it unasked.
 
@@ -40,7 +40,7 @@ Remote is `github.com/mindycaito/portfolio` (private). Work lands on a topic bra
 
 ## The DC document format
 
-Every page (`index.html`, `about.html`, and all `*.dc.html`) is the same kind of document, exported from a design tool:
+Every page (`index.html`, every `<page>/index.html`, and the remaining `*.dc.html` drafts) is the same kind of document, exported from a design tool:
 
 - `<script src="./support.js">` in `<head>` — a **generated** React-based runtime (`// GENERATED from dc-runtime/src/*.ts — do not edit`). The `dc-runtime` source is not in this repo; never hand-edit `support.js`.
 - `<x-dc>` wraps the whole page template.
@@ -53,17 +53,17 @@ Every page (`index.html`, `about.html`, and all `*.dc.html`) is the same kind of
 
 ## Pages
 
-**Hand-authored site pages** — `index.html`, `about.html`. Class-based CSS, shared tokens (`--content-edge`, `.wrap`, `.fullbleed`), fluid `clamp()` type. `about.html`'s base CSS is a **verbatim copy** of `index.html`'s (a comment at the top of its `<style>` says so) — a change to a shared token or component on the homepage must be re-copied there.
+**Hand-authored site pages** — `index.html`, `about/index.html`. Class-based CSS, shared tokens (`--content-edge`, `.wrap`, `.fullbleed`), fluid `clamp()` type. `about/index.html`'s base CSS is a **verbatim copy** of `index.html`'s (a comment at the top of its `<style>` says so) — a change to a shared token or component on the homepage must be re-copied there.
 
-**Design-tool exports** — `Wild Hawaii Case Study.dc.html`, `Salty Babe Shop Case Study.dc.html`, `Case Study Template.dc.html`, `Portfolio Home.dc.html`, `Portfolio Home Palette B.dc.html`, `Canvas.dc.html`. Layout lives in **inline `style=` attributes**; the `<style>` block mostly carries responsive overrides with `!important`.
+**Design-tool exports** — `wild-hawaii/index.html`, `salty-babe-shop/index.html`, `sun-drenched/index.html`, `gostly-ai/index.html`, `contact/index.html` (design-tool exports; the old root `* Case Study.dc.html`, `about.html` and `contact.html` redirect stubs were removed, so only the folder URLs are served). **Drafts** — `Case Study Template.dc.html`, `Portfolio Home.dc.html`, `Portfolio Home Palette B.dc.html`, `Canvas.dc.html`. Layout lives in **inline `style=` attributes**; the `<style>` block mostly carries responsive overrides with `!important`.
 
-Site graph: `index.html` → `about.html`, Wild Hawaii, Salty Babe; case studies link back to `index.html`. `Portfolio Home*.dc.html`, `Case Study Template.dc.html`, and `Canvas.dc.html` are drafts unreachable from `index.html`, linking only to each other.
+Site graph: `index.html` → `about/`, `contact/`, `wild-hawaii/`, `salty-babe-shop/`, `sun-drenched/`, `gostly-ai/`; those pages link back to `../`. `Portfolio Home*.dc.html`, `Case Study Template.dc.html`, and `Canvas.dc.html` are drafts unreachable from `index.html`, linking only to each other.
 
 ## Gotchas that have cost real time
 
-**Two copies of a `.dc.html` page; only one renders.** Some exports wrap the page in `<div class="dv-opts">` holding several `<div class="dv-opt">` design options. CSS hides `:first-child` and renders `:last-child` full-bleed, so every live rule is scoped `.dv-opts>.dv-opt:last-child …`. `Wild Hawaii Case Study.dc.html` is the only page shaped this way today: `#1a` is the dead alternate, `#1b` is live. Both copies hold near-identical markup, so a grep returns two hits and an edit can silently land on the dead one — no error, no visual change. Find the boundary with `grep -n 'class="dv-opt"'` and confirm your target line is after the last match. Do not trust remembered line numbers; the boundary moves every time CSS is added at the top of the file.
+**Two copies of a `.dc.html` page; only one renders.** Some exports wrap the page in `<div class="dv-opts">` holding several `<div class="dv-opt">` design options. CSS hides `:first-child` and renders `:last-child` full-bleed, so every live rule is scoped `.dv-opts>.dv-opt:last-child …`. `wild-hawaii/index.html` is the only page shaped this way today: `#1a` is the dead alternate, `#1b` is live. Both copies hold near-identical markup, so a grep returns two hits and an edit can silently land on the dead one — no error, no visual change. Find the boundary with `grep -n 'class="dv-opt"'` and confirm your target line is after the last match. Do not trust remembered line numbers; the boundary moves every time CSS is added at the top of the file.
 
-**`[style*="..."]` selectors never match in `.dc.html` pages.** React re-serializes inline styles when it renders (`repeat(3,1fr)` → `repeat(3, 1fr)`), so attribute-substring matches against the authored string always fail, silently. This once killed the entire mobile layer of the Wild Hawaii case study. Dead rules of this shape still remain in `Salty Babe Shop Case Study.dc.html` (7) and Wild Hawaii (1). Add a real class (the `wh-` prefix convention) and hook the rule onto that; class-, element-, and `nav`-based selectors are fine.
+**`[style*="..."]` selectors never match in `.dc.html` pages.** React re-serializes inline styles when it renders (`repeat(3,1fr)` → `repeat(3, 1fr)`), so attribute-substring matches against the authored string always fail, silently. This once killed the entire mobile layer of the Wild Hawaii case study. Dead rules of this shape still remain in `salty-babe-shop/index.html` (7) and Wild Hawaii (1). Add a real class (the `wh-` prefix convention) and hook the rule onto that; class-, element-, and `nav`-based selectors are fine.
 
 ## Asset directories
 

@@ -23,7 +23,7 @@ From this folder, run:
 python3 -m http.server 4173
 ```
 
-Then open `http://127.0.0.1:4173/`. The public pages use folder URLs like `/about/` and `/gostly-ai/`. The original HTML filenames forward visitors who use an older link.
+Then open `http://127.0.0.1:4173/`. The public pages use folder URLs like `/about/` and `/gostly-ai/`. Only the folder URLs are served: the old `about.html` and `* Case Study.dc.html` filenames no longer exist.
 
 ## New case-study skeletons
 
