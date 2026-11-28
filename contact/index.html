@@ -286,10 +286,13 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <p class="contact__lead">Working on something and need a designer? Tell me a little about the project and what you have in mind &mdash; I&rsquo;d love to hear about it.</p>
 </div>
 
-<!-- The form posts to a mail client, which is all a static export can do on its
-     own. To collect properly, point action= at a form endpoint (Formspree,
-     Basin, Netlify Forms) and drop the enctype line. -->
-<form class="contact__form" data-reveal="" data-reveal-delay="80" action="mailto:mindycaila@gmail.com" method="post" enctype="text/plain">
+<!-- The form posts to Web3Forms (https://web3forms.com), which emails each submission
+     to the address the access key was created with. Its Reply-To is the visitor's
+     "email" field. The hidden fields at the bottom of the form (access key, subject,
+     sender name, spam trap) are not visible; the script after </x-dc> fills the
+     subject and sender name from the visitor's name and sends the form without
+     leaving the page. Without JavaScript it still posts normally. -->
+<form class="contact__form" data-reveal="" data-reveal-delay="80" action="https://api.web3forms.com/submit" method="POST">
 <div class="field-row">
 <label class="field">
 <span class="field__label">Full name</span>
@@ -311,6 +314,11 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 <div class="contact__actions">
 <button class="form-send" type="submit">Send it <span aria-hidden="true">&#8594;</span></button>
 </div>
+<input type="hidden" name="access_key" value="f1802997-cc25-4815-9b44-1714bdec255e">
+<input type="hidden" name="subject" value="New inquiry from your portfolio">
+<input type="hidden" name="from_name" value="Portfolio contact form">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<span class="form-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span>
 </form>
 </section>
 
@@ -336,6 +344,78 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 
 </div>
 </x-dc>
+<script>
+/* Contact form -> Web3Forms, without leaving the page. On submit it sets the email's
+   subject ("New inquiry from <name> (<company>)") and sender name (<name>) from the
+   form, so the message reads as coming from the visitor, and Web3Forms sets
+   Reply-To to their email field. The page looks the same: the only visible change is
+   the button's own label while it works ("Sending...", then "Message sent", or an
+   error), after which the form clears and the label goes back. Uses event delegation
+   because the runtime re-renders the template on mount. If the request fails it
+   says so and nothing is lost: the fields stay filled. */
+(function () {
+  var RESET_AFTER = 6000;
+  /* Turn the browser's own pop-up validation off (it does not show in every viewer,
+     and the page runtime drops "required" anyway) so the checks below always run. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('.contact__form .form-send');
+    if (b && b.form) b.form.noValidate = true;
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.classList || !form.classList.contains('contact__form')) return;
+    e.preventDefault();
+    var btn = form.querySelector('.form-send');
+    var status = form.querySelector('.form-status');
+    if (!btn || btn.disabled) return;
+    if (!btn.__orig) btn.__orig = btn.innerHTML;
+
+    function say(label, note) { btn.textContent = label; if (status) status.textContent = note || label; }
+    function restore() { btn.innerHTML = btn.__orig; btn.disabled = false; if (status) status.textContent = ''; }
+    function later(ms) { clearTimeout(btn.__t); btn.__t = setTimeout(restore, ms); }
+    function done() { form.reset(); say('Message sent — thank you', 'Message sent. Thank you.'); later(RESET_AFTER); }
+    function fail() { say('Couldn’t send — try again', 'Could not send the message. Please try again.'); later(RESET_AFTER); }
+
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    var name = String(data.name || '').trim().slice(0, 80);
+    var email = String(data.email || '').trim();
+    var message = String(data.message || '').trim();
+    var company = String(data.company || '').trim().slice(0, 80);
+
+    /* The "required" attributes do not survive the page runtime, so the browser would
+       let an empty form through. Check here instead, and say what is missing in the
+       button's label (native pop-ups do not show in every viewer). */
+    var problem = !name ? ['name', 'Please add your name']
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? ['email', 'Please add a valid email']
+      : !message ? ['message', 'Please add a message'] : null;
+    if (problem) {
+      if (form.elements[problem[0]]) form.elements[problem[0]].focus();
+      say(problem[1]);
+      later(3500);
+      return;
+    }
+
+    clearTimeout(btn.__t);
+    btn.disabled = true;
+    say('Sending…');
+    if (data.botcheck) { done(); return; }                       /* the hidden spam trap was filled: a bot. Pretend it worked. */
+    data.subject = 'New inquiry from ' + name + (company ? ' (' + company + ')' : '');
+    data.from_name = name;
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || j.success === false) throw new Error(j.message || ('status ' + r.status));
+        done();
+      });
+    }).catch(fail);
+  });
+})();
+</script>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
 class Component extends DCLogic {
   componentDidMount() {
