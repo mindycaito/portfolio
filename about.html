@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Mindy Caito</title>
+<script src="assets/case-study-motion-init.js"></script>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="assets/case-study-motion.css?v=focus-1">
+<script src="assets/case-study-motion.js?v=focus-1" defer></script>
 </head>
 <body>
 <x-dc>
@@ -34,7 +37,6 @@ body{margin:0;background:#F6EEDF;font-family:"Space Grotesk",system-ui,sans-seri
 .wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
 a{color:inherit}
 image-slot{display:block;width:100%;height:100%}
-[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(9%,-7%) scale(1.15)}66%{transform:translate(-7%,8%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
 @keyframes drift2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-10%,9%) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
@@ -340,8 +342,8 @@ nav a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
 
 <!-- TITLE, NAME ROW, BIO + PHOTOS -->
 <section id="story" class="wrap about-top">
-<h1 class="about-title">ABOUT ME</h1>
-<div class="about-id"><p>Mindy Caito</p><p>UX/UI Designer</p></div>
+<h1 class="about-title" data-reveal="">ABOUT ME</h1>
+<div class="about-id" data-reveal=""><p>Mindy Caito</p><p>UX/UI Designer</p></div>
 <div class="about-bio">
 <div class="about-bio__copy" data-reveal="">
 <p>Outside of work, I'm happiest when I'm doing something that lets me explore, learn, or simply enjoy the moment. I love traveling, freediving, and karaoke nights with my family. I'm a curious hobby collector, and someone who is always finding something new to get excited about. I think some of the best inspiration comes from experiencing life outside of your usual routine, and I try to make room for plenty of that.</p>
@@ -532,20 +534,7 @@ class Component extends DCLogic {
     window.addEventListener('resize', fit, { passive: true });
   }
   _reveals() {
-    const els = document.querySelectorAll('[data-reveal]');
-    if (!('IntersectionObserver' in window)) { els.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          const el = en.target;
-          const d = el.getAttribute('data-reveal-delay') || 0;
-          el.style.transitionDelay = d + 'ms';
-          el.style.opacity = 1; el.style.transform = 'none';
-          io.unobserve(el);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(e => io.observe(e));
+    // Scroll reveals are handled by assets/case-study-motion.js, shared by every page.
   }
   renderVals() { return {}; }
 }

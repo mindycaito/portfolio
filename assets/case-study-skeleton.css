@@ -6,7 +6,6 @@ html{overflow-x:hidden;overflow-x:clip}
 body{margin:0;background:#F6EEDF;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
 image-slot{display:block;width:100%;height:100%}
-[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(8%,-6%) scale(1.15)}66%{transform:translate(-6%,7%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
 @keyframes drift2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-10%,8%) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -156,7 +155,6 @@ image-slot{display:block;width:100%;height:100%}
 .cs-case-study .cs-hero-actions a{max-width:100%;line-height:1.3;text-align:center}
 .cs-case-study .cs-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .cs-case-study .cs-cards-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.cs-case-study .cs-brand-grid>[data-reveal]{transform:none}
 .cs-case-study .cs-ig-stats{flex-wrap:wrap}
 .cs-case-study .cs-ig-phone{touch-action:pan-y}
 @media(max-width:900px){
@@ -169,7 +167,6 @@ image-slot{display:block;width:100%;height:100%}
   .cs-case-study .cs-steps>div>div:first-child{font-size:42px!important;margin-bottom:16px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .cs-case-study [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
   .cs-case-study .cs-marquee>div,.cs-case-study .cs-hero-glow{animation:none!important}
 }
 /* Keep the complete project name on one line within its own hero column. */
