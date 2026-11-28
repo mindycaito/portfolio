@@ -2,8 +2,15 @@
   const cardGroups = [...document.querySelectorAll('[data-match-card-lines]')];
   if (!cardGroups.length) return;
 
+  // `data-match-card-lines` alone matches the headings and the paragraphs. A value
+  // narrows that to a comma-separated list of selectors, e.g. "p" to match only the
+  // paragraphs and leave the headings wrapping naturally.
   const textGroups = cardGroups.flatMap(cards =>
-    ['h3', 'p'].map(selector => [...cards.querySelectorAll(selector)])
+    (cards.dataset.matchCardLines || 'h3,p')
+      .split(',')
+      .map(selector => selector.trim())
+      .filter(Boolean)
+      .map(selector => [...cards.querySelectorAll(selector)])
   );
   const textRange = document.createRange();
 

@@ -348,6 +348,17 @@
   font: 400 16px/1.65 "Space Grotesk", sans-serif;
 }
 
+/* gostly-overview-cards.js narrows the shorter paragraph so both wrap to the same number
+   of lines. The shared skeleton centres these with auto margins, which would re-centre a
+   narrowed paragraph and pull it off the heading's left edge. Pin both to the same left
+   edge instead: identical to the auto margins for a full-width box, and the narrowed
+   paragraph stays flush with its heading. */
+.cs-case-study .cs-brand-section.ga-brand .cs-brand-text > h3,
+.cs-case-study .cs-brand-section.ga-brand .cs-brand-text > p {
+  margin-left: max(0px, calc((100% - 525px) / 2)) !important;
+  margin-right: 0 !important;
+}
+
 .ga-brand .cs-brand-label {
   position: absolute;
   border: 1px solid #e8e1fa;
@@ -405,6 +416,25 @@
 
 .ga-story .cs-g-wide {
   grid-column: span 2;
+}
+
+/* Phones: the gallery is just pictures. No hover zoom (a tap leaves :hover stuck on a
+   touch screen), no scale transition, no grey tap flash. Tablet and desktop keep the
+   gentle hover zoom from the shared motion layer. */
+@media (max-width: 720px) {
+  html.cm-on .ga-story [data-cm-gallery] image-slot {
+    transition: none;
+  }
+
+  html.cm-on .ga-story [data-cm-gallery].cm-done:hover image-slot {
+    scale: none;
+  }
+
+  .ga-story .cs-gallery,
+  .ga-story .cs-gallery > div,
+  .ga-story .cs-gallery image-slot {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .ga-framework {
