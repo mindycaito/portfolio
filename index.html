@@ -7,6 +7,50 @@
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/home-motion.css?v=arch-1">
 <script src="assets/home-motion.js?v=arch-1" defer></script>
+<script>
+/* Open straight to the section a link points at (the Work link on every page goes to
+   "/#work"; also #about and #contact). The page is built by the runtime after it
+   loads, and the raw template it replaces is what the browser first finds, so the
+   browser's own jump to the hash lands on nothing and the page stays at the top.
+   This waits for the built page, scrolls to the target (same spot as an in-page click:
+   the section's own scroll-margin applies), then repeats a few times as fonts and
+   images settle. It stops as soon as the visitor scrolls, and leaves the browser's
+   own restored position alone on Back/Forward. */
+(function () {
+  var hash = location.hash, id;
+  if (hash.length < 2) return;
+  try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return; }
+  try { var nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.type === 'back_forward') return; } catch (e) {}
+
+  var moved = false, jumped = false, stopped = false;
+  function stop() { stopped = true; }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { addEventListener(t, function () { moved = true; stop(); }, { passive: true, once: true }); });
+
+  function target() {
+    var el = document.getElementById(id);
+    return el && !el.closest('x-dc') && !document.querySelector('x-dc') ? el : null;   /* the built page, not the template */
+  }
+  function go() {
+    if (moved) return;
+    var el = target();
+    if (!el) return;
+    jumped = true;
+    var y = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    if (Math.abs(y) > 1) window.scrollTo(0, Math.max(0, Math.round(scrollY + y)));
+  }
+
+  var mo = new MutationObserver(function () { if (!jumped) go(); if (jumped) mo.disconnect(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  var tries = 0;
+  (function poll() {                                         /* backup for the observer, and the settling re-checks */
+    if (stopped || tries++ > 40) { mo.disconnect(); return; }
+    go();
+    setTimeout(poll, tries < 8 ? 100 : 250);
+  })();
+  addEventListener('load', go);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+})();
+</script>
 <link rel="canonical" href="https://mindycaito.com/">
 </head>
 <body>
