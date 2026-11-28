@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Salty Babe Shop — Mindy Caito</title>
+<script src="../assets/vendor/react-18.3.1/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="../assets/vendor/react-18.3.1/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+<script src="../support.js"></script>
+<script src="../assets/case-study-motion-init.js"></script>
+<link rel="stylesheet" href="../assets/hero-previews.css">
+<link rel="stylesheet" href="../assets/case-study-motion.css?v=focus-1">
+<script src="../assets/hero-previews.js?v=paired-scroll-2" defer></script>
+<script src="../assets/case-study-motion.js?v=focus-1" defer></script>
+<link rel="canonical" href="https://mindycaito.com/salty-babe-shop/">
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<meta content="canvas" name="design_doc_mode"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&amp;family=Barlow+Condensed:ital,wght@0,500;0,600;1,500&amp;family=Space+Mono:wght@400;700&amp;family=DM+Serif+Display:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="../image-slot.js?v=clean-routes"></script>
+<style>
+/* Case-study format matched to the active Wild Hawaii layout. */
+
+*{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:#F6EEDF;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit}
+image-slot{display:block;width:100%;height:100%}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(8%,-6%) scale(1.15)}66%{transform:translate(-6%,7%) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+@keyframes drift2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-10%,8%) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-9px) rotate(var(--r,0deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sbs-case-study h1,.sbs-case-study h2,.sbs-case-study h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:-.015em!important;text-transform:uppercase}
+.sbs-case-study h1{font-size:clamp(74px,9vw,118px)!important;line-height:.84!important}
+.sbs-case-study h2{font-size:clamp(42px,5.5vw,68px)!important;line-height:.96!important}
+.sbs-case-study h2.sbs-cta-title{font-size:10.3cqi!important;font-weight:400!important;line-height:.84!important;white-space:nowrap}
+.sbs-case-study image-slot::part(ring){display:none!important}
+@media(max-width:1024px){
+  .sbs-case-study section{padding-left:40px!important;padding-right:40px!important}
+  .sbs-case-study header{padding-left:40px!important;padding-right:40px!important}
+  .sbs-case-study footer{padding-left:40px!important;padding-right:40px!important}
+  .sbs-case-study .sbs-ba-grid{--phw:min(320px,calc(28vw + 48px))}
+  .sbs-case-study .sbs-phone{width:var(--phw)!important;max-width:100%!important;height:auto!important;aspect-ratio:320/657}
+  .sbs-case-study .sbs-phone{border-radius:calc(var(--phw)*.106)!important;padding:calc(var(--phw)*.028)!important;overflow:hidden}
+  .sbs-case-study .sbs-phone>div{border-radius:calc(var(--phw)*.081)!important;height:100%!important}
+  .sbs-case-study .sbs-ba-chips{max-width:min(290px,var(--phw))!important}
+  .sbs-case-study .sbs-ba-grid>div>div:first-child{font-size:clamp(14px,calc(0.55vw + 8px),16px)!important}
+  .sbs-case-study .sbs-ig-text{max-width:100%!important}
+}
+@media(max-width:900px){
+  .sbs-case-study header{padding:48px 32px 64px!important}
+  .sbs-case-study footer{padding-left:32px!important;padding-right:32px!important}
+  .sbs-case-study .sbs-hero-top,.sbs-case-study .sbs-hero-bottom{max-width:100%!important}
+  .sbs-case-study .sbs-hero-top{margin-bottom:28px}
+  .sbs-case-study .sbs-hero-lead,.sbs-case-study .sbs-hero-body{max-width:100%!important}
+  .sbs-case-study .sbs-hero-mockup{position:relative!important;top:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:100%;margin:0 0 68px}
+  .sbs-case-study .sbs-hero-grid{display:flex;flex-direction:column}
+  .sbs-case-study .sbs-hero-top,
+  .sbs-case-study .sbs-hero-bottom{display:contents}
+  .sbs-case-study .sbs-hero-top h1{order:1}
+  .sbs-case-study .sbs-hero-mockup{order:3;margin-bottom:calc(clamp(56px,8vw,72px) + var(--sbs-phone-drop))!important}
+  .sbs-case-study .sbs-hero-lead{order:4;margin-bottom:14px!important}
+  .sbs-case-study .sbs-hero-body{order:5;margin-top:0!important}
+  .sbs-case-study .sbs-hero-bottom>div{order:6}
+  .sbs-case-study .sbs-hero-mockup{--sbs-phone-drop:28px}
+  .sbs-case-study .sbs-hero-phone-frame{right:-10px!important;bottom:calc(-1 * var(--sbs-phone-drop))!important}
+  .sbs-case-study .sbs-lap-body{border-radius:clamp(10px,3.4vw,18px)!important;padding:clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px) 0!important}
+  .sbs-case-study .sbs-lap-screen{border-radius:clamp(5px,1.9vw,10px)!important}
+  .sbs-case-study .sbs-lap-base{height:clamp(8px,2.7vw,14px)!important;border-radius:0 0 clamp(5px,1.9vw,10px) clamp(5px,1.9vw,10px)!important}
+  .sbs-case-study .sbs-lap-foot{height:clamp(3px,1.2vw,6px)!important}
+  .sbs-case-study .sbs-hero-phone-frame{padding:clamp(3px,1.35vw,8px)!important;border-radius:clamp(9px,3.1vw,26px)!important}
+  .sbs-case-study .sbs-hero-phone-frame>div{border-radius:clamp(6px,2.3vw,20px)!important}
+  .sbs-case-study .sbs-hero-glow-low{bottom:140px!important}
+  .sbs-case-study .sbs-marquee{display:none!important}
+  .sbs-case-study section{padding-left:32px!important;padding-right:32px!important}
+  .sbs-case-study section{padding-top:clamp(48px,8vw,72px)!important;padding-bottom:clamp(48px,8vw,72px)!important}
+  .sbs-case-study .sbs-sec-flush{padding-top:0!important}
+  .sbs-case-study .sbs-sec-tight{padding-bottom:clamp(24px,4vw,36px)!important}
+  .sbs-case-study .sbs-cta-band{padding-top:clamp(158px,19.5vw,280px)!important;padding-bottom:clamp(102px,12.5vw,180px)!important}
+  .sbs-case-study .sbs-cta-scrim{opacity:1!important;background:linear-gradient(180deg,rgba(0,38,58,.76) 0%,rgba(0,46,68,.54) 42%,rgba(0,38,58,.60) 70%,rgba(0,28,45,.78) 100%)!important}
+  .sbs-case-study .sbs-gallery{grid-template-columns:repeat(2,1fr)!important;grid-auto-flow:dense}
+  .sbs-case-study .sbs-plan{grid-template-columns:repeat(2,1fr)!important}
+  .sbs-case-study .sbs-g-tall{margin-left:0!important}
+  .sbs-case-study .sbs-plan-cell{padding:30px 24px!important;border-right:0!important;border-bottom:1.5px solid #d3c8b4}
+  .sbs-case-study .sbs-plan-cell:nth-child(odd){padding-left:0!important}
+  .sbs-case-study .sbs-ig-grid{grid-template-columns:1fr!important;gap:0!important}
+  .sbs-case-study .sbs-ig-text{max-width:100%!important;display:contents}
+  .sbs-case-study .sbs-ig-text>p{max-width:100%!important}
+  .sbs-case-study .sbs-ig-phone{order:1;margin:12px auto 0!important;justify-self:center;--ph:min(240px,calc(100vw - 130px));width:var(--ph)!important;height:auto!important;aspect-ratio:320/657}
+  .sbs-case-study .sbs-ig-after-inner{width:var(--ph)!important;height:100%!important}
+  .sbs-case-study .sbs-ig-rows{order:2;margin-top:42px}
+  .sbs-case-study .sbs-ba-lead,
+  .sbs-case-study .sbs-community p{font-size:clamp(13px,2.1vw,18px)!important}
+  .sbs-case-study .sbs-gallery-lead{font-size:clamp(13px,2.1vw,17px)!important}
+  .sbs-case-study .sbs-community{padding:clamp(26px,6.7vw,60px)!important}
+}
+@media(max-width:720px){
+  .sbs-case-study{--sbs-mock:min(300px,calc(100vw - 100px))}
+  .sbs-case-study .sbs-ig-phone{--ph:var(--sbs-mock)!important}
+  .sbs-case-study{--sbs-body:clamp(14px,calc(0.606vw + 11.64px),16px);
+                              --sbs-h3:clamp(20px,calc(1.21vw + 15.28px),24px)}
+  .sbs-case-study section p,
+  .sbs-case-study .sbs-hero-body{font-size:var(--sbs-body)!important;line-height:1.6!important}
+  .sbs-case-study .sbs-compare-row>span:nth-child(2),
+  .sbs-case-study .sbs-compare-row>span:nth-child(4){font-size:var(--sbs-body)!important;line-height:1.6!important}
+  .sbs-case-study .sbs-plan-cell h3{font-size:var(--sbs-h3)!important;line-height:1.1!important}
+  .sbs-case-study h2{font-size:clamp(32px,calc(3.03vw + 20.18px),42px)!important}
+  .sbs-case-study footer h3{font-size:clamp(32px,calc(1.82vw + 24.91px),38px)!important}
+  .sbs-case-study .sbs-eyebrow{margin-bottom:18px!important}
+  .sbs-case-study .sbs-compare-row>span:first-child,
+  .sbs-case-study .sbs-footer-pages>div:first-child{font-size:11px!important}
+  .sbs-case-study .sbs-hero-mockup{max-width:100%!important}
+  .sbs-case-study header{padding:36px 20px 56px!important}
+  .sbs-case-study section{padding-left:20px!important;padding-right:20px!important}
+  .sbs-case-study footer{padding:56px 20px 48px!important}
+  .sbs-case-study .sbs-trio{height:min(620px,52cqi)!important;border-radius:min(24px,3.53cqi)!important}
+  .sbs-case-study .sbs-trio-row{gap:min(20px,1.71cqi)!important}
+  .sbs-case-study .sbs-trio-side{width:min(245px,21cqi)!important;height:min(492px,42cqi)!important}
+  .sbs-case-study .sbs-trio-ctr{width:min(270px,23cqi)!important;height:min(545px,46.5cqi)!important}
+  .sbs-case-study .sbs-trio-side,
+  .sbs-case-study .sbs-trio-ctr{border-radius:min(24px,2.05cqi)!important;padding:min(9px,0.77cqi)!important}
+  .sbs-case-study .sbs-trio-side>div,
+  .sbs-case-study .sbs-trio-ctr>div{border-radius:min(16px,1.37cqi)!important}
+  .sbs-case-study .sbs-cards-3>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:22px!important;border-radius:16px!important}
+  .sbs-case-study .sbs-cards-3>div>div:first-child{width:38px!important;height:38px!important;border-radius:10px!important;margin-bottom:0!important}
+  .sbs-case-study .sbs-cards-3>div>div:first-child svg{width:19px!important;height:19px!important}
+  .sbs-case-study .sbs-cards-3 h3{font-size:var(--sbs-h3)!important;line-height:1.1!important;margin:0!important}
+  .sbs-case-study .sbs-cards-3 p{grid-column:1/-1;margin-top:10px!important;font-size:var(--sbs-body)!important;line-height:1.6!important}
+  .sbs-case-study .sbs-cards-3,
+  .sbs-case-study .sbs-plan{grid-template-columns:1fr!important}
+  .sbs-case-study .sbs-footer-grid{gap:20px!important}
+  .sbs-case-study .sbs-footer-pages>div:last-child{font-size:15px!important;gap:13px!important}
+  .sbs-case-study .sbs-guests{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}
+  .sbs-case-study .sbs-guests>div>div:last-child{left:8px!important;bottom:8px!important;font-size:9px!important;padding:6px 9px!important;gap:5px!important}
+  .sbs-case-study .sbs-guests>div>div:last-child svg{width:11px!important;height:11px!important}
+  .sbs-case-study .sbs-gallery{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:190px!important;gap:12px!important}
+  .sbs-case-study .sbs-g-tall{margin-left:0!important}
+  .sbs-case-study .sbs-gallery-lead{padding-right:0!important}
+  .sbs-case-study .sbs-ba-grid{grid-template-columns:1fr!important;gap:40px!important;--phw:var(--sbs-mock)}
+  .sbs-case-study .sbs-ba-spacer{display:none!important}
+  .sbs-case-study .sbs-ba-chips{max-width:var(--phw)!important}
+  .sbs-case-study .sbs-phone{margin-bottom:18px!important}
+  .sbs-case-study .sbs-plan-cell{padding:26px 0!important;border-right:0!important;border-bottom:1.5px solid #d3c8b4}
+  .sbs-case-study .sbs-plan-cell-last{border-bottom:0}
+  .sbs-case-study .sbs-plan-cell h3{min-height:0!important}
+  .sbs-case-study .sbs-compare-row{grid-template-columns:1fr!important;gap:4px!important;padding:14px 0!important}
+  .sbs-case-study .sbs-compare-row>span:nth-child(3){display:block!important;width:1em;line-height:1;transform:rotate(90deg);margin:3px 0}
+  .sbs-case-study .sbs-ba-lead,
+  .sbs-case-study .sbs-gallery-lead,
+  .sbs-case-study .sbs-community p{font-size:var(--sbs-body)!important;line-height:1.6!important}
+}
+@media(max-width:480px){
+  .sbs-case-study .sbs-gallery{grid-auto-rows:150px!important}
+}
+.sbs-case-study nav>div:last-child a{display:inline-block;padding:clamp(0px,calc(14.8px - 1.6427vw),8px) 2px}
+.sbs-case-study nav>div:last-child{justify-content:space-between;flex-wrap:nowrap;width:min(97%,clamp(319px,calc(442.7px - 10.31vw),400px))}
+@media(max-width:720px){.sbs-case-study nav{justify-content:center}.sbs-case-study nav>div:last-child{gap:0!important;width:min(97%,400px)}}
+.sbs-case-study .sbs-brand-section{position:relative;max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+.sbs-case-study .sbs-brand-section>.sbs-brand-heading{padding-left:20px;padding-right:20px}
+.sbs-case-study .sbs-brand-section .sbs-brand-grid{container-type:inline-size;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;width:100%;max-width:none!important;gap:0!important;margin:0!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-grid>div{container-type:inline-size;min-width:0;border:0!important;border-radius:0!important;aspect-ratio:auto!important;min-height:min(50cqi,640px)!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-text{padding:min(4.55cqi,58px)!important;justify-content:center!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-text>h3,.sbs-case-study .sbs-brand-section .sbs-brand-text>p{width:100%;max-width:525px;margin-left:auto!important;margin-right:auto!important}
+.sbs-case-study .sbs-brand-section .sbs-brand-text h3{font-size:clamp(18px,10.5cqi,55px)!important;line-height:1.05!important;margin-bottom:clamp(7px,3.2cqi,17px)!important;text-wrap:balance}
+.sbs-case-study .sbs-brand-section .sbs-brand-text p{font-size:clamp(12px,5.2cqi,27.25px)!important;line-height:1.6!important;text-wrap:pretty}
+@font-face{font-family:'SBS Original Wordmark';src:url('../assets/salty-babe-media/sbs-original-wordmark.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'SBS Original Subtitle';src:url('../assets/salty-babe-media/sbs-original-subtitle.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+.sbs-case-study .sbs-brand-section .sbs-brand-wordmark{position:absolute;left:50%;top:50%;width:72.375%;height:auto;display:block;transform:translate(-50%,-50%);pointer-events:none;container-type:inline-size;text-align:center;color:#000}
+.sbs-case-study .sbs-brand-wordmark-title{display:block;font:400 17.03163cqi/1 'SBS Original Wordmark',serif;white-space:nowrap}
+.sbs-case-study .sbs-brand-wordmark-subtitle{display:block;font:600 3.163017cqi/1.2 'SBS Original Subtitle',sans-serif;letter-spacing:1.265207cqi;text-indent:1.265207cqi}
+.sbs-case-study .sbs-brand-section .sbs-brand-label{left:min(9.1cqi,58px)!important;bottom:min(9.1cqi,58px)!important;right:auto!important;top:auto!important;font-size:clamp(9px,3.4cqi,22px)!important;line-height:1!important;padding:.65em .9em!important;border-radius:2em!important;letter-spacing:.05em!important;width:fit-content;white-space:nowrap}
+.sbs-case-study .sbs-brand-section .sbs-brand-label--pattern{left:auto!important;bottom:auto!important;right:min(9.1cqi,58px)!important;top:min(9.1cqi,58px)!important}
+
+/* Salty Babe content follows the reference layout without fixed-width overflow. */
+.sbs-case-study{color:#371C07}
+.sbs-case-study .sbs-hero-actions{flex-wrap:wrap}
+.sbs-case-study .sbs-hero-actions a{max-width:100%;line-height:1.3;text-align:center}
+.sbs-case-study .sbs-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sbs-case-study .sbs-cards-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.sbs-case-study .sbs-ig-stats{flex-wrap:wrap}
+.sbs-case-study .sbs-ig-phone{touch-action:pan-y}
+@media(max-width:900px){
+  .sbs-case-study .sbs-steps>div{padding:28px!important}
+}
+@media(max-width:720px){
+  .sbs-case-study .sbs-cards-3,.sbs-case-study .sbs-steps{grid-template-columns:1fr!important}
+  .sbs-case-study .sbs-steps h3{font-size:var(--sbs-h3)!important}
+  .sbs-case-study .sbs-steps>div{padding:24px!important}
+  .sbs-case-study .sbs-steps>div>div:first-child{font-size:42px!important;margin-bottom:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .sbs-case-study .sbs-marquee>div,.sbs-case-study .sbs-hero-glow{animation:none!important}
+}
+/* Hero lockup mirrors Wild Hawaii: project name over a condensed subtitle line.
+   Desktop size comes from the shared h1 rule above; each band below matches the
+   same band in Wild Hawaii. nowrap keeps the name on one line in its column. */
+.sbs-case-study .sbs-hero-top h1{white-space:nowrap;margin:0 0 4px!important}
+@media(max-width:1024px){
+  .sbs-case-study .sbs-hero-top h1{font-size:clamp(58px,7.4vw,86px)!important}
+  .sbs-case-study .sbs-hero-top>div{font-size:clamp(40px,5.3vw,62px)!important}
+}
+@media(min-width:901px){
+  .sbs-case-study .sbs-hero-grid{display:flex;flex-direction:column;justify-content:center;min-height:clamp(340px,36vw,620px)}
+  .sbs-case-study .sbs-hero-mockup{max-width:780px}
+}
+@media(max-width:900px){
+  .sbs-case-study .sbs-hero-top h1{font-size:clamp(72.8px,12.6vw,128.8px)!important}
+  .sbs-case-study .sbs-hero-top>div{font-size:clamp(47.6px,8.96vw,84px)!important;order:2;margin-bottom:28px!important}
+}
+@media(max-width:720px){
+  .sbs-case-study .sbs-hero-top h1{font-size:clamp(61.6px,12.6vw,91px)!important}
+  .sbs-case-study .sbs-hero-top>div{font-size:clamp(39.2px,8.96vw,64.4px)!important}
+}
+/* A single, bounded phone preview and supporting mobile-design principles. */
+.sbs-case-study .sbs-mobile-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:center;max-width:1000px;margin:0 auto}
+.sbs-case-study .sbs-mobile-design-phone{width:100%;max-width:300px;justify-self:end;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:34px;padding:10px;box-shadow:0 30px 60px rgba(55,28,7,.22)}
+.sbs-case-study .sbs-mobile-design-screen{display:flex;flex-direction:column;aspect-ratio:348/754;border-radius:24px;overflow:hidden;background:#f5f5f3}
+.sbs-case-study .sbs-mobile-prototype{display:block;width:348px;height:754px;border:0;zoom:var(--sbs-preview-scale,1);background:#fff}
+.sbs-case-study .sbs-mobile-design-copy{display:grid;gap:30px;max-width:460px;justify-self:start}
+.sbs-case-study .sbs-mobile-design-copy h3{font-size:30px;font-weight:500;line-height:1.1;margin:0 0 10px}
+.sbs-case-study .sbs-mobile-design-copy p{font:400 17px/1.65 'Space Grotesk';color:#6a6355;margin:0}
+@media(max-width:720px){
+  .sbs-case-study .sbs-mobile-design-grid{grid-template-columns:minmax(0,1fr);gap:40px;max-width:470px}
+  .sbs-case-study .sbs-mobile-design-phone{width:min(76vw,280px);justify-self:center}
+  .sbs-case-study .sbs-mobile-design-copy{gap:26px}
+  .sbs-case-study .sbs-mobile-design-copy h3{font-size:var(--sbs-h3)}
+}
+/* Keep the live mobile viewport contained within the rounded phone screen. */
+.sbs-case-study .sbs-mobile-webpage{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+</style>
+</helmet>
+<div class="sbs-case-study" style="max-width:100%;margin:0 auto">
+<!-- NAV + HERO (shared background so the gradient runs behind both, seamlessly) -->
+<div style="position:relative;overflow:hidden">
+<div class="sbs-hero-glow" style="position:absolute;width:480px;height:480px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.34;animation:drift2 21s ease-in-out infinite;z-index:0"></div>
+<div class="sbs-hero-glow sbs-hero-glow-low" style="position:absolute;width:420px;height:420px;left:38%;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#95ABD9,transparent 62%);filter:blur(80px);opacity:.28;animation:drift 24s ease-in-out infinite;z-index:0"></div>
+<!-- NAV -->
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,2.2vw,22px) clamp(24px,3.9vw,56px) clamp(16px,2.2vw,22px) clamp(24px,1.9vw,28px);position:relative;z-index:5">
+<div></div>
+<div style="display:flex;align-items:center;gap:26px;font:700 16px/1 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#371C07">
+<a href="../" style="text-decoration:none">Home</a><a href="../#work" style="text-decoration:none;color:#371C07">Work</a><a href="../#about" style="text-decoration:none">About</a><a href="../#contact" style="text-decoration:none">Contact</a>
+</div>
+</nav>
+<!-- HERO -->
+<header style="position:relative;padding:60px 56px 84px">
+<div class="sbs-hero-grid" data-hero-preview-grid="" style="position:relative;z-index:2">
+<div class="sbs-hero-top" style="max-width:calc(52.5% - 20px)">
+<h1 style="font:400 92px/.9 'DM Serif Display';letter-spacing:-.01em;margin:0 0 4px;color:#371C07">Salty Babe</h1>
+<div style="font:400 clamp(50px,6.4vw,82px)/.9 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:#371C07;margin:0 0 26px">Shop &amp; Collection</div>
+<p class="sbs-hero-lead" style="font:500 clamp(21px,2.05vw,27px)/1.35 'Space Grotesk';color:#371C07;margin:0;max-width:440px">Let&rsquo;s capture something magical.</p>
+</div>
+<div class="sbs-hero-mockup" data-hero-preview-pair="" style="position:absolute;right:0;width:calc(47.5% - 20px)">
+<div class="sbs-lap-body" style="background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:18px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(55,28,7,.28)">
+<div class="sbs-lap-screen" style="border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#e6ddcc url('../assets/salty-babe-media/sbs-desktop-4x3.jpg?v=full-homepage-1') center/cover no-repeat"><video id="sbs-hero-laptop" class="sbs-clip" playsinline preload="none" poster="../assets/salty-babe-media/sbs-desktop-4x3.jpg?v=full-homepage-1" data-preview-src="../assets/salty-babe-media/sbs-desktop-4x3.mp4?v=full-homepage-1" aria-label="Desktop scrolling preview of the Salty Babe Shop prototype"></video></div>
+<div class="sbs-lap-base" style="height:14px;background:linear-gradient(#c4cad1,#aab2bb);border-radius:0 0 10px 10px;margin-top:2px"></div>
+</div>
+<div class="sbs-lap-foot" style="height:6px;width:70%;margin:0 auto;background:#a6aeb7;border-radius:0 0 8px 8px"></div>
+<div class="sbs-hero-phone-frame" data-hero-preview-phone="" style="position:absolute;right:-14px;bottom:-40px;width:132px;height:270px;background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:26px;padding:8px;box-shadow:0 26px 50px rgba(55,28,7,.32)"><div style="border-radius:20px;overflow:hidden;width:100%;height:100%;background:#e6ddcc url('../assets/salty-babe-media/sbs-mobile.jpg?v=full-homepage-1') center/cover no-repeat"><video id="sbs-hero-phone" class="sbs-clip" playsinline preload="none" poster="../assets/salty-babe-media/sbs-mobile.jpg?v=full-homepage-1" data-preview-src="../assets/salty-babe-media/sbs-mobile.mp4?v=full-homepage-1" aria-label="Mobile scrolling preview of the Salty Babe Shop prototype"></video></div></div>
+</div>
+<div class="sbs-hero-bottom" style="max-width:calc(52.5% - 20px)">
+<p class="sbs-hero-body" style="font:400 16px/1.6 'Space Grotesk';color:#6a6355;max-width:440px;margin:7px 0 32px">Salty Babe captures the beauty of the ocean through vibrant underwater photography and coastal imagery. The website was designed to showcase her work and make it easy for visitors to explore her services, from booking personalized photo sessions to purchasing high-quality prints or photography preset packs to bring her signature editing style to their own photos.</p>
+<div class="sbs-hero-actions" style="display:flex;gap:14px;align-items:center">
+<a href="https://nicrios.github.io/salty-babe-shop/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#F3CACB;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">→</span></a>
+</div>
+</div>
+</div>
+</header>
+</div>
+<!-- PROJECT OVERVIEW -->
+<section id="overview" style="padding:110px 56px 60px;max-width:1280px;margin:0 auto;scroll-margin-top:24px">
+<div data-reveal="" style="text-align:center;max-width:760px;margin:0 auto 26px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">01 — The Overview</div>
+<h2 style="font:400 64px/1.02 'DM Serif Display';margin:0">Project Overview</h2>
+</div>
+<p data-reveal="" style="text-align:center;max-width:760px;margin:0 auto;font:400 16px/1.6 'Space Grotesk';color:#4d463a">With a growing social media audience of photographers and ocean enthusiasts, Salty Babe had an opportunity to turn online engagement into a more lasting connection with her brand. Without a dedicated website, her audience had limited ways to interact with her business beyond watching her content. The goal was to bridge that gap by creating a centralized platform where visitors could explore her work and access her offerings, regardless of whether they lived on Oahu or halfway around the world.</p>
+<p data-reveal="" style="text-align:center;max-width:760px;margin:24px auto 0;font:400 16px/1.6 'Space Grotesk';color:#4d463a">I designed the website to make discovering and engaging with her work feel seamless, combining immersive imagery with clear content organization and intuitive navigation. The project included the overall site structure and UI design, product pages for photography preset packs and high-quality prints, and a streamlined booking experience for photo sessions above or below the water. Together, these elements create a cohesive digital experience that extends her brand beyond social media while supporting her creative work and business goals.</p>
+</section>
+<!-- PROJECT OVERVIEW MOCKUPS + 3 CARDS -->
+<section class="sbs-sec-flush" style="padding:0 56px 120px;max-width:1280px;margin:0 auto">
+<div style="container-type:inline-size"><div class="sbs-trio" data-reveal="" style="position:relative;border-radius:24px;overflow:hidden;height:clamp(260px,52cqi,620px);margin-bottom:40px;background:linear-gradient(115deg,#909683 0%,#8d9a92 38%,#8fa2ab 68%,#A4B2BB 100%)">
+<!-- Salty Babe palette gradient: sage green (#909683) sweeping to blue-gray
+     (#A4B2BB), with a soft white highlight up top. -->
+<div style="position:absolute;inset:0;background:radial-gradient(36% 46% at 50% 6%,rgba(255,255,255,.28),rgba(255,255,255,0) 72%)"></div>
+<!-- Vignette: darkens the corners so the frames sit in a lit pocket. -->
+<div style="position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.28) 100%)"></div>
+<div class="sbs-trio-row" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.71cqi,20px)">
+<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-1" data-preview-deferred-src="../assets/salty-babe-media/sbs-overview-mobile-ocean-glow.jpg?v=a1caa5949cad" fit="cover" role="img" aria-label="Ocean Glow preset mobile product page" placeholder="Ocean Glow preset mobile product page" shape="rect"></image-slot></div></div>
+<div class="sbs-trio-ctr" style="width:clamp(106px,23cqi,270px);height:clamp(215px,46.5cqi,545px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);z-index:2;box-shadow:0 34px 70px rgba(0,0,0,.4);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-2" data-preview-deferred-src="../assets/salty-babe-media/sbs-overview-mobile-hero.jpg?v=1bc88950e932" fit="cover" role="img" aria-label="Salty Babe mobile homepage hero" placeholder="Salty Babe mobile homepage hero" shape="rect"></image-slot></div></div>
+<div class="sbs-trio-side" style="width:clamp(96px,21cqi,245px);height:clamp(192px,42cqi,492px);background:linear-gradient(150deg,#d9dee3,#c1c7ce 30%,#adb5be 55%,#cdd3d9 76%,#bcc3cb);border:1px solid #98a1ab;border-radius:clamp(9px,2.05cqi,24px);transform:rotate(9deg);box-shadow:0 30px 60px rgba(0,0,0,.3);padding:clamp(3px,0.77cqi,9px);overflow:hidden"><div style="width:100%;height:100%;border-radius:clamp(6px,1.37cqi,16px);overflow:hidden;background:#e6ddcc"><image-slot id="sbs-screen-3" data-preview-deferred-src="../assets/salty-babe-media/sbs-overview-mobile-gallery.jpg" fit="cover" role="img" aria-label="Salty Babe mobile print gallery" placeholder="Salty Babe mobile print gallery" shape="rect"></image-slot></div></div>
+</div>
+</div></div>
+<div class="sbs-cards-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<div data-reveal="" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Extend the Brand</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Create a dedicated online presence that connects Salty Babe with her growing audience beyond social media.</p>
+</div>
+<div data-reveal="" data-reveal-delay="90" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M16 20v-1a4 4 0 0 0-8 0v1"></path><circle cx="12" cy="8" r="3.2"></circle></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Showcase the Work</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Use immersive imagery and clear organization to highlight her photography, preset packs, and print collection.</p>
+</div>
+<div data-reveal="" data-reveal-delay="180" style="background:#FFFCF7;border-radius:18px;padding:30px;box-shadow:0 12px 30px rgba(55,28,7,.1)">
+<div style="width:46px;height:46px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path d="M4 5v14"></path></svg></div>
+<h3 style="font:400 24px/1.05 'DM Serif Display';margin:0 0 12px">Simplify the Journey</h3>
+<p style="font:400 15px/1.6 'Space Grotesk';color:#6a6355;margin:0">Make it easy for visitors to explore services, purchase products, and book personalized photo sessions from anywhere.</p>
+</div>
+</div>
+</section>
+<!-- MOBILE FIRST DESIGN -->
+<section class="sbs-mobile-design" id="mobile-first-design" style="padding:110px 56px 120px;max-width:1280px;margin:0 auto">
+<div data-reveal="" style="text-align:center;max-width:760px;margin:0 auto 56px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">02 — Designed for Mobile</div>
+<h2 style="font:400 64px/1 'DM Serif Display';margin:0 0 16px">Mobile First Design</h2>
+<p class="sbs-mobile-design-lead" style="font:400 18px/1.6 'Space Grotesk';color:#6a6355;margin:0">Salty Babe&rsquo;s primary audience is currently discovering her work through social media on their phones, so a mobile-first approach was essential to creating a seamless transition from content to website. The design prioritizes responsive layouts, immersive photography, and intuitive navigation to ensure visitors can explore her work, shop products, and book sessions with ease on any device.</p>
+</div>
+<div class="sbs-mobile-design-grid">
+<div class="sbs-mobile-design-phone" data-reveal="">
+<div class="sbs-mobile-design-screen">
+<div class="sbs-mobile-webpage"><iframe class="sbs-mobile-prototype" data-preview-deferred-src="https://nicrios.github.io/salty-babe-shop/" title="Salty Babe Shop interactive mobile prototype" width="348" height="754" loading="lazy"></iframe></div>
+</div>
+</div>
+<div class="sbs-mobile-design-copy" data-reveal="" data-reveal-delay="120">
+<div>
+<h3>Clear navigation</h3>
+<p>A compact menu keeps the main destinations together, while Inquire stays directly accessible at the top of the page.</p>
+</div>
+<div>
+<h3>Photography that fits</h3>
+<p>Responsive galleries adapt to the screen, giving each image room while keeping the collection easy to browse.</p>
+</div>
+<div>
+<h3>Simple next steps</h3>
+<p>Clear links to presets, prints, and inquiries connect the photography to the next action without interrupting the experience.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CHECKERBOARD -->
+<section class="sbs-brand-section" style="padding:120px 56px;max-width:1280px;margin:0 auto">
+<div class="sbs-brand-heading" data-reveal="" style="max-width:760px;margin:0 auto 50px;text-align:center">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">03 — Two Things I'm Improving</div>
+<h2 style="font:400 58px/1.02 'DM Serif Display';margin:0">The logo, and the pattern.</h2>
+</div>
+<div class="sbs-brand-grid" id="brand-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div data-reveal="" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-logo" data-preview-deferred-src="../assets/salty-babe-media/sbs-wordmark-background.webp" role="img" aria-label="Palm-lined ocean view" placeholder="Salty Babe wordmark background" shape="rect"></image-slot></div>
+<div class="sbs-brand-wordmark" style="width:80.5%;top:52%"><img data-preview-deferred-src="../assets/salty-babe-media/sbs-wordmark-logo.png" alt="Salty Babe Photo Co. wordmark" style="display:block;width:100%;height:auto"></div>
+<div class="sbs-brand-label" style="position:absolute;left:22px;bottom:22px;background:#F3CACB;color:#1C1E23;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3CACB">THE WORDMARK</div>
+</div>
+<div class="sbs-brand-text" data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;background:#6F7563;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#FFFFFF;margin:0 0 16px">A Wordmark That Goes Anywhere</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:#FFFFFF;margin:0">A clean, versatile wordmark with just enough personality to make it feel like Salty Babe. Subtle details in the lettering give a nod to her ocean roots while keeping the look simple, recognizable, and easy to use across the brand.</p>
+</div>
+<div class="sbs-brand-text" data-reveal="" style="border-radius:20px;overflow:hidden;background:#607481;padding:40px;display:flex;flex-direction:column;justify-content:center;aspect-ratio:1/1;border:1px solid #371C07">
+<h3 style="font:400 34px/1.05 'DM Serif Display';color:#FFFFFF;margin:0 0 16px">A Little Extra Personality</h3>
+<p style="font:400 16px/1.65 'Space Grotesk';color:#FFFFFF;margin:0">A custom seashell pattern adds another layer to the brand, giving the website something a little more playful to work with. It's a fun way to bring in personality, add visual interest, and make the overall experience feel uniquely Salty Babe.</p>
+</div>
+<div data-reveal="" data-reveal-delay="110" style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1/1;border:1px solid #371C07;background:#EDE3D0">
+<div style="position:absolute;inset:0"><image-slot id="sbs-pattern" fit="cover" data-preview-deferred-src="../assets/salty-babe-media/sbs-shell-pattern.jpg" placeholder="Salty Babe shell pattern" shape="rect"></image-slot></div>
+<div class="sbs-brand-label sbs-brand-label--pattern" style="position:absolute;right:22px;top:22px;background:#F3CACB;color:#1C1E23;font:700 11px/1 'Space Mono';letter-spacing:.06em;padding:9px 13px;border-radius:20px;border:1px solid #F3CACB">THE PATTERN</div>
+</div>
+</div>
+</section>
+<!-- PHOTOGRAPHY / GALLERY -->
+<section class="sbs-sec-flush sbs-sec-tight" style="padding:0 56px 40px;max-width:1280px;margin:0 auto">
+<div data-reveal="" style="margin-bottom:44px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">The Edge No One Can Copy</div>
+<div style="position:relative">
+<h2 style="position:relative;z-index:1;font:400 64px/1 'DM Serif Display';margin:0 0 18px">The photography is the brand.</h2>
+</div>
+<p class="sbs-gallery-lead" style="font:400 17px/1.7 'Space Grotesk';color:#4d463a;margin:0;max-width:640px">There was no need to overcomplicate what was already the best part of the brand. The design takes a more understated approach, allowing the photography to bring the color, emotion, and personality while the interface quietly ties everything together.</p>
+</div>
+<div class="sbs-gallery" data-reveal="" style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:245px;gap:20px">
+<div class="sbs-g-tall" style="grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g1" data-preview-deferred-src="../assets/salty-babe-media/sbs-gallery-octopus.webp" fit="cover" role="img" aria-label="Octopus swimming below the surface of deep blue water" placeholder="Photo 1" shape="rect"></image-slot></div>
+<div class="sbs-g-wide" style="grid-column:span 2;border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g2" data-preview-deferred-src="../assets/salty-babe-media/sbs-gallery-rays.webp?v=2" fit="cover" role="img" aria-label="A school of rays seen from below in dark blue water" placeholder="Photo 2 (wide)" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g3" data-preview-deferred-src="../assets/salty-babe-media/sbs-gallery-wave.webp" fit="cover" role="img" aria-label="A turquoise wave breaking at sunrise" placeholder="Photo 3" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g4" data-preview-deferred-src="../assets/salty-babe-media/sbs-gallery-turtle.webp" fit="cover" role="img" aria-label="Sea turtle swimming over a rocky reef, seen from above" placeholder="Photo 4" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g5" data-preview-deferred-src="../assets/salty-babe-media/sbs-gallery-coast.webp" fit="cover" role="img" aria-label="Green coastal ridgelines above deep blue ocean, seen from above" placeholder="Photo 5" shape="rect"></image-slot></div>
+<div style="border-radius:16px;overflow:hidden;border:1px solid #371C07;background:#EDE3D0"><image-slot id="sbs-g6" data-preview-deferred-src="../assets/salty-babe-media/sbs-gallery-sea-lions.webp" fit="cover" role="img" aria-label="Sea lions resting near the surface of deep blue water" placeholder="Photo 6" shape="rect"></image-slot></div>
+</div>
+</section>
+<!-- HOW WE CREATE VISIBILITY -->
+<section style="padding:110px 56px;max-width:1280px;margin:0 auto">
+<div data-reveal="" style="margin-bottom:50px">
+<div class="sbs-eyebrow" style="font:700 clamp(11px,calc(0.55vw + 8px),16px)/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:18px">05 — The Growth Plan</div>
+<h2 style="font:400 64px/1 'DM Serif Display';margin:0">How we create visibility.</h2>
+</div>
+<div class="sbs-plan" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #371C07">
+<div class="sbs-plan-cell" data-reveal="" style="padding:34px 26px 34px 0;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Discovery</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Create a permanent online destination where followers can explore the brand beyond social media content.</p>
+</div>
+<div class="sbs-plan-cell" data-reveal="" data-reveal-delay="80" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="6" cy="12" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><path d="M8 11l8-4M8 13l8 4"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Traffic</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Leverage existing social channels to guide an engaged audience toward the website and its offerings.</p>
+</div>
+<div class="sbs-plan-cell" data-reveal="" data-reveal-delay="160" style="padding:34px 26px;border-right:1.5px solid #d3c8b4">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Accessibility</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Make photography, preset packs, and prints available to ocean lovers and photographers regardless of location.</p>
+</div>
+<div class="sbs-plan-cell sbs-plan-cell-last" data-reveal="" data-reveal-delay="240" style="padding:34px 0 34px 26px">
+<div style="width:44px;height:44px;border-radius:12px;background:#909683;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M3 17l6-6 4 4 8-8"></path><path d="M21 7h-5M21 7v5"></path></svg></div>
+<h3 style="font:400 22px/1.1 'DM Serif Display';margin:0 0 12px;min-height:49px">Conversion</h3>
+<p style="font:400 14px/1.6 'Space Grotesk';color:#6a6355;margin:0">Create clear paths from discovering the brand to purchasing products, exploring services, and booking sessions.</p>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="sbs-cta-band" style="position:relative;overflow:hidden;padding:clamp(158px,19.5vw,280px) 56px clamp(102px,12.5vw,180px)">
+<div style="position:absolute;inset:0"><image-slot fit="cover" id="sbs-cta-bg" data-preview-deferred-src="../assets/salty-babe-media/sbs-cta-eagle-ray.webp?v=2" role="img" aria-label="A spotted eagle ray seen from below against turquoise water" placeholder="Background photo" shape="rect"></image-slot></div>
+<div class="sbs-cta-scrim" style="position:absolute;inset:0;background:#371C07;opacity:.10"></div>
+<div data-reveal="" style="position:relative;text-align:center;max-width:1120px;margin:0 auto;container-type:inline-size">
+<h2 class="sbs-cta-title" style="font:400 88px/1 'DM Serif Display';color:#FFFCF7;margin:0 0 22px">A Brand Beyond the Feed</h2>
+<p style="font:500 16px/1.6 'Space Grotesk';color:rgba(255,252,247,.85);max-width:620px;margin:0 auto 38px">A dedicated digital home that brings Salty Babe's photography, products, and services together under one cohesive brand. Designed to build on her existing social following, create new opportunities for engagement, and make her work accessible well beyond Oahu.</p>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+<a href="https://nicrios.github.io/salty-babe-shop/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;background:#F3CACB;color:#371C07;font:700 14px/1 'Space Grotesk';padding:16px 24px;border-radius:40px;border:1px solid #371C07">Explore the live prototype <span style="font-size:15px">→</span></a>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer style="background:#F6EEDF;padding:70px 56px 60px">
+<div class="sbs-footer-grid" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start">
+<div>
+<h3 style="font:400 clamp(38px,5vw,64px)/1 'DM Serif Display',serif;margin:0 0 26px">Let's connect</h3>
+<div style="display:flex;gap:12px">
+<a href="../#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="../#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none;font:700 14px 'Space Grotesk'">in</a>
+<a href="../#contact" style="width:46px;height:46px;border:1px solid #371C07;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#371C07;text-decoration:none"><svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1.2"></circle></svg></a>
+</div>
+<div style="font:400 14px 'Space Grotesk';color:#9c9384;margin-top:26px">mindycaito.com</div>
+</div>
+<div class="sbs-footer-pages" style="text-align:right">
+<div style="font:700 10px/1 'Space Mono';letter-spacing:.2em;text-transform:uppercase;color:#95ABD9;margin-bottom:20px">Pages</div>
+<div style="display:flex;flex-direction:column;gap:12px;font:700 20px/1 'Archivo';text-transform:uppercase"><a href="../" style="text-decoration:none">Home</a><a href="../#work" style="text-decoration:none">Work</a><a href="../#about" style="text-decoration:none">About</a><a href="../#contact" style="text-decoration:none">Contact</a></div>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script data-dc-script="" type="text/x-dc">
+class Component extends DCLogic {
+  componentDidMount() {
+    this._setupTimer = setTimeout(() => { this._reveals(); this._counters(); this._sliders(); this._mobilePrototype(); }, 60);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._setupTimer);
+    if (this._phoneResizeObserver) this._phoneResizeObserver.disconnect();
+  }
+  _mobilePrototype() {
+    const screen = document.querySelector('.sbs-mobile-webpage');
+    if (!screen) return;
+    // Match the 348px mobile capture while letting the phone frame resize.
+    const fit = () => {
+      const width = screen.getBoundingClientRect().width;
+      if (width) screen.style.setProperty('--sbs-preview-scale', width / 348);
+    };
+    fit();
+    this._phoneResizeObserver = new ResizeObserver(fit);
+    this._phoneResizeObserver.observe(screen);
+  }
+  _reveals() {
+    // Scroll reveals are handled by assets/case-study-motion.js, shared by all four case studies.
+  }
+  _counters() {
+    const nodes = document.querySelectorAll('[data-count]');
+    const run = (el) => {
+      const target = parseFloat(el.getAttribute('data-count')) || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      const dur = 1400; const start = performance.now();
+      const fmt = (n) => Math.round(n).toLocaleString('en-US');
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(target * e) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if (!('IntersectionObserver' in window)) { nodes.forEach(run); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    nodes.forEach(n => io.observe(n));
+  }
+  _sliders() {
+    document.querySelectorAll('[data-ba]').forEach(box => {
+      const after = box.querySelector('[data-ba-after]');
+      const handle = box.querySelector('[data-ba-handle]');
+      if (!after || !handle) return;
+      let dragging = false;
+      // Touch needs an axis decision before it can claim the gesture. The box is
+      // ~650px tall and fills most of a phone screen, so swallowing every
+      // touchstart (as an unconditional preventDefault does) makes the page
+      // impossible to scroll past. Wait until the movement is clearly sideways.
+      let sx = 0, sy = 0, axis = null;
+      const set = (clientX) => {
+        const r = box.getBoundingClientRect();
+        let pct = ((clientX - r.left) / r.width) * 100;
+        pct = Math.max(4, Math.min(96, pct));
+        after.style.width = pct + '%';
+        handle.style.left = pct + '%';
+      };
+      const down = (e) => {
+        dragging = true;
+        if (e.touches) {
+          axis = null; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          return;                       // don't steal the gesture yet
+        }
+        axis = 'x'; set(e.clientX); e.preventDefault();
+      };
+      const move = (e) => {
+        if (!dragging) return;
+        if (e.touches) {
+          const t = e.touches[0];
+          if (axis === null) {
+            const dx = Math.abs(t.clientX - sx), dy = Math.abs(t.clientY - sy);
+            if (dx < 8 && dy < 8) return;         // not enough to tell yet
+            axis = dx > dy ? 'x' : 'y';
+            if (axis === 'y') { dragging = false; return; }  // let the page scroll
+          }
+          e.preventDefault();                      // horizontal: it's ours
+          set(t.clientX);
+          return;
+        }
+        set(e.clientX);
+      };
+      const up = () => { dragging = false; axis = null; };
+      box.addEventListener('mousedown', down);
+      box.addEventListener('touchstart', down, { passive: false });
+      window.addEventListener('mousemove', move);
+      window.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('mouseup', up);
+      window.addEventListener('touchend', up);
+    });
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
