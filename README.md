@@ -5,11 +5,11 @@ Portable static-site export of the current portfolio prototype.
 ## Main files
 
 - `index.html` — main portfolio homepage
-- `about.html` — about page (shares the homepage's CSS block; see note at the top of its `<style>`)
-- `Wild Hawaii Case Study.dc.html` — Wild Hawaii case study
-- `Salty Babe Shop Case Study.dc.html` — Salty Babe Shop case study
-- `Sun Drenched Case Study.dc.html` — Sun Drenched case-study skeleton
-- `Gostly AI Case Study.dc.html` — Gostly AI case-study skeleton
+- `about/index.html` and `contact/index.html` — About and Contact
+- `wild-hawaii/index.html` — Wild Hawaii case study
+- `salty-babe-shop/index.html` — Salty Babe Shop case study
+- `sun-drenched/index.html` — Sun Drenched case study
+- `gostly-ai/index.html` — Gostly AI case study
 - `Portfolio Home Palette B.dc.html` — editable mirror of the current homepage
 - `assets/` — wordmarks, portraits, and local font files
 - `uploads/` — project imagery and video source files
@@ -23,7 +23,7 @@ From this folder, run:
 python3 -m http.server 4173
 ```
 
-Then open `http://127.0.0.1:4173/`.
+Then open `http://127.0.0.1:4173/`. The public pages use folder URLs like `/about/` and `/gostly-ai/`. The original HTML filenames forward visitors who use an older link.
 
 ## New case-study skeletons
 
